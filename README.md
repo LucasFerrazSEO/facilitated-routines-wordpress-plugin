@@ -1,4 +1,4 @@
-**English** · [Português (Brasil)](README.pt-BR.md)
+**English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md)
 
 # facilitated-routines-wordpress-plugin
 
@@ -14,6 +14,8 @@ not a working release.
 - [Status](#status)
 - [Planned scope](#planned-scope)
 - [Follow the project](#follow-the-project)
+- [Learn more](#learn-more)
+- [Related repositories](#related-repositories)
 - [Contributing](#contributing)
 - [Author](#author)
 - [License](#license)
@@ -35,6 +37,22 @@ for a WordPress site. The exact scope is still being defined.
 
 Watch this repository to get notified when code is published, or get
 in touch through [lucasferraz.com](https://lucasferraz.com).
+
+## Learn more
+
+These pages explain the subject in more depth. They are written in Brazilian Portuguese.
+
+- [O que inclui a manutenção de site e quanto custa](https://lucasferrazseo.com/blog/sites-para-empresas/manutencao-de-site/) (article on the Lucas Ferraz SEO blog): what website maintenance includes and who is responsible for keeping a site working.
+- [Plugin de SEO no WordPress basta para aparecer?](https://lucasferrazseo.com/blog/sites-para-empresas/seo-wordpress/) (article on the Lucas Ferraz SEO blog): what an SEO plugin fills in on WordPress and what it does not decide.
+
+## Related repositories
+
+Other open source repositories by the same author:
+
+- [wordpress-functions](https://github.com/LucasFerrazSEO/wordpress-functions): Functions and features to add to a WordPress theme's functions.php.
+- [wordpress-security-tips](https://github.com/LucasFerrazSEO/wordpress-security-tips): Code snippets to harden a WordPress site: .htaccess rules, functions.php and Cloudflare WAF rules, no plugin.
+- [privacy-policy-disclaimer-without-wordpress-plugin](https://github.com/LucasFerrazSEO/privacy-policy-disclaimer-without-wordpress-plugin): Privacy and cookie notice for WordPress without a plugin.
+- [website-seo-geo-checklists](https://github.com/LucasFerrazSEO/website-seo-geo-checklists): 20 verifiable checklists (307 items) for building and running websites, each item linked to primary documentation.
 
 ## Contributing
 
