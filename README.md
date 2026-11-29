@@ -2,41 +2,54 @@
 
 # facilitated-routines-wordpress-plugin
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: GPL-2.0-or-later](https://img.shields.io/badge/License-GPL--2.0--or--later-blue.svg)](LICENSE)
 
-Placeholder repository for a planned WordPress plugin that automates
-repetitive tasks and makes site maintenance easier. There is no code
-here yet. The name and description state the intent of the project,
-not a working release.
+Source code of [Facilitated Routines](https://wordpress.org/plugins/facilitated-routines/), a free WordPress plugin with technical SEO routines, sitemaps, broken link and image checks, an unused media report, a 404 log and WordPress adjustments.
 
 ## Contents
 
-- [Status](#status)
-- [Planned scope](#planned-scope)
-- [Follow the project](#follow-the-project)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [What it does](#what-it-does)
+- [What it does not do](#what-it-does-not-do)
+- [Repository and releases](#repository-and-releases)
+- [Security](#security)
 - [Learn more](#learn-more)
 - [Related repositories](#related-repositories)
 - [Contributing](#contributing)
 - [Author](#author)
 - [License](#license)
 
-## Status
+## Requirements
 
-This repository is in the planning stage. No code has been published
-yet, so there is nothing to install or run.
+WordPress 6.8 or later and PHP 7.4 or later. Version 2.6.48 was tested on WordPress 7.1 with PHP 8.5. On PHP 7.4 only the syntax and the functions used were checked.
 
-## Planned scope
+## Installation
 
-A plugin that brings together, in one place, maintenance routines that
-today usually depend on several separate plugins or on manual edits to
-`functions.php`. Examples are scheduled cleanup of revisions and trash,
-periodic checks for broken links and other recurring maintenance tasks
-for a WordPress site. The exact scope is still being defined.
+Install it from the WordPress panel (Plugins > Add New > "Facilitated Routines") or from the [plugin directory](https://wordpress.org/plugins/facilitated-routines/). On a new installation every option starts turned off.
 
-## Follow the project
+## What it does
 
-Watch this repository to get notified when code is published, or get
-in touch through [lucasferraz.com](https://lucasferraz.com).
+- Lists links that answer with a 404 error, broken images, posts without a featured image and pages without internal or external links.
+- Lists images with no reference found in content, custom fields, widgets or settings.
+- Renames the featured image file and fills its title, description and caption (optional).
+- Generates sitemaps and edits robots.txt, ads.txt and llms.txt.
+- Keeps a 404 log and a log of visits whose referrer or user agent mentions an AI service (both optional). New entries have no IP address; each log is kept for 90 days and stops at 5,000 rows.
+- Applies WordPress adjustments and .htaccess rules, one checkbox each.
+
+## What it does not do
+
+- It does not delete media, and it has no bulk removal of images or links.
+- It does not rename an image when it finds that image used anywhere besides the featured image of the post.
+- It does not send visitor data to third parties.
+
+## Repository and releases
+
+The plugin files in this repository are the same as those in the WordPress.org directory, which remains the installation channel. The changelog is in [readme.txt](readme.txt).
+
+## Security
+
+Please do not open a public issue to report a vulnerability. Get in touch through [lucasferraz.com](https://lucasferraz.com).
 
 ## Learn more
 
@@ -64,4 +77,4 @@ Bug reports and suggestions are welcome through [GitHub Issues](https://github.c
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+GPL-2.0-or-later. See [LICENSE](LICENSE).

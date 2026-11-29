@@ -2,42 +2,54 @@
 
 # facilitated-routines-wordpress-plugin
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: GPL-2.0-or-later](https://img.shields.io/badge/License-GPL--2.0--or--later-blue.svg)](LICENSE)
 
-Repositório reservado para um plugin de WordPress planejado para
-automatizar tarefas repetitivas e facilitar a manutenção do site.
-Ainda não há código publicado aqui. O nome e a descrição marcam a
-intenção do projeto, não uma versão funcional.
+Código-fonte do [Facilitated Routines](https://wordpress.org/plugins/facilitated-routines/), plugin gratuito de WordPress com rotinas de SEO técnico, sitemaps, verificação de links e imagens quebradas, relatório de mídia sem uso, registro de erros 404 e ajustes do WordPress.
 
 ## Sumário
 
-- [Status atual](#status-atual)
-- [O que está planejado](#o-que-está-planejado)
-- [Acompanhe o projeto](#acompanhe-o-projeto)
+- [Requisitos](#requisitos)
+- [Instalação](#instalação)
+- [O que o plugin faz](#o-que-o-plugin-faz)
+- [O que o plugin não faz](#o-que-o-plugin-não-faz)
+- [Repositório e versões](#repositório-e-versões)
+- [Segurança](#segurança)
 - [Saiba mais](#saiba-mais)
 - [Repositórios relacionados](#repositórios-relacionados)
 - [Como contribuir](#como-contribuir)
 - [Autor](#autor)
 - [Licença](#licença)
 
-## Status atual
+## Requisitos
 
-Este repositório está em fase de planejamento. Ainda não há código
-publicado, então não há nada para instalar ou executar.
+WordPress 6.8 ou mais recente e PHP 7.4 ou mais recente. A versão 2.6.48 foi testada no WordPress 7.1 com PHP 8.5. No PHP 7.4, só a sintaxe e as funções usadas foram conferidas.
 
-## O que está planejado
+## Instalação
 
-Um plugin para reunir, em um único lugar, rotinas de manutenção que
-hoje costumam depender de vários plugins separados ou de edição manual
-do `functions.php`. Por exemplo: limpeza programada de revisões e
-lixeira, verificação periódica de links quebrados e outras tarefas
-recorrentes de manutenção de um site WordPress. O escopo exato ainda
-está em definição.
+Instale pelo painel do WordPress (Plugins > Adicionar novo > "Facilitated Routines") ou pelo [diretório de plugins](https://wordpress.org/plugins/facilitated-routines/). Em instalação nova, todas as opções começam desligadas.
 
-## Acompanhe o projeto
+## O que o plugin faz
 
-Acompanhe este repositório para ser avisado quando o código for
-publicado, ou entre em contato pelo [lucasferraz.com](https://lucasferraz.com).
+- Lista links que respondem com erro 404, imagens quebradas, posts sem imagem destacada e páginas sem links internos ou externos.
+- Lista imagens sem referência encontrada em conteúdo, campos personalizados, widgets ou configurações.
+- Renomeia o arquivo da imagem destacada e preenche título, descrição e legenda (opcional).
+- Gera sitemaps e edita robots.txt, ads.txt e llms.txt.
+- Registra erros 404 e visitas cuja origem ou agente de usuário cita um serviço de IA (os dois opcionais). Os novos registros não têm IP; cada um dura 90 dias e para em 5.000 linhas.
+- Aplica ajustes do WordPress e regras de .htaccess, uma caixa de seleção para cada.
+
+## O que o plugin não faz
+
+- Não apaga mídia nem remove imagens ou links em massa.
+- Não renomeia a imagem quando encontra uso dela além da imagem destacada do post.
+- Não envia dados de visitantes a terceiros.
+
+## Repositório e versões
+
+Os arquivos do plugin neste repositório são os mesmos do diretório do WordPress.org, que continua como canal de instalação. O histórico de mudanças está no [readme.txt](readme.txt), em inglês.
+
+## Segurança
+
+Não abra uma issue pública para relatar vulnerabilidade. Entre em contato por [lucasferraz.com](https://lucasferraz.com).
 
 ## Saiba mais
 
@@ -65,4 +77,4 @@ Relatos de erro e sugestões são bem-vindos pelas [Issues do GitHub](https://gi
 
 ## Licença
 
-MIT. Veja o arquivo [LICENSE](LICENSE).
+GPL-2.0-or-later. Veja o arquivo [LICENSE](LICENSE).

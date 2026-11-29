@@ -1,0 +1,568 @@
+# Translation file for Facilitated Routines - es_ES
+# Copyright (C) 2025
+# This file is distributed under the same license as the Facilitated Routines package.
+msgid ""
+msgstr ""
+"Project-Id-Version: Facilitated Routines\n"
+"POT-Creation-Date: 2025-10-14 16:20+0000\n"
+"PO-Revision-Date: 2025-10-14 16:20+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: facilitated-routines\n"
+
+msgid "404 Monitor"
+msgstr "Monitor 404"
+
+msgid "AI Platform Statistics"
+msgstr "Estadísticas de Plataforma IA"
+
+msgid "Account"
+msgstr "Cuenta"
+
+msgid "Account Settings"
+msgstr "Configuración de Cuenta"
+
+msgid "Alt & title to images"
+msgstr "Alt y título para imágenes"
+
+msgid "Automate repetitive tasks and optimize your WordPress"
+msgstr "Automatiza tareas repetitivas y optimiza tu WordPress"
+
+msgid "Automatically adds alt and title attributes to all images in front-end, unless they already have them."
+msgstr "Añade automáticamente atributos alt y title a todas las imágenes en el frontend, a menos que ya los tengan."
+
+msgid "Automatically adds rel=\"nofollow\" to all external links in front-end, unless they already have it."
+msgstr "Añade automáticamente rel=\"nofollow\" a todos los enlaces externos en el frontend, a menos que ya lo tengan."
+
+msgid "Automatically adds rel=\"noreferrer noopener external\" to all external links in front-end, unless they already have it."
+msgstr "Añade automáticamente rel=\"noreferrer noopener external\" a todos los enlaces externos en el frontend, a menos que ya lo tengan."
+
+msgid "Automatically adds title attributes to all links in front-end, unless they already have them."
+msgstr "Añade automáticamente atributos title a todos los enlaces en el frontend, a menos que ya los tengan."
+
+msgid "Automatically fills the image description with the post title when renaming images."
+msgstr "Rellena automáticamente la descripción de la imagen con el título de la entrada al renombrar imágenes."
+
+msgid "Automatically fills the image title with the post title when renaming images."
+msgstr "Rellena automáticamente el título de la imagen con el título de la entrada al renombrar imágenes."
+
+msgid "Automatically improve your website SEO by adding missing attributes to images and links."
+msgstr "Mejora automáticamente el SEO de tu sitio web añadiendo atributos faltantes a imágenes y enlaces."
+
+msgid "Automatically opens external links in new tabs by adding target=\"_blank\", unless they already have it."
+msgstr "Abre automáticamente enlaces externos en nuevas pestañas añadiendo target=\"_blank\", a menos que ya lo tengan."
+
+msgid "Back to Main Page"
+msgstr "Volver a la Página Principal"
+
+msgid "Broken images"
+msgstr "Imágenes rotas"
+
+msgid "Broken links found"
+msgstr "Enlaces rotos encontrados"
+
+msgid "Bulk rename"
+msgstr "Renombrado masivo"
+
+msgid "Choose a tool from the menu to get started:"
+msgstr "Elige una herramienta del menú para comenzar:"
+
+msgid "Clean media"
+msgstr "Limpiar medios"
+
+msgid "Clean unused media"
+msgstr "Limpiar medios no utilizados"
+
+msgid "Clear"
+msgstr "Limpiar"
+
+msgid "Clear all logs"
+msgstr "Limpiar todos los logs"
+
+msgid "Configure how the plugin manages your images for better performance and SEO."
+msgstr "Configura cómo el plugin gestiona tus imágenes para mejor rendimiento y SEO."
+
+msgid "Configure plugin options and settings"
+msgstr "Configurar opciones y configuraciones del plugin"
+
+msgid "Create .htaccess in uploads directory"
+msgstr "Crear .htaccess en directorio uploads"
+
+msgid "Create .htaccess in wp-content directory"
+msgstr "Crear .htaccess en directorio wp-content"
+
+msgid "Create .htaccess in wp-includes directory"
+msgstr "Crear .htaccess en directorio wp-includes"
+
+msgid "Create .webp version for original and sizes when possible."
+msgstr "Crear versión .webp para original y tamaños cuando sea posible."
+
+msgid "Create or edit the ads.txt file for your website. This file helps advertisers verify authorized digital sellers for your website."
+msgstr "Crea o edita el archivo ads.txt para tu sitio web. Este archivo ayuda a los anunciantes a verificar vendedores digitales autorizados para tu sitio web."
+
+msgid "Create or edit the llms.txt file for your website. This file provides information about your site for AI models and language learning systems."
+msgstr "Crea o edita el archivo llms.txt para tu sitio web. Este archivo proporciona información sobre tu sitio para modelos de IA y sistemas de aprendizaje de idiomas."
+
+msgid "Create or edit the robots.txt file for your website. This file tells search engines how to crawl your site."
+msgstr "Crea o edita el archivo robots.txt para tu sitio web. Este archivo le dice a los motores de búsqueda cómo rastrear tu sitio."
+
+msgid "Creates .htaccess file in uploads folder to block script execution"
+msgstr "Crea archivo .htaccess en carpeta uploads para bloquear ejecución de scripts"
+
+msgid "Creates .htaccess file in wp-content folder for enhanced security"
+msgstr "Crea archivo .htaccess en carpeta wp-content para mayor seguridad"
+
+msgid "Creates .htaccess file in wp-includes folder for additional protection"
+msgstr "Crea archivo .htaccess en carpeta wp-includes para protección adicional"
+
+msgid "Default"
+msgstr "Predeterminado"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Edit Post"
+msgstr ""
+
+msgid "Edit post"
+msgstr "Editar post"
+
+msgid "Email Address"
+msgstr "Dirección de Correo Electrónico"
+
+msgid "Enable 404 monitoring"
+msgstr "Habilitar monitoreo 404"
+
+msgid "Enable IA Track monitoring"
+msgstr ""
+
+msgid "Enable sitemaps"
+msgstr "Activar sitemaps"
+
+msgid "Enable the module above to start tracking AI visits to your website."
+msgstr ""
+
+msgid "Enables the generation of XML sitemaps."
+msgstr "Activa la generación de sitemaps XML."
+
+msgid "Enter ads.txt content here..."
+msgstr "Introduzca el contenido de ads.txt aquí..."
+
+msgid "Enter llms.txt content here..."
+msgstr "Introduzca el contenido de llms.txt aquí..."
+
+msgid "Enter robots.txt content here..."
+msgstr "Introduzca el contenido de robots.txt aquí..."
+
+msgid "Enter your email address for account notifications."
+msgstr "Introduzca su dirección de correo electrónico para notificaciones de cuenta."
+
+msgid "Enter your password"
+msgstr "Introduzca su contraseña"
+
+msgid "Error clearing ads.txt file."
+msgstr "Error al limpiar archivo ads.txt."
+
+msgid "Error creating llms.txt file."
+msgstr "Error al crear archivo llms.txt."
+
+msgid "Error creating robots.txt file."
+msgstr "Error al crear archivo robots.txt."
+
+msgid "Error saving ads.txt file."
+msgstr "Error al guardar archivo ads.txt."
+
+msgid "Error saving llms.txt file."
+msgstr "Error al guardar archivo llms.txt."
+
+msgid "Error saving robots.txt file."
+msgstr "Error al guardar archivo robots.txt."
+
+msgid "External links in new tabs"
+msgstr "Enlaces externos en nuevas pestañas"
+
+msgid "Facilitated Routines"
+msgstr "Facilitated Routines"
+
+msgid "Fill image description"
+msgstr "Llenar descripción de imagen"
+
+msgid "Fill image title"
+msgstr "Llenar título de imagen"
+
+msgid "Find and remove broken links from your website content, and find pages without internal/external links."
+msgstr "Encuentra y elimina enlaces rotos del contenido de tu sitio web, y encuentra páginas sin enlaces internos/externos."
+
+msgid "Find and remove broken links from your website content. This will scan all posts and pages for links that return 404 or other error codes."
+msgstr "Encuentra y elimina enlaces rotos del contenido de tu sitio web. Esto escaneará todos los posts y páginas en busca de enlaces que devuelvan 404 u otros códigos de error."
+
+msgid "Find and remove broken links, and find pages without internal links"
+msgstr ""
+
+msgid "Find broken images"
+msgstr "Encontrar imágenes rotas"
+
+msgid "Find broken links"
+msgstr "Encontrar enlaces rotos"
+
+msgid "Find pages without external links"
+msgstr "Encontrar páginas sin enlaces externos"
+
+msgid "Find pages without internal links"
+msgstr "Encontrar páginas sin enlaces internos"
+
+msgid "Find posts"
+msgstr ""
+
+msgid "Find posts without featured image"
+msgstr "Encontrar posts sin imagen destacada"
+
+msgid "Find published posts and pages that do not contain any external links. This helps identify content that may need external references for better authority and credibility."
+msgstr "Encuentra posts y páginas publicados que no contienen enlaces externos. Esto ayuda a identificar contenido que puede necesitar referencias externas para mejor autoridad y credibilidad."
+
+msgid "Find published posts and pages that do not contain any internal links. This helps identify content that may need better internal linking for SEO."
+msgstr "Encuentra posts y páginas publicados que no contienen enlaces internos. Esto ayuda a identificar contenido que puede necesitar mejor enlazado interno para SEO."
+
+msgid "Found %d posts and pages to scan"
+msgstr "Encontrados %d posts y páginas para escanear"
+
+msgid "Found %d published posts and pages to scan for external links"
+msgstr ""
+
+msgid "Found %d published posts and pages to scan for internal links"
+msgstr ""
+
+msgid "General Settings"
+msgstr ""
+
+msgid "Generate XML sitemaps for better SEO. Configure which content types to include and enable automatic updates."
+msgstr "Genera sitemaps XML para mejor SEO. Configura qué tipos de contenido incluir y habilita actualizaciones automáticas"
+
+msgid "Generate all thumbnails on demand"
+msgstr "Generar todas las miniaturas bajo demanda"
+
+msgid "Generate news sitemap for recent posts (last 2 days)."
+msgstr ""
+
+msgid "Generate sitemap for %s."
+msgstr ""
+
+msgid "Generate sitemap for author pages."
+msgstr "Generar sitemap para páginas de autor."
+
+msgid "Generate sitemap for blog posts."
+msgstr "Generar sitemap para entradas de blog."
+
+msgid "Generate sitemap for static pages."
+msgstr "Generar sitemap para páginas estáticas."
+
+msgid "Generates WebP files from JPG and PNG whenever possible."
+msgstr "Genera archivos WebP a partir de JPG y PNG siempre que sea posible."
+
+msgid "Generates all sizes when requested."
+msgstr "Genera todos los tamaños cuando se solicita."
+
+msgid "Go to Settings"
+msgstr "Ir a Configuración"
+
+msgid "IA Track"
+msgstr "IA Track"
+
+msgid "IA Track Settings"
+msgstr ""
+
+msgid "IA Track is disabled"
+msgstr ""
+
+msgid "Image settings"
+msgstr "Configuración de imágenes"
+
+msgid "Include %s"
+msgstr ""
+
+msgid "Include authors"
+msgstr "Incluir autores"
+
+msgid "Include news sitemap"
+msgstr "Incluir sitemap de noticias"
+
+msgid "Include pages"
+msgstr "Incluir páginas"
+
+msgid "Include posts"
+msgstr "Incluir entradas"
+
+msgid "Leave blank to keep your current password."
+msgstr "Deje en blanco para mantener su contraseña actual."
+
+msgid "Links"
+msgstr "Enlaces"
+
+msgid "List posts without featured images with progress."
+msgstr "Lista posts sin imágenes destacadas con progreso."
+
+msgid "Loading 404 logs..."
+msgstr "Cargando logs 404..."
+
+msgid "Manage and optimize your website media"
+msgstr "Gestiona y optimiza los medios de tu sitio web"
+
+msgid "Manage and optimize your website media and images."
+msgstr "Gestiona y optimiza los medios e imágenes de tu sitio web."
+
+msgid "Manage your account information and credentials."
+msgstr "Gestione la información y credenciales de su cuenta."
+
+msgid "Media Tools"
+msgstr "Herramientas de Medios"
+
+msgid "Missing files"
+msgstr "Archivos faltantes"
+
+msgid "Monitor Settings"
+msgstr "Configuración del Monitor"
+
+msgid "Monitor all 404 errors on your website"
+msgstr "Monitorea todos los errores 404 en tu sitio web"
+
+msgid "Monitor all 404 errors on your website."
+msgstr "Monitorea todos los errores 404 en tu sitio web."
+
+msgid "Monitor all 404 errors on your website. View URLs that visitors tried to access but don\\'t exist, along with details like referrer, IP address, and access count."
+msgstr ""
+
+msgid "Need to configure plugin options?"
+msgstr "¿Necesitas configurar las opciones del plugin?"
+
+msgid "No feed available, please visit our <a href=\"%s\">homepage</a>!"
+msgstr ""
+
+msgid "Open 404 Monitor"
+msgstr "Abrir Monitor 404"
+
+msgid "Open IA Track"
+msgstr "Abrir IA Track"
+
+msgid "Open Links"
+msgstr ""
+
+msgid "Open Media Tools"
+msgstr "Abrir Herramientas de Medios"
+
+msgid "Optimize all images on demand"
+msgstr "Optimizar todas las imágenes bajo demanda"
+
+msgid "Optimize all images when image is requested."
+msgstr "Optimizar todas las imágenes cuando se solicita la imagen."
+
+msgid "Optimize your WordPress performance and security with these advanced settings."
+msgstr "Optimiza el rendimiento y seguridad de tu WordPress con estas configuraciones avanzadas."
+
+msgid "Pages without external links found"
+msgstr ""
+
+msgid "Pages without internal links found"
+msgstr ""
+
+msgid "Password"
+msgstr "Contraseña"
+
+msgid "Performance and security"
+msgstr "Rendimiento y seguridad"
+
+msgid "Please resend the complete plugin."
+msgstr "Por favor, reenvíe el plugin completo."
+
+msgid "Protect your WordPress with these advanced security settings."
+msgstr "Protege tu WordPress con estas configuraciones avanzadas de seguridad."
+
+msgid "Recent AI Visits"
+msgstr ""
+
+msgid "Refresh list"
+msgstr "Actualizar lista"
+
+msgid "Remove WordPress README file"
+msgstr "Eliminar archivo README de WordPress"
+
+msgid "Remove all broken images"
+msgstr ""
+
+msgid "Remove all broken links"
+msgstr "Eliminar todos los enlaces rotos"
+
+msgid "Remove broken images"
+msgstr "Eliminar imágenes rotas"
+
+msgid "Remove metadata"
+msgstr "Eliminar metadatos"
+
+msgid "Removes EXIF and other metadata from images during upload and bulk rename operations."
+msgstr "Elimina EXIF y otros metadatos de imágenes durante carga y operaciones de renombrado masivo."
+
+msgid "Removes README.html file that may expose WordPress version"
+msgstr "Elimina archivo README.html que puede exponer la versión de WordPress"
+
+msgid "Removes image attachments not used in post and page content and not set as featured."
+msgstr "Elimina adjuntos de imagen no utilizados en el contenido de posts y páginas y no establecidos como destacados."
+
+msgid "Renames the featured image files of all posts to the slug of each post title, with progress."
+msgstr "Renombra los archivos de imagen destacada de todos los posts al slug del título de cada post, con progreso."
+
+msgid "Renames the image file to the post title slug."
+msgstr "Renombra el archivo de imagen al slug del título del post."
+
+msgid "Requirements not met"
+msgstr "Requisitos no cumplidos"
+
+msgid "Results"
+msgstr "Resultados"
+
+msgid "Rewrite rules flushed successfully"
+msgstr "Reglas de reescritura actualizadas exitosamente"
+
+msgid "SEO friendly images"
+msgstr "Imágenes SEO friendly"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Save Account Settings"
+msgstr "Guardar Configuración de Cuenta"
+
+msgid "Save Technical SEO settings"
+msgstr "Guardar configuración de SEO Técnico"
+
+msgid "Save security settings"
+msgstr "Guardar configuración de seguridad"
+
+msgid "Save settings"
+msgstr "Guardar configuración"
+
+msgid "Save sitemap settings"
+msgstr "Guardar configuración de sitemap"
+
+msgid "Search for missing images in post content and featured images, with progress."
+msgstr "Buscar imágenes faltantes en el contenido de posts e imágenes destacadas, con progreso."
+
+msgid "Security settings"
+msgstr "Configuración de seguridad"
+
+msgid "Settings"
+msgstr "Configuración"
+
+msgid "Settings saved successfully."
+msgstr "Configuración guardada exitosamente."
+
+msgid "Sitemap"
+msgstr "Sitemap"
+
+msgid "Sitemap not found"
+msgstr "Sitemap no encontrado"
+
+msgid "Sitemaps"
+msgstr "Sitemaps"
+
+msgid "Some options may affect site functionality."
+msgstr "Algunas opciones pueden afectar la funcionalidad del sitio."
+
+msgid "Start rename"
+msgstr ""
+
+msgid "Technical SEO"
+msgstr "SEO Técnico"
+
+msgid "The modules below were not found and activation was interrupted:"
+msgstr "Los módulos siguientes no se encontraron y la activación fue interrumpida:"
+
+msgid "This month"
+msgstr "Este mes"
+
+msgid "This week"
+msgstr "Esta semana"
+
+msgid "Title to links"
+msgstr "Título para enlaces"
+
+msgid "Today"
+msgstr "Hoy"
+
+msgid "Total 404s"
+msgstr "Total de 404s"
+
+msgid "Total AI Visits"
+msgstr ""
+
+msgid "Track visits from AI platforms and chatbots"
+msgstr ""
+
+msgid "Track visits from AI platforms like ChatGPT, Gemini, Claude, and other AI tools."
+msgstr ""
+
+msgid "Track visits from AI platforms like ChatGPT, Gemini, and other AI tools."
+msgstr "Rastrea visitas de plataformas de IA como ChatGPT, Gemini y otras herramientas de IA."
+
+msgid "Unauthorized"
+msgstr "No autorizado"
+
+msgid "View"
+msgstr ""
+
+msgid "Warning:"
+msgstr "Advertencia:"
+
+msgid "Welcome to Facilitated Routines"
+msgstr "Bienvenido a Facilitated Routines"
+
+msgid "When enabled, the plugin will automatically log all 404 errors on your website."
+msgstr "Cuando esté habilitado, el plugin registrará automáticamente todos los errores 404 en tu sitio web."
+
+msgid "WordPress %1$s and PHP %2$s required."
+msgstr "WordPress %1$s y PHP %2$s requeridos."
+
+msgid "\"nofollow\" to external links"
+msgstr "\"nofollow\" para enlaces externos"
+
+msgid "\"noreferrer noopener external\" to external links"
+msgstr "\"noreferrer noopener external\" para enlaces externos"
+
+msgid "ads.txt"
+msgstr "ads.txt"
+
+msgid "ads.txt cleared successfully."
+msgstr "ads.txt limpiado correctamente."
+
+msgid "ads.txt saved successfully."
+msgstr "ads.txt guardado correctamente."
+
+msgid "llms.txt"
+msgstr "llms.txt"
+
+msgid "llms.txt created with default content."
+msgstr "llms.txt creado con contenido predeterminado."
+
+msgid "llms.txt saved successfully."
+msgstr "llms.txt guardado correctamente."
+
+msgid "no featured image"
+msgstr "sin imagen destacada"
+
+msgid "problems loading modules:"
+msgstr "problemas cargando módulos:"
+
+msgid "robots.txt"
+msgstr "robots.txt"
+
+msgid "robots.txt created with default content."
+msgstr "robots.txt creado con contenido predeterminado."
+
+msgid "robots.txt saved successfully."
+msgstr "robots.txt guardado correctamente."
+
+msgid "your@email.com"
+msgstr "su@email.com"
+
