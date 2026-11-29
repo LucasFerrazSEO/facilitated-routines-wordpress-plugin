@@ -1,0 +1,758 @@
+# Translation file for Facilitated Routines
+# Copyright (C) 2025
+# This file is distributed under the same license as the Facilitated Routines package.
+msgid ""
+msgstr ""
+"Project-Id-Version: Facilitated Routines\n"
+"POT-Creation-Date: 2025-10-14 16:20+0000\n"
+"PO-Revision-Date: 2025-10-14 16:20+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: facilitated-routines\n"
+
+#: includes\facilitated-routines-settings.php
+msgid "\"nofollow\" to external links"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "\"noreferrer noopener external\" to external links"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "404 Monitor"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "AI Platform Statistics"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Account"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Account Settings"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Alt & title to images"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Automate repetitive tasks and optimize your WordPress"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Automatically adds alt and title attributes to all images in front-end, unless they already have them."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Automatically adds rel=\"nofollow\" to all external links in front-end, unless they already have it."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Automatically adds rel=\"noreferrer noopener external\" to all external links in front-end, unless they already have it."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Automatically adds title attributes to all links in front-end, unless they already have them."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Automatically fills the image description with the post title when renaming images."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Automatically fills the image title with the post title when renaming images."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Automatically improve your website SEO by adding missing attributes to images and links."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Automatically opens external links in new tabs by adding target=\"_blank\", unless they already have it."
+msgstr ""
+
+#: includes\admin-ui.php
+#: includes\facilitated-routines-settings.php
+msgid "Back to Main Page"
+msgstr ""
+
+#: includes\broken-images.php
+msgid "Broken images"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Broken links found"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Bulk rename"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Choose a tool from the menu to get started:"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Clean media"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Clean unused media"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Clear"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Clear all logs"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Configure how the plugin manages your images for better performance and SEO."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Configure plugin options and settings"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Create .htaccess in uploads directory"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Create .htaccess in wp-content directory"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Create .htaccess in wp-includes directory"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Create .webp version for original and sizes when possible."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Create or edit the ads.txt file for your website. This file helps advertisers verify authorized digital sellers for your website."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Create or edit the llms.txt file for your website. This file provides information about your site for AI models and language learning systems."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Create or edit the robots.txt file for your website. This file tells search engines how to crawl your site."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Creates .htaccess file in uploads folder to block script execution"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Creates .htaccess file in wp-content folder for enhanced security"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Creates .htaccess file in wp-includes folder for additional protection"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Default"
+msgstr ""
+
+#: includes\broken-links.php
+msgid "Edit"
+msgstr ""
+
+#: includes\broken-links.php
+msgid "Edit Post"
+msgstr ""
+
+#: includes\broken-images.php
+#: includes\find-missing-featured.php
+msgid "Edit post"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Email Address"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Enable 404 monitoring"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Enable IA Track monitoring"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Enable sitemaps"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Enable the module above to start tracking AI visits to your website."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Enables the generation of XML sitemaps."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Enter ads.txt content here..."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Enter llms.txt content here..."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Enter robots.txt content here..."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Enter your email address for account notifications."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Enter your password"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Error clearing ads.txt file."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Error creating llms.txt file."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Error creating robots.txt file."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Error saving ads.txt file."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Error saving llms.txt file."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Error saving robots.txt file."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "External links in new tabs"
+msgstr ""
+
+#: facilitated-routines.php
+#: includes\admin-ui.php
+msgid "Facilitated Routines"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Fill image description"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Fill image title"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Find and remove broken links from your website content, and find pages without internal/external links."
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Find and remove broken links from your website content. This will scan all posts and pages for links that return 404 or other error codes."
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Find and remove broken links, and find pages without internal links"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Find broken images"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Find broken links"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Find pages without external links"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Find pages without internal links"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Find posts"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Find posts without featured image"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Find published posts and pages that do not contain any external links. This helps identify content that may need external references for better authority and credibility."
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Find published posts and pages that do not contain any internal links. This helps identify content that may need better internal linking for SEO."
+msgstr ""
+
+#: includes\broken-links.php
+msgid "Found %d posts and pages to scan"
+msgstr ""
+
+#: includes\broken-links.php
+msgid "Found %d published posts and pages to scan for external links"
+msgstr ""
+
+#: includes\broken-links.php
+msgid "Found %d published posts and pages to scan for internal links"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "General Settings"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Generate XML sitemaps for better SEO. Configure which content types to include and enable automatic updates."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Generate all thumbnails on demand"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Generate news sitemap for recent posts (last 2 days)."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Generate sitemap for %s."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Generate sitemap for author pages."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Generate sitemap for blog posts."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Generate sitemap for static pages."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Generates WebP files from JPG and PNG whenever possible."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Generates all sizes when requested."
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Go to Settings"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "IA Track"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "IA Track Settings"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "IA Track is disabled"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Image settings"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Include %s"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Include authors"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Include news sitemap"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Include pages"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Include posts"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Leave blank to keep your current password."
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Links"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "List posts without featured images with progress."
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Loading 404 logs..."
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Manage and optimize your website media"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Manage and optimize your website media and images."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Manage your account information and credentials."
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Media Tools"
+msgstr ""
+
+#: facilitated-routines.php
+msgid "Missing files"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Monitor Settings"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Monitor all 404 errors on your website"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Monitor all 404 errors on your website."
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Monitor all 404 errors on your website. View URLs that visitors tried to access but don\\'t exist, along with details like referrer, IP address, and access count."
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Need to configure plugin options?"
+msgstr ""
+
+#: includes\wp-hardening.php
+msgid "No feed available, please visit our <a href=\"%s\">homepage</a>!"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Open 404 Monitor"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Open IA Track"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Open Links"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Open Media Tools"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Optimize all images on demand"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Optimize all images when image is requested."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Optimize your WordPress performance and security with these advanced settings."
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Pages without external links found"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Pages without internal links found"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Password"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Performance and security"
+msgstr ""
+
+#: facilitated-routines.php
+msgid "Please resend the complete plugin."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Protect your WordPress with these advanced security settings."
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Recent AI Visits"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Refresh list"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Remove WordPress README file"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Remove all broken images"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Remove all broken links"
+msgstr ""
+
+#: includes\broken-images.php
+msgid "Remove broken images"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Remove metadata"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Removes EXIF and other metadata from images during upload and bulk rename operations."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Removes README.html file that may expose WordPress version"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Removes image attachments not used in post and page content and not set as featured."
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Renames the featured image files of all posts to the slug of each post title, with progress."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Renames the image file to the post title slug."
+msgstr ""
+
+#: facilitated-routines.php
+msgid "Requirements not met"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Results"
+msgstr ""
+
+#: includes\sitemap.php
+msgid "Rewrite rules flushed successfully"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "SEO friendly images"
+msgstr ""
+
+#: includes\admin-ui.php
+#: includes\facilitated-routines-settings.php
+msgid "Save"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Save Account Settings"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Save Technical SEO settings"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Save security settings"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Save settings"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Save sitemap settings"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Search for missing images in post content and featured images, with progress."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Security settings"
+msgstr ""
+
+#: facilitated-routines.php
+#: includes\admin-ui.php
+#: includes\facilitated-routines-settings.php
+msgid "Settings"
+msgstr ""
+
+#: includes\ia-track.php
+msgid "Settings saved successfully."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Sitemap"
+msgstr ""
+
+#: includes\sitemap.php
+msgid "Sitemap not found"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Sitemaps"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Some options may affect site functionality."
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Start rename"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Technical SEO"
+msgstr ""
+
+#: facilitated-routines.php
+msgid "The modules below were not found and activation was interrupted:"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "This month"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "This week"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Title to links"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Today"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Total 404s"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Total AI Visits"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Track visits from AI platforms and chatbots"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Track visits from AI platforms like ChatGPT, Gemini, Claude, and other AI tools."
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Track visits from AI platforms like ChatGPT, Gemini, and other AI tools."
+msgstr ""
+
+#: includes\bulk-rename.php
+#: includes\sitemap.php
+msgid "Unauthorized"
+msgstr ""
+
+#: includes\broken-links.php
+msgid "View"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "Warning:"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "Welcome to Facilitated Routines"
+msgstr ""
+
+#: includes\admin-ui.php
+msgid "When enabled, the plugin will automatically log all 404 errors on your website."
+msgstr ""
+
+#: facilitated-routines.php
+msgid "WordPress %1$s and PHP %2$s required."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "ads.txt"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "ads.txt cleared successfully."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "ads.txt saved successfully."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "llms.txt"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "llms.txt created with default content."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "llms.txt saved successfully."
+msgstr ""
+
+#: includes\find-missing-featured.php
+msgid "no featured image"
+msgstr ""
+
+#: facilitated-routines.php
+msgid "problems loading modules:"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "robots.txt"
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "robots.txt created with default content."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "robots.txt saved successfully."
+msgstr ""
+
+#: includes\facilitated-routines-settings.php
+msgid "your@email.com"
+msgstr ""
+
