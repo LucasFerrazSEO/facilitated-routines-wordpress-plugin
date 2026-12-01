@@ -32,7 +32,7 @@ class PlanRoutes {
 			'id'        => Api::field( 'integer', __( 'Plan.', 'facilitated-routines' ) ),
 			'operation' => Api::field( 'string', __( 'Operation.', 'facilitated-routines' ) ),
 			'status'    => Api::field( 'string', __( 'Status.', 'facilitated-routines' ) ),
-			'hash'      => Api::field( 'string', __( 'Summary, asked in the confirmation.', 'facilitated-routines' ) ),
+			'hash'      => Api::field( 'string', __( 'Checksum, asked in the confirmation.', 'facilitated-routines' ) ),
 			'expires'   => Api::field( 'string', __( 'End of the time to confirm, in UTC.', 'facilitated-routines' ) ),
 			'truncated' => Api::field( 'boolean', __( 'Whether there were more items than a plan holds.', 'facilitated-routines' ) ),
 			'left_out'  => Api::field( 'integer', __( 'Items left out because the history has no room for them.', 'facilitated-routines' ) ),

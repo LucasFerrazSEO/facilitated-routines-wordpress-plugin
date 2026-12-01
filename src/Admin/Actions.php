@@ -77,6 +77,10 @@ class Actions {
 				$result = self::schedule();
 				$text   = __( 'The schedule was saved.', 'facilitated-routines' );
 				break;
+			case 'welcome':
+				$result = null;
+				Welcome::skip( $user );
+				break;
 			case 'days':
 				$result = self::days();
 				$text   = __( 'Saved.', 'facilitated-routines' );

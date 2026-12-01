@@ -58,7 +58,7 @@ class Labels {
 			'ia_track_enabled'               => array( __( 'Count AI agents and people sent by AI sites', 'facilitated-routines' ), '' ),
 			'sitemap_enabled'                => array( __( 'Sitemap of this plugin', 'facilitated-routines' ), '' ),
 			'journal_days'                   => array( __( 'Days to undo a change', 'facilitated-routines' ), __( 'From 7 to 365. After that, the previous value is deleted.', 'facilitated-routines' ) ),
-			'quarantine_days'                => array( __( 'Days a file stays in quarantine', 'facilitated-routines' ), __( 'From 7 to 365. After that, and 7 days after the notice in the panel, the file is deleted.', 'facilitated-routines' ) ),
+			'quarantine_days'                => array( __( 'Days of a file in quarantine that has a deadline', 'facilitated-routines' ), __( 'From 7 to 365. After that, and 7 days after the notice in the panel, the file is deleted. Media and files you send to the quarantine have no deadline: they stay until you restore them. The copy made before the location is erased follows the days of the history.', 'facilitated-routines' ) ),
 			'schedule'                       => array( __( 'Schedule of the routines', 'facilitated-routines' ), '' ),
 		);
 	}

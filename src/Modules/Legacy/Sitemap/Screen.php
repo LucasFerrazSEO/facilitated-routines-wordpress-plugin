@@ -43,7 +43,7 @@ class Screen {
 			list( $title, $note ) = self::texts( (string) $slug, $source['label'] );
 			Ui::toggle( $source['option'], Sources::is_on( $source ), $title, $note );
 		}
-		echo '</fieldset><p><button type="submit" class="button button-primary">' . esc_html__( 'Save', 'facilitated-routines' ) . '</button></p></form>';
+		echo '</fieldset><p class="fr-save"><span>' . esc_html__( 'Nothing changes before you save.', 'facilitated-routines' ) . '</span> <button type="submit" class="button button-primary">' . esc_html__( 'Save', 'facilitated-routines' ) . '</button></p></form>';
 	}
 
 	/**

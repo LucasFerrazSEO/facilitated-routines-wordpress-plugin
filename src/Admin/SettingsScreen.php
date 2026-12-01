@@ -104,7 +104,6 @@ class SettingsScreen {
 			'retention'   => __( 'History and quarantine', 'facilitated-routines' ),
 		);
 		$open   = isset( $panels[ Ui::query( 'tab' ) ] ) ? Ui::query( 'tab' ) : 'adjustments';
-		echo '<p>' . esc_html__( 'A change saved here goes to the history and can be undone there.', 'facilitated-routines' ) . '</p>';
 		echo '<div class="fr-tabs" data-fr-tabs="' . esc_attr( $open ) . '"><ul class="fr-tablist" aria-label="' . esc_attr__( 'Groups of options', 'facilitated-routines' ) . '">';
 		foreach ( $panels as $id => $name ) {
 			echo '<li><a href="#fr-panel-' . esc_attr( $id ) . '" id="fr-tab-' . esc_attr( $id ) . '">' . esc_html( $name ) . '</a></li>';
@@ -132,7 +131,7 @@ class SettingsScreen {
 				$this->toggle( 'feed_block' );
 			}
 		}
-		echo '</fieldset><fieldset class="fr-groups"><legend>' . esc_html( Labels::setting( 'admin_bar_roles' ) ) . '</legend><input type="hidden" name="faciro_admin_bar_roles[]" value="">';
+		echo '</fieldset><fieldset class="fr-groups fr-section"><legend>' . esc_html( Labels::setting( 'admin_bar_roles' ) ) . '</legend><input type="hidden" name="faciro_admin_bar_roles[]" value="">';
 		$roles = (array) get_option( 'faciro_admin_bar_roles', array() );
 		foreach ( wp_roles()->role_names as $role => $name ) {
 			echo '<label><input type="checkbox" name="faciro_admin_bar_roles[]" value="' . esc_attr( (string) $role ) . '" ' . checked( in_array( $role, $roles, true ), true, false ) . '> ' . esc_html( translate_user_role( $name ) ) . '</label>';
@@ -211,7 +210,7 @@ class SettingsScreen {
 			)
 		);
 		foreach ( Actions::DAYS as $key ) {
-			echo '<p><label for="faciro-' . esc_attr( $key ) . '">' . esc_html( $all[ $key ][0] ) . '</label> <input type="number" id="faciro-' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '" value="' . (int) Repository::get( $key ) . '" min="7" max="365" required class="small-text" aria-describedby="faciro-' . esc_attr( $key ) . '-note"></p><p class="description" id="faciro-' . esc_attr( $key ) . '-note">' . esc_html( $all[ $key ][1] ) . '</p>';
+			echo '<div class="fr-option"><div><label for="faciro-' . esc_attr( $key ) . '">' . esc_html( $all[ $key ][0] ) . '</label><p class="description" id="faciro-' . esc_attr( $key ) . '-note">' . esc_html( $all[ $key ][1] ) . '</p></div><input type="number" id="faciro-' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '" value="' . (int) Repository::get( $key ) . '" min="7" max="365" required class="small-text" aria-describedby="faciro-' . esc_attr( $key ) . '-note"></div>';
 		}
 		$this->close();
 	}
@@ -235,7 +234,7 @@ class SettingsScreen {
 	 * @return void
 	 */
 	private function close() {
-		echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Save', 'facilitated-routines' ) . '</button></p></form>';
+		echo '<p class="fr-save"><span>' . esc_html__( 'Nothing changes before you save.', 'facilitated-routines' ) . '</span> <button type="submit" class="button button-primary">' . esc_html__( 'Save', 'facilitated-routines' ) . '</button></p></form>';
 	}
 
 	/**

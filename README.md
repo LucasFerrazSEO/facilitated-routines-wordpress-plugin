@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| Version | 2.7.0 |
+| Version | 2.8.0 |
 | Requires | WordPress 6.9 and PHP 7.4 or later |
 | License and price | GPL-2.0-or-later, free, no paid version |
-| Languages | English, Portuguese and Spanish |
+| Languages | English, Spanish, German, Japanese, French, Portuguese (Brazil and Portugal), Russian and Italian |
 | Interfaces | Panel, REST API, WP-CLI, hooks and read-only abilities |
 | Install from | [WordPress.org](https://wordpress.org/plugins/facilitated-routines/) |
 
@@ -37,7 +37,7 @@
 
 ## Requirements
 
-WordPress 6.9 or later and PHP 7.4 or later. The tests of version 2.7.0 ran on WordPress 6.9, 7.1 and 7.2 RC3, with PHP 7.4, 8.5 and 8.6 and with MariaDB 10.6 and 11.8 and MySQL 8.4, on a single site and on a multisite network.
+WordPress 6.9 or later and PHP 7.4 or later. The tests of version 2.8.0 ran on WordPress 6.9, 7.1 and 7.2 RC3, with PHP 7.4, 8.5 and 8.6 and with MariaDB 10.6 and 11.8 and MySQL 8.4, on a single site and on a multisite network.
 
 ## Installation
 
@@ -52,7 +52,7 @@ Every routine that changes content, media or the database has the same four step
 3. **Confirm.** You type the number of selected items. A list older than 30 minutes has to be made again.
 4. **Undo.** The history keeps who, when and the previous value for 30 days (from 7 to 365).
 
-![History of changes, with the user, the date and the button to undo each one](.wordpress-org/screenshot-2.png)
+![History of changes, with the user, the date, the days left and the button to undo each one](.wordpress-org/screenshot-2.png)
 
 ## Features
 
@@ -62,6 +62,7 @@ Every routine that changes content, media or the database has the same four step
 - An address is only listed as broken after failing on two different days. Answers that are not conclusive go to a separate list.
 - Removing a broken link keeps its text. Removing a broken image asks its address again first.
 - Broken featured images listed and removed from their posts.
+- A bar with how many addresses are in each situation.
 
 ### Unused images and media library
 
@@ -85,13 +86,13 @@ Every routine that changes content, media or the database has the same four step
 
 ### 404 log and AI bot log
 
-- 404 errors by day, without data about the visitor.
+- 404 errors by day, without data about the visitor, with the last 14 days in a chart and in a table.
 - AI agents that open pages: 26 known by exact name, among them GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Applebot, Amazonbot, CCBot and meta-externalagent. They are checked against the addresses published by their operators, when there is a list.
 - People sent by ChatGPT, Gemini, Claude, Copilot, Perplexity and other AI sites, in a separate report.
 
 ### Files of the site
 
-- Editors of robots.txt, ads.txt and llms.txt, with versions, comparison and restoration. The llms.txt editor suggests a draft made from your published content.
+- Editors of robots.txt, ads.txt and llms.txt, with versions, comparison line by line and restoration. The llms.txt editor suggests a draft made from your published content.
 - Option to deny PHP files in the uploads folder (Apache and LiteSpeed, with the lines for Nginx) and to remove the readme.html of WordPress.
 
 ### Database and updates
@@ -111,7 +112,9 @@ Every routine that changes content, media or the database has the same four step
 
 ### Panel and automation
 
-- Overview, history with undo by item or by batch, quarantine, queue, schedule, and import and export of the settings in JSON.
+- Overview with what waits for your decision, and a first screen to choose where to start.
+- History with undo by item or by batch, the days left and a filter for what can still be undone.
+- Quarantine with a small picture of each image, queue, schedule, and import and export of the settings in JSON.
 - Weekly summary by e-mail, off until each administrator turns it on.
 - Network panel for multisite.
 - Tests in Site Health, and detection of other SEO, cache and CDN tools, without requests.
@@ -127,7 +130,7 @@ Every routine that changes content, media or the database has the same four step
 - [Hooks](docs/hooks.md) for operations, tasks, places where images may be in use, AI agents, summary and limits.
 - Three capabilities: `faciro_view`, `faciro_run` and `faciro_manage`.
 
-The interface is in English, Portuguese and Spanish, can be used by keyboard and works without JavaScript.
+The interface is in English, Spanish, German, Japanese, French, Portuguese (Brazil and Portugal), Russian and Italian, can be used by keyboard and works without JavaScript.
 
 ## What it does not do
 
@@ -163,6 +166,10 @@ Turn on the AI log in Settings and open Facilitated Routines > Traffic > AI agen
 ### How do I edit llms.txt in WordPress?
 
 Open Facilitated Routines > Files. The editor has a suggested draft, previous versions and restoration.
+
+### In which languages is the plugin available?
+
+English, Spanish (Spain), German, Japanese, French, Portuguese (Brazil and Portugal), Russian and Italian. Other variants of these languages show the interface in English.
 
 ### Does it replace an SEO plugin?
 

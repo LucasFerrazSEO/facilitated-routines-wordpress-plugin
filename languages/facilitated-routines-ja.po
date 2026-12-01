@@ -1,0 +1,4493 @@
+# Copyright (C) 2026 Lucas Ferraz SEO
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Facilitated Routines - Safe Site Maintenance 2.8.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/facilitated-routines\n"
+"PO-Revision-Date: 2026-12-01T12:00:00+00:00\n"
+"Last-Translator: Lucas Ferraz SEO\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: facilitated-routines\n"
+
+#. Plugin Name of the plugin
+#: facilitated-routines.php
+msgid "Facilitated Routines - Safe Site Maintenance"
+msgstr "Facilitated Routines - 安全なサイトメンテナンス"
+
+#. Description of the plugin
+#: facilitated-routines.php
+msgid "Maintenance routines that show what they would do, wait for your confirmation and can be undone: links, images, unused media, files of the site, 404 and AI logs, database cleanup and WordPress adjustments."
+msgstr "実行内容を事前に表示し、確定を待ってから動作し、元に戻すこともできるメンテナンスルーチン: リンク、画像、未使用のメディア、サイトのファイル、404 と AI のログ、データベースのクリーンアップ、WordPress の調整。"
+
+#. Author of the plugin
+#: facilitated-routines.php
+msgid "Lucas Ferraz SEO"
+msgstr "Lucas Ferraz SEO"
+
+#. Author URI of the plugin
+#: facilitated-routines.php
+msgid "https://lucasferrazseo.com"
+msgstr "https://lucasferrazseo.com"
+
+#: facilitated-routines.php:34 facilitated-routines.php:40
+msgid "Requirements not met"
+msgstr "要件を満たしていません"
+
+#. translators: %1$s: WordPress version, %2$s: PHP version
+#: facilitated-routines.php:36
+#, php-format
+msgid "WordPress %1$s and PHP %2$s required."
+msgstr "WordPress %1$s と PHP %2$s が必要です。"
+
+#: facilitated-routines.php:53 facilitated-routines.php:54
+msgid "Missing files"
+msgstr "ファイルが不足しています"
+
+#: facilitated-routines.php:53
+msgid "The modules below were not found and activation was interrupted:"
+msgstr "以下のモジュールが見つからなかったため、有効化を中断しました:"
+
+#: facilitated-routines.php:53
+msgid "Please resend the complete plugin."
+msgstr "プラグイン一式をもう一度アップロードしてください。"
+
+#: facilitated-routines.php:93 src/Admin/Menu.php:106 src/Migration/Screen.php:112 src/Modules/Abilities/ReadAbilities.php:43 src/Modules/Legacy/FeedBlock.php:121 src/Modules/Maintenance/Screen.php:58 src/Modules/Network/Screen.php:42 src/Security/Notice.php:61
+msgid "Facilitated Routines"
+msgstr "Facilitated Routines"
+
+#: facilitated-routines.php:93
+msgid "some items need attention. If a file is listed, it is missing from the plugin folder:"
+msgstr "対応が必要な項目があります。ファイル名が表示されている場合、そのファイルがプラグインのフォルダーにありません:"
+
+#: facilitated-routines.php:126 src/Admin/Labels.php:84 src/Admin/Labels.php:242 src/Admin/Menu.php:64 src/Admin/Menu.php:95
+msgid "Settings"
+msgstr "設定"
+
+#: src/Admin/Actions.php:54
+msgid "The change was undone."
+msgstr "変更を元に戻しました。"
+
+#: src/Admin/Actions.php:61
+msgid "The file is back in its place."
+msgstr "ファイルを元の場所に戻しました。"
+
+#: src/Admin/Actions.php:68
+msgid "The task was cancelled."
+msgstr "タスクをキャンセルしました。"
+
+#: src/Admin/Actions.php:78
+msgid "The schedule was saved."
+msgstr "スケジュールを保存しました。"
+
+#: src/Admin/Actions.php:86
+msgid "Saved."
+msgstr "保存しました。"
+
+#: src/Admin/Actions.php:89 src/Admin/PlanForm.php:133 src/Admin/PlanForm.php:147 src/Admin/PlanForm.php:158 src/Security/Plan.php:45 src/Security/Plan.php:190
+msgid "Unknown operation."
+msgstr "不明な操作です。"
+
+#: src/Admin/Actions.php:145 src/Admin/Actions.php:178 src/Admin/HeldPicture.php:263 src/Admin/PlanForm.php:130 src/Cli/Commands.php:550 src/Migration/Screen.php:138 src/Modules/Content/Screen.php:129 src/Modules/Digest/Digest.php:36 src/Modules/Files/FilesScreen.php:72 src/Modules/Files/UploadsHtaccess.php:369 src/Modules/Legacy/FeedBlock.php:94 src/Modules/Maintenance/Screen.php:69 src/Modules/Maintenance/Screen.php:74 src/Modules/Traffic/NotFoundScreen.php:46 src/Operations/AltOperation.php:159 src/Rest/Api.php:83 src/Rest/HistoryRoutes.php:236 src/Rest/MigrationRoutes.php:87 src/Rest/TrafficRoutes.php:252 src/Security/Journal.php:265 src/Security/Plan.php:498
+msgid "Unauthorized"
+msgstr "権限がありません"
+
+#. translators: 1: name of the chart, 2: sum, 3: number of days.
+#: src/Admin/Charts.php:31
+#, php-format
+msgid "%1$s: %2$s in %3$d days."
+msgstr "%1$s: %3$d 日間で合計 %2$s。"
+
+#. translators: 1: number, 2: day.
+#: src/Admin/Charts.php:34
+#, php-format
+msgid "The highest was %1$s, on %2$s."
+msgstr "最も多かったのは %2$s の %1$s です。"
+
+#: src/Admin/Charts.php:37
+msgid "The numbers are in the table below."
+msgstr "数値は下の表にあります。"
+
+#: src/Admin/Charts.php:42
+msgid "The same numbers in a table"
+msgstr "同じ数値を表で見る"
+
+#: src/Admin/Charts.php:47
+msgid "Day"
+msgstr "日"
+
+#: src/Admin/Charts.php:47
+msgid "Number"
+msgstr "数"
+
+#. translators: %s: number. The sign of percentage goes after it.
+#: src/Admin/Charts.php:67
+#, php-format
+msgid "%s%%"
+msgstr "%s%%"
+
+#: src/Admin/Diff.php:67
+msgid "Added:"
+msgstr "追加:"
+
+#: src/Admin/Diff.php:67
+msgid "Removed:"
+msgstr "削除:"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:57
+#, php-format
+msgid "Start with a %1$ssimulation%2$s"
+msgstr "まずは%1$sシミュレーション%2$sから"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:57
+msgid "It only reads and lists. You decide after that, with time, what changes."
+msgstr "読み取って一覧にするだけです。何を変更するかは、その後でじっくり決められます。"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:59
+#, php-format
+msgid "It shows before it changes. %1$sAnd it keeps the way back.%2$s"
+msgstr "変更の前に見せる。%1$s戻す手段も残す。%2$s"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:59
+msgid "Every routine shows what it would do and waits for your confirmation. What can be undone stays in the history; what cannot says so before."
+msgstr "どのルーチンも、実行内容を表示して確定を待ちます。元に戻せるものは履歴に残り、戻せないものは事前にそのことを知らせます。"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:61
+#, php-format
+msgid "What is missing in your %1$scontent%2$s"
+msgstr "%1$sコンテンツ%2$sに足りないもの"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:61
+msgid "Lists of what gets in the way of readers and search engines. Opening them changes no post."
+msgstr "読者や検索エンジンの妨げになるものの一覧です。開いても投稿は変更されません。"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:63
+#, php-format
+msgid "Broken only after %1$stwo days%2$s"
+msgstr "切れたと判定するのは%1$s 2 日%2$s失敗してから"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:63
+msgid "A failure of minutes does not become an alarm: an address is only listed as broken after failing on two different days."
+msgstr "数分間の障害で警告を出すことはありません。URL が切れたものとして一覧に載るのは、異なる 2 日に失敗した後だけです。"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:65
+#, php-format
+msgid "Addresses that do not exist, %1$swatching nobody%2$s"
+msgstr "存在しない URL を、%1$s誰も追跡せずに%2$s記録"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:65
+msgid "Counts the path and how many times, by day. No IP address, browser, referring page or parameters."
+msgstr "パスと回数を日ごとに数えます。IP アドレス、ブラウザー、参照元ページ、パラメーターは記録しません。"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:67
+#, php-format
+msgid "Which %1$sAI agents%2$s read your site"
+msgstr "サイトを読んでいる%1$s AI エージェント%2$s"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:67
+msgid "Two separate reports: agents that open pages, and people sent by AI sites."
+msgstr "2 つの独立したレポート: ページを開くエージェントと、AI サイトから来た人。"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:69
+#, php-format
+msgid "Edit %1$srobots, ads and llms%2$s with a net below"
+msgstr "%1$srobots、ads、llms%2$s を安心して編集"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:69
+msgid "You see the difference before anything is written, and can restore a previous version."
+msgstr "書き込む前に差分を確かめられ、以前のバージョンを復元することもできます。"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:71
+#, php-format
+msgid "Update with %1$sbefore and after%2$s"
+msgstr "%1$s前後を比べながら%2$s更新"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:71
+msgid "Save how the pages are, update the site and see what changed in up to 60 addresses."
+msgstr "ページの状態を保存してからサイトを更新し、最大 60 件の URL で何が変わったかを確かめます。"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:73
+#, php-format
+msgid "Who changed what, and %1$show to go back%2$s"
+msgstr "誰が何を変えたか、%1$sどう戻すか%2$s"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:73
+msgid "Everything the plugin changed, with the value before when it can be undone. A change made again by someone else after it is not undone."
+msgstr "プラグインによる変更のすべてです。元に戻せるものには変更前の値もあります。その後に別の人が再び変更したものは、元に戻されません。"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:75
+#, php-format
+msgid "Kept, %1$snot deleted%2$s"
+msgstr "%1$s削除せずに%2$s保管"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:75
+msgid "The files leave their place in the uploads folder and wait here. They come back identical, with their image in the library."
+msgstr "ファイルは uploads フォルダーの元の場所を離れ、ここで待機します。戻すときは、ライブラリの画像とともに、まったく同じ状態に戻ります。"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:77
+#, php-format
+msgid "Long work %1$sgoes on from where it stopped%2$s"
+msgstr "長い作業も%1$s中断したところから続行%2$s"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:77 src/Admin/Ui.php:470
+msgid "The routines run in parts, in WP-Cron, when someone opens the site."
+msgstr "ルーチンは、誰かがサイトを開いたときに WP-Cron で少しずつ実行されます。"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:79
+#, php-format
+msgid "Turn on only %1$swhat makes sense%2$s"
+msgstr "%1$s必要なものだけ%2$sオンに"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:79
+msgid "A new installation starts with everything off."
+msgstr "新規インストールでは、すべてオフの状態から始まります。"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:81
+#, php-format
+msgid "Take the settings %1$sto another site%2$s"
+msgstr "設定を%1$s別のサイトへ%2$s"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:81
+msgid "A JSON file with the options and the schedule. No history, no logs and no data of people."
+msgstr "オプションとスケジュールを収めた JSON ファイルです。履歴、ログ、個人に関するデータは含まれません。"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:83
+#, php-format
+msgid "From the previous version, %1$sstep by step%2$s"
+msgstr "以前のバージョンから、%1$s一歩ずつ%2$s"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:83
+msgid "Each step is checked. If one fails, the plugin stays in read-only mode until it ends."
+msgstr "各ステップをチェックします。失敗したステップがあると、完了するまでプラグインは読み取り専用モードになります。"
+
+#. translators: %d: number of days.
+#: src/Admin/Heads.php:100 src/Admin/Ui.php:125 src/Modules/Media/Screen.php:40
+#, php-format
+msgid "%d day to undo"
+msgid_plural "%d days to undo"
+msgstr[0] "元に戻せる期間は %d 日"
+
+#: src/Admin/Heads.php:106
+msgid "For the alternative texts saved here"
+msgstr "ここで保存した代替テキストが対象です"
+
+#: src/Admin/Heads.php:108
+msgid "Each removal goes to the history"
+msgstr "削除はそれぞれ履歴に残ります"
+
+#: src/Admin/Heads.php:110
+msgid "Each file saved goes to the history"
+msgstr "保存したファイルはそれぞれ履歴に残ります"
+
+#: src/Admin/Heads.php:112
+msgid "For revisions and posts. Comments and transients have no way back"
+msgstr "リビジョンと投稿が対象です。コメントとトランジェントに戻す手段はありません"
+
+#: src/Admin/Heads.php:114
+msgid "Records have no way back"
+msgstr "記録に戻す手段はありません"
+
+#: src/Admin/Heads.php:114
+msgid "Deleting here is final, and the screen asks before"
+msgstr "ここでの削除は取り消せません。画面で事前に確認します"
+
+#: src/Admin/Heads.php:116
+msgid "Each option imported goes to the history"
+msgstr "インポートしたオプションはそれぞれ履歴に残ります"
+
+#: src/Admin/Heads.php:118
+msgid "Each option changed goes to the history"
+msgstr "変更したオプションはそれぞれ履歴に残ります"
+
+#: src/Admin/Heads.php:120
+msgid "Version 2.6.48 can be put back"
+msgstr "バージョン 2.6.48 に戻すことができます"
+
+#: src/Admin/Heads.php:120
+msgid "The options keep their names and values"
+msgstr "オプションの名前と値はそのままです"
+
+#. translators: %s: number of files.
+#: src/Admin/Heads.php:124 src/Modules/Media/Screen.php:37
+#, php-format
+msgid "%s file in quarantine"
+msgid_plural "%s files in quarantine"
+msgstr[0] "隔離中のファイル: %s 件"
+
+#. translators: %s: number of files.
+#: src/Admin/Heads.php:124 src/Admin/Overview.php:77
+msgid "They come back identical"
+msgstr "まったく同じ状態に戻ります"
+
+#: src/Admin/Heads.php:138
+msgid "Nothing to undo now"
+msgstr "現在、元に戻せるものはありません"
+
+#: src/Admin/Heads.php:138
+msgid "What you change and can be undone shows up here"
+msgstr "変更したもののうち、元に戻せるものがここに表示されます"
+
+#. translators: %s: number of changes.
+#: src/Admin/Heads.php:141
+#, php-format
+msgid "%s change can be undone"
+msgid_plural "%s changes can be undone"
+msgstr[0] "%s 件の変更を元に戻せます"
+
+#. translators: %d: number of days.
+#: src/Admin/Heads.php:143
+#, php-format
+msgid "The time of the first one ends in %d day"
+msgid_plural "The time of the first one ends in %d days"
+msgstr[0] "最も早い期限まであと %d 日です"
+
+#: src/Admin/Heads.php:158
+msgid "Simulate a routine"
+msgstr "ルーチンをシミュレーション"
+
+#: src/Admin/Heads.php:161
+msgid "See the history"
+msgstr "履歴を見る"
+
+#: src/Admin/HeldPicture.php:176 src/Rest/HistoryRoutes.php:233 src/Security/Quarantine.php:157 src/Security/Quarantine.php:236
+msgid "This file is not in the quarantine."
+msgstr "このファイルは隔離されていません。"
+
+#: src/Admin/HeldPicture.php:272
+msgid "This file has no picture to show."
+msgstr "このファイルには表示できる画像がありません。"
+
+#: src/Admin/HeldPicture.php:281
+msgid "This image is too large to be shown here."
+msgstr "この画像は大きすぎるため、ここでは表示できません。"
+
+#: src/Admin/HistoryScreen.php:60 src/Admin/Menu.php:61
+msgid "Changes"
+msgstr "変更"
+
+#: src/Admin/HistoryScreen.php:69 src/Admin/Menu.php:61 src/Admin/Menu.php:94 src/Cli/Commands.php:71 src/Modules/Network/Screen.php:66
+msgid "History"
+msgstr "履歴"
+
+#: src/Admin/HistoryScreen.php:69 src/Admin/PlanForm.php:595 src/Admin/PlanForm.php:600 src/Security/Privacy.php:74 src/Security/Privacy.php:129 src/Security/Privacy.php:149
+msgid "Item"
+msgstr "項目"
+
+#: src/Admin/HistoryScreen.php:69 src/Admin/Ui.php:150
+msgid "Way back"
+msgstr "戻す手段"
+
+#: src/Admin/HistoryScreen.php:69 src/Admin/QueueScreen.php:58 src/Admin/QueueScreen.php:141 src/Modules/Traffic/NotFoundScreen.php:191
+msgid "Actions"
+msgstr "操作"
+
+#: src/Admin/HistoryScreen.php:107 src/Admin/HistoryScreen.php:266
+msgid "The queue, or a deleted user"
+msgstr "キュー、または削除済みのユーザー"
+
+#. translators: %s: date and hour.
+#: src/Admin/HistoryScreen.php:127 src/Admin/QuarantineScreen.php:80
+#, php-format
+msgid "Until %s"
+msgstr "%s まで"
+
+#: src/Admin/HistoryScreen.php:130 src/Admin/HistoryScreen.php:133 src/Admin/PlanForm.php:560 src/Modules/Maintenance/Screen.php:200
+msgid "No undo"
+msgstr "元に戻せません"
+
+#: src/Admin/HistoryScreen.php:130
+msgid "The time to undo is over"
+msgstr "元に戻せる期間は終了しました"
+
+#. translators: %d: number of the item.
+#: src/Admin/HistoryScreen.php:155
+#, php-format
+msgid "Item %d"
+msgstr "項目 %d"
+
+#. translators: %d: number of days.
+#: src/Admin/HistoryScreen.php:176 src/Admin/Ui.php:193 src/Admin/Welcome.php:102
+msgid "Undo"
+msgstr "元に戻す"
+
+#. translators: %s: name of the item.
+#: src/Admin/HistoryScreen.php:179
+#, php-format
+msgid "Put the previous value of \"%s\" back?"
+msgstr "「%s」を変更前の値に戻しますか？"
+
+#: src/Admin/HistoryScreen.php:183
+msgid "See the batch"
+msgstr "バッチを見る"
+
+#: src/Admin/HistoryScreen.php:202
+msgid "One batch"
+msgstr "1 つのバッチ"
+
+#. translators: %d: number of changes.
+#: src/Admin/HistoryScreen.php:212
+#, php-format
+msgid "Undo %d change of this batch"
+msgid_plural "Undo the %d changes of this batch"
+msgstr[0] "このバッチの変更 %d 件を元に戻す"
+
+#: src/Admin/HistoryScreen.php:214
+msgid "Undo every change of this batch?"
+msgstr "このバッチの変更をすべて元に戻しますか？"
+
+#: src/Admin/HistoryScreen.php:229 src/Admin/HistoryScreen.php:263 src/Modules/Maintenance/Screen.php:183
+msgid "What"
+msgstr "内容"
+
+#: src/Admin/HistoryScreen.php:230 src/Admin/HistoryScreen.php:264 src/Admin/LinksScreen.php:141 src/Admin/MigrationScreen.php:63 src/Admin/QueueScreen.php:141 src/Modules/Content/Audit.php:83 src/Modules/Maintenance/Screen.php:291 src/Security/Privacy.php:75
+msgid "Status"
+msgstr "ステータス"
+
+#: src/Admin/HistoryScreen.php:233 src/Admin/LinksScreen.php:118 src/Modules/Content/Screen.php:240
+msgid "All"
+msgstr "すべて"
+
+#: src/Admin/HistoryScreen.php:239
+msgid "Only what can be undone"
+msgstr "元に戻せるもののみ"
+
+#: src/Admin/HistoryScreen.php:240 src/Modules/Content/Screen.php:244
+msgid "Filter"
+msgstr "絞り込み"
+
+#: src/Admin/HistoryScreen.php:242
+msgid "Show everything"
+msgstr "すべて表示"
+
+#: src/Admin/HistoryScreen.php:255
+msgid "Back to the history"
+msgstr "履歴に戻る"
+
+#: src/Admin/HistoryScreen.php:265
+msgid "When"
+msgstr "日時"
+
+#: src/Admin/HistoryScreen.php:266
+msgid "Who"
+msgstr "ユーザー"
+
+#: src/Admin/HistoryScreen.php:267
+msgid "Undo until"
+msgstr "元に戻せる期限"
+
+#: src/Admin/HistoryScreen.php:271 src/Admin/HistoryScreen.php:276
+msgid "Value before"
+msgstr "変更前の値"
+
+#: src/Admin/HistoryScreen.php:274
+msgid "Empty, or your account cannot see it."
+msgstr "空であるか、お使いのアカウントでは表示できません。"
+
+#: src/Admin/HistoryScreen.php:279
+msgid "Only the beginning is shown. The undo uses the complete value."
+msgstr "先頭部分のみを表示しています。元に戻すときは値全体が使われます。"
+
+#: src/Admin/HistoryScreen.php:302
+msgid "The file did not exist."
+msgstr "ファイルは存在していませんでした。"
+
+#: src/Admin/Labels.php:28
+msgid "Give the featured image the name of the post"
+msgstr "アイキャッチ画像に投稿の名前を付ける"
+
+#: src/Admin/Labels.php:28
+msgid "Renames the file of each new featured image to the slug of its post, once. Old addresses redirect."
+msgstr "新しいアイキャッチ画像のファイル名を、一度だけ投稿のスラッグに変更します。古い URL はリダイレクトされます。"
+
+#: src/Admin/Labels.php:29
+msgid "Fill the image title"
+msgstr "画像のタイトルを自動入力する"
+
+#: src/Admin/Labels.php:29 src/Admin/Labels.php:30
+msgid "Uses the post title. Only an empty field is filled."
+msgstr "投稿のタイトルを使います。空のフィールドだけに入力します。"
+
+#: src/Admin/Labels.php:30
+msgid "Fill the image description"
+msgstr "画像の説明を自動入力する"
+
+#: src/Admin/Labels.php:31
+msgid "Fill the image caption"
+msgstr "画像のキャプションを自動入力する"
+
+#: src/Admin/Labels.php:31
+msgid "Uses the excerpt, or the first words of the post. Only an empty field is filled."
+msgstr "抜粋、または投稿の冒頭の文言を使います。空のフィールドだけに入力します。"
+
+#: src/Admin/Labels.php:32
+msgid "Remove the location from images"
+msgstr "画像から位置情報を削除する"
+
+#: src/Admin/Labels.php:32
+msgid "Erases the GPS location of JPEG, WebP and PNG files on upload and when the featured image is processed. The image is not compressed again and the other data stays."
+msgstr "アップロード時とアイキャッチ画像の処理時に、JPEG、WebP、PNG ファイルの GPS 位置情報を消去します。画像は再圧縮されず、その他のデータは残ります。"
+
+#: src/Admin/Labels.php:33
+msgid "Hide the WordPress version"
+msgstr "WordPress のバージョンを隠す"
+
+#: src/Admin/Labels.php:33
+msgid "Removes the WordPress version from the source code of the pages."
+msgstr "ページのソースコードから WordPress のバージョンを取り除きます。"
+
+#: src/Admin/Labels.php:34
+msgid "Disable Heartbeat on the public pages"
+msgstr "公開ページで Heartbeat を無効にする"
+
+#: src/Admin/Labels.php:34
+msgid "The editor and the dashboard keep it."
+msgstr "エディターと管理画面では引き続き動作します。"
+
+#: src/Admin/Labels.php:35
+msgid "Disable Dashicons on the public pages"
+msgstr "公開ページで Dashicons を無効にする"
+
+#: src/Admin/Labels.php:35
+msgid "Visitors no longer load the icon font of the dashboard."
+msgstr "訪問者は管理画面用のアイコンフォントを読み込まなくなります。"
+
+#: src/Admin/Labels.php:36
+msgid "Remove the shortlink"
+msgstr "短縮リンクを削除する"
+
+#: src/Admin/Labels.php:36
+msgid "Removes the shortlink of WordPress from the pages."
+msgstr "ページから WordPress の短縮リンクを取り除きます。"
+
+#: src/Admin/Labels.php:37
+msgid "Disable embeds"
+msgstr "埋め込みを無効にする"
+
+#: src/Admin/Labels.php:37
+msgid "URLs pasted in existing content (videos, posts) stop becoming players."
+msgstr "既存のコンテンツに貼り付けられた URL (動画、投稿) はプレーヤーとして表示されなくなります。"
+
+#: src/Admin/Labels.php:38
+msgid "Disable XML-RPC"
+msgstr "XML-RPC を無効にする"
+
+#: src/Admin/Labels.php:38
+msgid "Applications and services that connect through XML-RPC stop working."
+msgstr "XML-RPC で接続するアプリケーションやサービスは動作しなくなります。"
+
+#: src/Admin/Labels.php:39
+msgid "Remove the RSD link"
+msgstr "RSD リンクを削除する"
+
+#: src/Admin/Labels.php:39
+msgid "Removes the Really Simple Discovery link from the pages."
+msgstr "ページから Really Simple Discovery のリンクを取り除きます。"
+
+#: src/Admin/Labels.php:40
+msgid "Remove the global styles"
+msgstr "グローバルスタイルを削除する"
+
+#: src/Admin/Labels.php:40
+msgid "The active theme is a block theme and depends on these styles: keep this option off."
+msgstr "有効なテーマはブロックテーマで、これらのスタイルに依存しています。このオプションはオフのままにしてください。"
+
+#: src/Admin/Labels.php:40
+msgid "Removes the global styles of the site editor. Block themes depend on them."
+msgstr "サイトエディターのグローバルスタイルを取り除きます。ブロックテーマはこのスタイルに依存しています。"
+
+#: src/Admin/Labels.php:41
+msgid "Remove the emoji scripts"
+msgstr "絵文字のスクリプトを削除する"
+
+#: src/Admin/Labels.php:41
+msgid "Removes the emoji scripts and styles of WordPress."
+msgstr "WordPress の絵文字用のスクリプトとスタイルを取り除きます。"
+
+#: src/Admin/Labels.php:42
+msgid "Clean the header of the pages"
+msgstr "ページのヘッダーを整理する"
+
+#: src/Admin/Labels.php:42
+msgid "Removes links that most sites do not use from the header."
+msgstr "ほとんどのサイトで使われないリンクをヘッダーから取り除きます。"
+
+#: src/Admin/Labels.php:43
+msgid "Remove the version from CSS and JS addresses"
+msgstr "CSS と JS の URL からバージョンを削除する"
+
+#: src/Admin/Labels.php:43
+msgid "Removes ver= from CSS and JS files of this site on the public pages. Browsers may keep old files after an update."
+msgstr "公開ページで、このサイトの CSS と JS ファイルから ver= を取り除きます。更新後もブラウザーに古いファイルが残ることがあります。"
+
+#: src/Admin/Labels.php:44
+msgid "Hide login errors"
+msgstr "ログインエラーを隠す"
+
+#: src/Admin/Labels.php:44
+msgid "Uses the same message whether the account exists or not. Messages of other plugins stay."
+msgstr "アカウントの有無にかかわらず同じメッセージを表示します。他のプラグインのメッセージはそのままです。"
+
+#: src/Admin/Labels.php:45
+msgid "Block RSS and Atom feeds"
+msgstr "RSS と Atom のフィードをブロックする"
+
+#: src/Admin/Labels.php:45
+msgid "Answers 410 to the feeds of WordPress and removes their links. Feeds of other plugins stay."
+msgstr "WordPress のフィードに 410 を返し、そのリンクを取り除きます。他のプラグインのフィードはそのままです。"
+
+#: src/Admin/Labels.php:46
+msgid "Hide the admin bar on the public pages"
+msgstr "公開ページで管理バーを隠す"
+
+#: src/Admin/Labels.php:46
+msgid "Hides it for everyone, except for the roles checked below."
+msgstr "下でチェックを入れた権限グループを除き、全員に対して非表示にします。"
+
+#: src/Admin/Labels.php:47
+msgid "Roles that keep the admin bar"
+msgstr "管理バーを残す権限グループ"
+
+#: src/Admin/Labels.php:48
+msgid "Block the multisite signup page"
+msgstr "マルチサイトの登録ページをブロックする"
+
+#: src/Admin/Labels.php:48
+msgid "Visitors can no longer open the signup page of the network."
+msgstr "訪問者はネットワークの登録ページを開けなくなります。"
+
+#: src/Admin/Labels.php:49
+msgid "Remove the X-Pingback header"
+msgstr "X-Pingback ヘッダーを削除する"
+
+#: src/Admin/Labels.php:49
+msgid "Removes the header from the answers of the pages."
+msgstr "ページの応答からこのヘッダーを取り除きます。"
+
+#: src/Admin/Labels.php:50
+msgid "Disable the sitemap cache of Rank Math"
+msgstr "Rank Math のサイトマップキャッシュを無効にする"
+
+#: src/Admin/Labels.php:50
+msgid "Only for sites with Rank Math."
+msgstr "Rank Math を使っているサイト専用です。"
+
+#: src/Admin/Labels.php:51
+msgid "Block PHP files in the uploads folder"
+msgstr "uploads フォルダーの PHP ファイルをブロックする"
+
+#: src/Admin/Labels.php:51
+msgid "Writes an .htaccess rule in the uploads folder. A file that this plugin did not write is never changed."
+msgstr "uploads フォルダーの .htaccess にルールを書き込みます。このプラグインが書いたものではないファイルは決して変更しません。"
+
+#: src/Admin/Labels.php:52
+msgid "Remove the WordPress readme.html file"
+msgstr "WordPress の readme.html ファイルを削除する"
+
+#: src/Admin/Labels.php:52
+msgid "The file shows the WordPress version."
+msgstr "このファイルには WordPress のバージョンが表示されています。"
+
+#: src/Admin/Labels.php:53
+msgid "Alternative text of images"
+msgstr "画像の代替テキスト"
+
+#: src/Admin/Labels.php:53
+msgid "Uses the alternative text saved in the media library when an image in the content has no alt attribute. Images with an empty alt stay as they are. Once turned off, this option no longer appears."
+msgstr "コンテンツ内の画像に alt 属性がない場合、メディアライブラリに保存された代替テキストを使います。alt が空の画像はそのままです。一度オフにすると、このオプションは表示されなくなります。"
+
+#: src/Admin/Labels.php:54
+msgid "Add noreferrer, noopener and external to external links"
+msgstr "外部リンクに noreferrer、noopener、external を追加する"
+
+#: src/Admin/Labels.php:54
+msgid "Adds rel=\"noreferrer noopener external\" to the external links of the public pages."
+msgstr "公開ページの外部リンクに rel=\"noreferrer noopener external\" を追加します。"
+
+#: src/Admin/Labels.php:55
+msgid "Add nofollow to external links"
+msgstr "外部リンクに nofollow を追加する"
+
+#: src/Admin/Labels.php:55
+msgid "Adds rel=\"nofollow\" to the external links of the public pages."
+msgstr "公開ページの外部リンクに rel=\"nofollow\" を追加します。"
+
+#: src/Admin/Labels.php:56
+msgid "Open external links in a new tab"
+msgstr "外部リンクを新しいタブで開く"
+
+#: src/Admin/Labels.php:56
+msgid "Adds target=\"_blank\" to the external links of the public pages."
+msgstr "公開ページの外部リンクに target=\"_blank\" を追加します。"
+
+#: src/Admin/Labels.php:57
+msgid "Count the addresses that do not exist (404)"
+msgstr "存在しない URL (404) を数える"
+
+#: src/Admin/Labels.php:58
+msgid "Count AI agents and people sent by AI sites"
+msgstr "AI エージェントと AI サイトから来た人を数える"
+
+#: src/Admin/Labels.php:59
+msgid "Sitemap of this plugin"
+msgstr "このプラグインのサイトマップ"
+
+#: src/Admin/Labels.php:60
+msgid "Days to undo a change"
+msgstr "変更を元に戻せる日数"
+
+#: src/Admin/Labels.php:60
+msgid "From 7 to 365. After that, the previous value is deleted."
+msgstr "7 から 365 まで。その後、変更前の値は削除されます。"
+
+#: src/Admin/Labels.php:61
+msgid "Days of a file in quarantine that has a deadline"
+msgstr "期限のあるファイルを隔離しておく日数"
+
+#: src/Admin/Labels.php:61
+msgid "From 7 to 365. After that, and 7 days after the notice in the panel, the file is deleted. Media and files you send to the quarantine have no deadline: they stay until you restore them. The copy made before the location is erased follows the days of the history."
+msgstr "7 から 365 まで。その日数が過ぎ、さらに管理画面での通知から 7 日が過ぎると、ファイルは削除されます。隔離したメディアとファイルに期限はなく、復元するまで残ります。位置情報を消去する前に作成されたコピーには、履歴の日数が適用されます。"
+
+#: src/Admin/Labels.php:62
+msgid "Schedule of the routines"
+msgstr "ルーチンのスケジュール"
+
+#: src/Admin/Labels.php:85
+msgid "Content of a post"
+msgstr "投稿のコンテンツ"
+
+#: src/Admin/Labels.php:86
+msgid "Broken featured images"
+msgstr "切れたアイキャッチ画像"
+
+#: src/Admin/Labels.php:87 src/Admin/Menu.php:59
+msgid "Files of the site"
+msgstr "サイトのファイル"
+
+#: src/Admin/Labels.php:88
+msgid "Database cleanup"
+msgstr "データベースのクリーンアップ"
+
+#: src/Admin/Labels.php:89
+msgid "Unused media"
+msgstr "未使用のメディア"
+
+#: src/Admin/Labels.php:90
+msgid "Rename featured images"
+msgstr "アイキャッチ画像の名前を変更"
+
+#: src/Admin/Labels.php:91
+msgid "Files unknown to the library"
+msgstr "ライブラリにないファイル"
+
+#: src/Admin/Labels.php:92
+msgid "Image fields"
+msgstr "画像のフィールド"
+
+#: src/Admin/Labels.php:93
+msgid "Location of images"
+msgstr "画像の位置情報"
+
+#: src/Admin/Labels.php:94 src/Modules/Content/Screen.php:310 src/Modules/Content/Screen.php:319
+msgid "Alternative text"
+msgstr "代替テキスト"
+
+#: src/Admin/Labels.php:95
+msgid "Broken links"
+msgstr "切れたリンク"
+
+#: src/Admin/Labels.php:96
+msgid "Broken images"
+msgstr "切れた画像"
+
+#: src/Admin/Labels.php:97 src/Admin/Menu.php:66 src/Cli/Commands.php:565 src/Health/SiteHealth.php:154
+msgid "Migration"
+msgstr "移行"
+
+#: src/Admin/Labels.php:98
+msgid "404 log"
+msgstr "404 ログ"
+
+#: src/Admin/Labels.php:111
+msgid "Waiting for an answer"
+msgstr "回答待ち"
+
+#: src/Admin/Labels.php:111
+msgid "On"
+msgstr "オン"
+
+#: src/Admin/Labels.php:111 src/Admin/Labels.php:203
+msgid "Off"
+msgstr "オフ"
+
+#: src/Admin/Labels.php:133 src/Admin/Labels.php:165 src/Admin/Ui.php:205
+msgid "Done"
+msgstr "完了"
+
+#: src/Admin/Labels.php:134
+msgid "Undone"
+msgstr "元に戻しました"
+
+#: src/Admin/Labels.php:135
+msgid "Failed, nothing changed"
+msgstr "失敗 (変更なし)"
+
+#: src/Admin/Labels.php:136
+msgid "Needs review"
+msgstr "見直しが必要"
+
+#: src/Admin/Labels.php:137
+msgid "Noted, without undo"
+msgstr "記録のみ (元に戻せません)"
+
+#: src/Admin/Labels.php:138
+msgid "Started, not finished"
+msgstr "開始済み、未完了"
+
+#: src/Admin/Labels.php:139
+msgid "Being undone"
+msgstr "元に戻しています"
+
+#: src/Admin/Labels.php:162
+msgid "Waiting"
+msgstr "待機中"
+
+#: src/Admin/Labels.php:163
+msgid "Running"
+msgstr "実行中"
+
+#: src/Admin/Labels.php:164
+msgid "Waiting for confirmation"
+msgstr "確定待ち"
+
+#: src/Admin/Labels.php:166
+msgid "Failed"
+msgstr "失敗"
+
+#: src/Admin/Labels.php:167
+msgid "Stopped by errors"
+msgstr "エラーにより停止"
+
+#: src/Admin/Labels.php:168
+msgid "Cancelled"
+msgstr "キャンセル済み"
+
+#: src/Admin/Labels.php:169
+msgid "Expired"
+msgstr "期限切れ"
+
+#: src/Admin/Labels.php:184
+msgid "Plan"
+msgstr "プラン"
+
+#: src/Admin/Labels.php:185
+msgid "Cleanup"
+msgstr "クリーンアップ"
+
+#. translators: %s: e-mail.
+#: src/Admin/Labels.php:186 src/Modules/Digest/Digest.php:125 src/Modules/Digest/Digest.php:134 src/Modules/Maintenance/Screen.php:221
+msgid "Summary by e-mail"
+msgstr "メールのサマリー"
+
+#: src/Admin/Labels.php:187 src/Admin/LinksScreen.php:53 src/Jobs/Scheduler.php:49
+msgid "Index of links"
+msgstr "リンクのインデックス"
+
+#: src/Admin/Labels.php:188
+msgid "Check of links and images"
+msgstr "リンクと画像のチェック"
+
+#: src/Admin/Labels.php:189
+msgid "Rename of a featured image"
+msgstr "アイキャッチ画像の名前の変更"
+
+#: src/Admin/Labels.php:190
+msgid "Reading of the pages"
+msgstr "ページの読み取り"
+
+#: src/Admin/Labels.php:204
+msgid "Every day"
+msgstr "毎日"
+
+#: src/Admin/Labels.php:205
+msgid "Every week"
+msgstr "毎週"
+
+#: src/Admin/Labels.php:218
+msgid "Certain"
+msgstr "確実"
+
+#: src/Admin/Labels.php:219
+msgid "Likely"
+msgstr "可能性が高い"
+
+#: src/Admin/Labels.php:220
+msgid "Uncertain: check it first"
+msgstr "不確実: 先にチェックしてください"
+
+#: src/Admin/Labels.php:235
+msgid "Old revisions"
+msgstr "古いリビジョン"
+
+#: src/Admin/Labels.php:236
+msgid "Content in the trash"
+msgstr "ゴミ箱のコンテンツ"
+
+#: src/Admin/Labels.php:237
+msgid "Comments in the trash"
+msgstr "ゴミ箱のコメント"
+
+#: src/Admin/Labels.php:238
+msgid "Expired transients"
+msgstr "期限切れのトランジェント"
+
+#: src/Admin/Labels.php:239
+msgid "Posts"
+msgstr "投稿"
+
+#: src/Admin/Labels.php:240 src/Admin/SettingsScreen.php:100 src/Admin/SettingsScreen.php:150
+msgid "Images"
+msgstr "画像"
+
+#: src/Admin/Labels.php:241 src/Admin/Menu.php:59 src/Admin/Menu.php:92
+msgid "Files"
+msgstr "ファイル"
+
+#: src/Admin/Labels.php:243
+msgid "Records"
+msgstr "記録"
+
+#: src/Admin/Labels.php:258
+msgid "Internal link"
+msgstr "内部リンク"
+
+#: src/Admin/Labels.php:259
+msgid "External link"
+msgstr "外部リンク"
+
+#: src/Admin/Labels.php:260 src/Modules/Content/Screen.php:319
+msgid "Image"
+msgstr "画像"
+
+#: src/Admin/Labels.php:261
+msgid "Featured image"
+msgstr "アイキャッチ画像"
+
+#: src/Admin/Labels.php:262 src/Admin/Labels.php:282
+msgid "Invalid address"
+msgstr "無効な URL"
+
+#: src/Admin/Labels.php:277 src/Admin/LinksScreen.php:63 src/Admin/LinksScreen.php:116
+msgid "Not checked"
+msgstr "未チェック"
+
+#: src/Admin/Labels.php:278 src/Admin/LinksScreen.php:62 src/Admin/LinksScreen.php:117
+msgid "Working"
+msgstr "正常"
+
+#: src/Admin/Labels.php:279 src/Admin/Menu.php:57
+msgid "Not found (404)"
+msgstr "見つかりません (404)"
+
+#: src/Admin/Labels.php:280
+msgid "Removed (410)"
+msgstr "削除済み (410)"
+
+#: src/Admin/Labels.php:281
+msgid "The domain does not exist"
+msgstr "ドメインが存在しません"
+
+#: src/Admin/Labels.php:283
+msgid "The domain could not be looked up"
+msgstr "ドメインを照会できませんでした"
+
+#: src/Admin/Labels.php:284
+msgid "Connection refused or interrupted"
+msgstr "接続が拒否されたか、中断されました"
+
+#: src/Admin/Labels.php:285
+msgid "Certificate or secure connection error"
+msgstr "証明書または安全な接続のエラー"
+
+#: src/Admin/Labels.php:286
+msgid "No answer in time"
+msgstr "時間内に応答がありません"
+
+#: src/Admin/Labels.php:287
+msgid "The site refuses automatic checks"
+msgstr "サイトが自動チェックを拒否しています"
+
+#: src/Admin/Labels.php:288
+msgid "Too many requests (429)"
+msgstr "リクエストが多すぎます (429)"
+
+#: src/Admin/Labels.php:289
+msgid "Server error (5xx)"
+msgstr "サーバーエラー (5xx)"
+
+#: src/Admin/Labels.php:290
+msgid "Too many redirects"
+msgstr "リダイレクトが多すぎます"
+
+#: src/Admin/Labels.php:291
+msgid "Internal network address, not requested"
+msgstr "内部ネットワークのアドレス (リクエストしません)"
+
+#: src/Admin/Labels.php:292
+msgid "This address cannot be checked from here"
+msgstr "この URL はここからチェックできません"
+
+#: src/Admin/Labels.php:293
+msgid "Refused by the server"
+msgstr "サーバーに拒否されました"
+
+#: src/Admin/Labels.php:294
+msgid "Post of this site that visitors do not see yet"
+msgstr "訪問者にはまだ表示されないこのサイトの投稿"
+
+#: src/Admin/Labels.php:309
+msgid "Create the tables"
+msgstr "テーブルを作成"
+
+#: src/Admin/Labels.php:310
+msgid "Copy the settings"
+msgstr "設定をコピー"
+
+#: src/Admin/Labels.php:311
+msgid "Remove old copies of translations"
+msgstr "翻訳の古いコピーを削除"
+
+#: src/Admin/Labels.php:312
+msgid "Add up the old 404 log"
+msgstr "古い 404 ログを集計"
+
+#: src/Admin/Labels.php:313
+msgid "Add up the old AI log"
+msgstr "古い AI ログを集計"
+
+#: src/Admin/LinksScreen.php:39
+msgid "Remove broken links"
+msgstr "切れたリンクを削除"
+
+#: src/Admin/LinksScreen.php:39
+msgid "Only addresses that failed on two different days. The link leaves and its text stays; the rest of the content keeps every byte."
+msgstr "異なる 2 日に失敗した URL だけが対象です。リンクは外れますが、そのテキストは残ります。コンテンツの他の部分は 1 バイトも変わりません。"
+
+#: src/Admin/LinksScreen.php:40
+msgid "Remove broken images"
+msgstr "切れた画像を削除"
+
+#: src/Admin/LinksScreen.php:40
+msgid "Only images that answered 404 or 410 on two different days. Each address is asked again before leaving."
+msgstr "異なる 2 日に 404 または 410 を返した画像だけが対象です。削除する前に、各 URL にもう一度問い合わせます。"
+
+#: src/Admin/LinksScreen.php:41
+msgid "Remove broken featured images"
+msgstr "切れたアイキャッチ画像を削除"
+
+#: src/Admin/LinksScreen.php:41
+msgid "Only featured images whose file answered 404 or 410 on two different days. The post stays without a featured image."
+msgstr "ファイルが異なる 2 日に 404 または 410 を返したアイキャッチ画像だけが対象です。投稿はアイキャッチ画像のない状態になります。"
+
+#: src/Admin/LinksScreen.php:55
+msgid "The index of links was not built yet: except for the featured image, the lists are empty or incomplete until it is."
+msgstr "リンクのインデックスがまだ作成されていません。作成されるまで、アイキャッチ画像を除き、一覧は空または不完全です。"
+
+#. translators: 1: date, 2: number.
+#: src/Admin/LinksScreen.php:58
+#, php-format
+msgid "Index built on %1$s. Changes waiting to be read: %2$s."
+msgstr "インデックスの作成日: %1$s。読み取り待ちの変更: %2$s。"
+
+#: src/Admin/LinksScreen.php:60
+msgid "Situation of the addresses"
+msgstr "URL の状況"
+
+#: src/Admin/LinksScreen.php:64
+msgid "Waiting for the second day"
+msgstr "2 日目を待機中"
+
+#: src/Admin/LinksScreen.php:65 src/Admin/LinksScreen.php:115
+msgid "Not confirmed"
+msgstr "未確定"
+
+#: src/Admin/LinksScreen.php:66
+msgid "Broken"
+msgstr "切れています"
+
+#: src/Admin/LinksScreen.php:70
+msgid "The index does not see links in menus, widgets, templates, synced patterns and shortcodes. A link is only shown as broken after failing on two different days; checking makes requests to the sites of the links."
+msgstr "メニュー、ウィジェット、テンプレート、同期パターン、ショートコード内のリンクはインデックスの対象外です。リンクが切れたものとして表示されるのは、異なる 2 日に失敗した後だけです。チェックでは、リンク先のサイトにリクエストを送ります。"
+
+#: src/Admin/LinksScreen.php:80
+msgid "Build the index again"
+msgstr "インデックスを再作成"
+
+#: src/Admin/LinksScreen.php:80
+msgid "Check the links and images"
+msgstr "リンクと画像をチェック"
+
+#: src/Admin/LinksScreen.php:84 src/Admin/PlanForm.php:363 src/Modules/Maintenance/Screen.php:256
+msgid "Continue"
+msgstr "続行"
+
+#: src/Admin/LinksScreen.php:113
+msgid "Broken (two days)"
+msgstr "切れています (2 日)"
+
+#: src/Admin/LinksScreen.php:114
+msgid "Failed once, waiting for the second day"
+msgstr "1 回失敗、2 日目を待機中"
+
+#: src/Admin/LinksScreen.php:139 src/Admin/LinksScreen.php:141
+msgid "Addresses found in the content"
+msgstr "コンテンツで見つかった URL"
+
+#: src/Admin/LinksScreen.php:140
+msgid "Situation"
+msgstr "状況"
+
+#: src/Admin/LinksScreen.php:141 src/Modules/Content/Audit.php:83 src/Modules/Maintenance/Screen.php:183 src/Modules/Traffic/NotFoundScreen.php:191
+msgid "Address"
+msgstr "URL"
+
+#: src/Admin/LinksScreen.php:141 src/Modules/Content/Audit.php:83 src/Modules/Content/Screen.php:240 src/Modules/Content/Screen.php:262
+msgid "Type"
+msgstr "種類"
+
+#: src/Admin/LinksScreen.php:141
+msgid "Days of failure"
+msgstr "失敗した日数"
+
+#: src/Admin/LinksScreen.php:141
+msgid "Post"
+msgstr "投稿"
+
+#: src/Admin/Menu.php:53 src/Admin/Menu.php:88
+msgid "Overview"
+msgstr "概要"
+
+#: src/Admin/Menu.php:54
+msgid "Content audit"
+msgstr "コンテンツの監査"
+
+#: src/Admin/Menu.php:54
+msgid "Audit"
+msgstr "監査"
+
+#: src/Admin/Menu.php:55
+msgid "Links and images"
+msgstr "リンクと画像"
+
+#: src/Admin/Menu.php:56 src/Admin/Menu.php:90
+msgid "Media"
+msgstr "メディア"
+
+#: src/Admin/Menu.php:57
+msgid "Addresses not found (404)"
+msgstr "見つからない URL (404)"
+
+#: src/Admin/Menu.php:58
+msgid "AI agents and sites"
+msgstr "AI エージェントと AI サイト"
+
+#: src/Admin/Menu.php:58 src/Modules/Bots/Screen.php:140 src/Modules/Bots/Screen.php:149
+msgid "AI agents"
+msgstr "AI エージェント"
+
+#: src/Admin/Menu.php:60 src/Admin/Menu.php:93
+msgid "Maintenance"
+msgstr "メンテナンス"
+
+#: src/Admin/Menu.php:62 src/Cli/Commands.php:72
+msgid "Quarantine"
+msgstr "隔離"
+
+#: src/Admin/Menu.php:63
+msgid "Queue and schedule"
+msgstr "キューとスケジュール"
+
+#: src/Admin/Menu.php:64
+msgid "Options"
+msgstr "オプション"
+
+#: src/Admin/Menu.php:65
+msgid "Import and export"
+msgstr "インポートとエクスポート"
+
+#: src/Admin/Menu.php:89 src/Modules/Files/FilesScreen.php:166
+msgid "Content"
+msgstr "コンテンツ"
+
+#: src/Admin/Menu.php:91
+msgid "Traffic"
+msgstr "トラフィック"
+
+#: src/Admin/MigrationScreen.php:39
+msgid "Going back to the previous version"
+msgstr "以前のバージョンに戻す"
+
+#: src/Admin/MigrationScreen.php:39
+msgid "The options keep the names and values of the previous versions, so version 2.6.48 can be installed over this one without losing settings. The history, the quarantine and the totals by day stay in the database until the plugin is deleted."
+msgstr "オプションの名前と値は以前のバージョンと同じなので、設定を失わずにバージョン 2.6.48 を上書きインストールできます。履歴、隔離、日ごとの合計は、プラグインを削除するまでデータベースに残ります。"
+
+#. translators: %s: version.
+#: src/Admin/MigrationScreen.php:51 src/Admin/MigrationScreen.php:63
+msgid "Steps"
+msgstr "ステップ"
+
+#. translators: %s: version.
+#: src/Admin/MigrationScreen.php:51
+msgid "New installation: there was nothing to bring."
+msgstr "新規インストール: 引き継ぐものはありませんでした。"
+
+#. translators: %s: version.
+#: src/Admin/MigrationScreen.php:51
+#, php-format
+msgid "From version %s."
+msgstr "バージョン %s から。"
+
+#: src/Admin/MigrationScreen.php:63
+msgid "Step"
+msgstr "ステップ"
+
+#: src/Admin/MigrationScreen.php:63
+msgid "Items"
+msgstr "項目"
+
+#: src/Admin/MigrationScreen.php:63
+msgid "Error"
+msgstr "エラー"
+
+#: src/Admin/MigrationScreen.php:65 src/Migration/Screen.php:54 src/Migration/Screen.php:87
+msgid "Try again"
+msgstr "再試行"
+
+#: src/Admin/MigrationScreen.php:77
+msgid "Adjustments turned on by a previous version"
+msgstr "以前のバージョンがオンにした調整"
+
+#: src/Admin/MigrationScreen.php:79
+msgid "None is waiting for an answer."
+msgstr "回答待ちのものはありません。"
+
+#: src/Admin/MigrationScreen.php:83
+msgid "A previous version turned on the adjustments below without asking. Nothing changes until you answer; what you turn off can be undone in the history."
+msgstr "以前のバージョンが、以下の調整を確認なしにオンにしていました。回答するまで何も変わりません。オフにしたものは履歴から元に戻せます。"
+
+#: src/Admin/MigrationScreen.php:91
+msgid "Keep"
+msgstr "残す"
+
+#: src/Admin/MigrationScreen.php:92
+msgid "Turn off"
+msgstr "オフにする"
+
+#: src/Admin/MigrationScreen.php:103
+msgid "Adjustments"
+msgstr "調整"
+
+#: src/Admin/MigrationScreen.php:103
+msgid "Adjustment"
+msgstr "調整"
+
+#: src/Admin/MigrationScreen.php:103
+msgid "What it does"
+msgstr "動作"
+
+#. translators: %s: number of adjustments.
+#: src/Admin/MigrationScreen.php:103 src/Admin/Waiting.php:65
+msgid "Answer"
+msgstr "回答"
+
+#: src/Admin/MigrationScreen.php:114
+msgid "Logs of previous versions"
+msgstr "以前のバージョンのログ"
+
+#: src/Admin/MigrationScreen.php:116
+msgid "There is nothing left of them."
+msgstr "もう何も残っていません。"
+
+#. translators: 1: number of rows, 2: date.
+#: src/Admin/MigrationScreen.php:121
+#, php-format
+msgid "%1$s row, already added up by day. It will be deleted on %2$s, with the IP addresses, countries and browsers that previous versions kept."
+msgid_plural "%1$s rows, already added up by day. They will be deleted on %2$s, with the IP addresses, countries and browsers that previous versions kept."
+msgstr[0] "%1$s 行 (日ごとに集計済み)。以前のバージョンが保存していた IP アドレス、国、ブラウザーとともに、%2$s に削除されます。"
+
+#: src/Admin/MigrationScreen.php:122 src/Migration/Screen.php:63
+msgid "Delete now"
+msgstr "今すぐ削除"
+
+#: src/Admin/MigrationScreen.php:122
+msgid "Delete the old logs now? It cannot be undone."
+msgstr "古いログを今すぐ削除しますか？この操作は元に戻せません。"
+
+#: src/Admin/Overview.php:58
+msgid "Broken links and images"
+msgstr "切れたリンクと画像"
+
+#: src/Admin/Overview.php:58
+msgid "Failed on two different days"
+msgstr "異なる 2 日に失敗"
+
+#: src/Admin/Overview.php:58
+msgid "Index not built yet"
+msgstr "インデックス未作成"
+
+#: src/Admin/Overview.php:72
+msgid "In 30 days"
+msgstr "過去 30 日間"
+
+#: src/Admin/Overview.php:73
+msgid "The log is off"
+msgstr "ログはオフです"
+
+#: src/Admin/Overview.php:74
+msgid "Requests not found (404)"
+msgstr "見つからないリクエスト (404)"
+
+#: src/Admin/Overview.php:75
+msgid "Pages opened by AI agents"
+msgstr "AI エージェントが開いたページ"
+
+#: src/Admin/Overview.php:77 src/Admin/QuarantineScreen.php:43 src/Health/SiteHealth.php:170
+msgid "Files in quarantine"
+msgstr "隔離中のファイル"
+
+#: src/Admin/Overview.php:79
+msgid "Open tasks in the queue"
+msgstr "キュー内の未完了タスク"
+
+#: src/Admin/Overview.php:79
+msgid "They go on by themselves"
+msgstr "自動的に続行します"
+
+#: src/Admin/Overview.php:79
+msgid "Nothing is running"
+msgstr "実行中のものはありません"
+
+#: src/Admin/Overview.php:80
+msgid "Now"
+msgstr "現在"
+
+#: src/Admin/Overview.php:95
+msgid "Posts without featured image, links or alternative text, with CSV."
+msgstr "アイキャッチ画像、リンク、代替テキストのない投稿 (CSV 対応)。"
+
+#: src/Admin/Overview.php:96
+msgid "Broken links and images of the content, checked in a queue."
+msgstr "コンテンツの切れたリンクと画像を、キューでチェックします。"
+
+#: src/Admin/Overview.php:97
+msgid "Unused images to the quarantine, file names, unknown files and location of pictures."
+msgstr "未使用の画像の隔離、ファイル名、ライブラリにないファイル、写真の位置情報。"
+
+#: src/Admin/Overview.php:98
+msgid "Addresses that visitors asked for and do not exist."
+msgstr "訪問者がリクエストした、存在しない URL。"
+
+#: src/Admin/Overview.php:99
+msgid "AI agents that open pages, and people sent by AI sites."
+msgstr "ページを開く AI エージェントと、AI サイトから来た人。"
+
+#: src/Admin/Overview.php:100
+msgid "robots.txt, ads.txt and llms.txt, with versions."
+msgstr "robots.txt、ads.txt、llms.txt (バージョン管理付き)。"
+
+#: src/Admin/Overview.php:101
+msgid "Pages compared before and after an update, database cleanup and weekly summary."
+msgstr "更新前後のページの比較、データベースのクリーンアップ、週次サマリー。"
+
+#: src/Admin/Overview.php:102
+msgid "What was changed, by whom, and the undo."
+msgstr "何が誰によって変更されたか、そして元に戻す操作。"
+
+#: src/Admin/Overview.php:103
+msgid "What starts turned off: adjustments of WordPress, images, links and logs."
+msgstr "オフの状態から始まるもの: WordPress の調整、画像、リンク、ログ。"
+
+#: src/Admin/Overview.php:109
+msgid "All the areas"
+msgstr "すべてのセクション"
+
+#: src/Admin/PlanForm.php:110 src/Cli/Commands.php:489
+msgid "The plan could not be made."
+msgstr "プランを作成できませんでした。"
+
+#: src/Admin/PlanForm.php:160
+msgid "The list was discarded. Nothing was changed."
+msgstr "リストを破棄しました。何も変更されていません。"
+
+#. translators: 1: changes undone, 2: changes that could not be undone, 3: reason of the first one.
+#: src/Admin/PlanForm.php:182
+#, php-format
+msgid "Undone: %1$d. Not possible: %2$d. %3$s"
+msgstr "元に戻した変更: %1$d。戻せなかった変更: %2$d。%3$s"
+
+#. translators: %d: number of changes.
+#: src/Admin/PlanForm.php:186
+#, php-format
+msgid "%d change was not undone yet. Use the button again."
+msgid_plural "%d changes were not undone yet. Use the button again."
+msgstr[0] "まだ元に戻していない変更が %d 件あります。もう一度ボタンを押してください。"
+
+#. translators: %d: number of changes.
+#: src/Admin/PlanForm.php:189 src/Cli/Commands.php:228
+#, php-format
+msgid "%d change undone."
+msgid_plural "%d changes undone."
+msgstr[0] "%d 件の変更を元に戻しました。"
+
+#: src/Admin/PlanForm.php:212 src/Cli/Commands.php:567
+msgid "Read-only mode until the migration ends."
+msgstr "移行が完了するまで読み取り専用モードです。"
+
+#: src/Admin/PlanForm.php:212
+msgid "Your account can see this screen, and cannot run this routine."
+msgstr "お使いのアカウントはこの画面を表示できますが、このルーチンは実行できません。"
+
+#: src/Admin/PlanForm.php:229 src/Admin/TransferScreen.php:35
+msgid "Only lists. Nothing changes before you confirm."
+msgstr "一覧にするだけです。確定するまで何も変わりません。"
+
+#: src/Admin/PlanForm.php:230 src/Admin/TransferScreen.php:35 src/Admin/Ui.php:188 src/Admin/Welcome.php:98 src/Modules/Files/FilesScreen.php:169
+msgid "Simulate"
+msgstr "シミュレーション"
+
+#. translators: %s: time, like "6 days".
+#: src/Admin/PlanForm.php:258
+#, php-format
+msgid "Last change: %s ago."
+msgstr "最後の変更: %s前。"
+
+#. translators: %s: time, like "6 days".
+#: src/Admin/PlanForm.php:258
+msgid "No change in the history."
+msgstr "履歴に変更はありません。"
+
+#: src/Admin/PlanForm.php:360
+msgid "Doing what was confirmed"
+msgstr "確定した内容を実行中"
+
+#: src/Admin/PlanForm.php:360
+msgid "Simulating"
+msgstr "シミュレーション中"
+
+#: src/Admin/PlanForm.php:364
+msgid "Stop here"
+msgstr "ここで停止"
+
+#: src/Admin/PlanForm.php:364 src/Admin/PlanForm.php:499
+msgid "Discard this list"
+msgstr "このリストを破棄"
+
+#: src/Admin/PlanForm.php:373
+msgid "This list is no longer valid. Simulate again."
+msgstr "このリストはもう有効ではありません。もう一度シミュレーションしてください。"
+
+#. translators: 1: items done, 2: items skipped, 3: items with error.
+#: src/Admin/PlanForm.php:394
+#, php-format
+msgid "Done: %1$d. Skipped because they changed: %2$d. Errors: %3$d."
+msgstr "完了: %1$d。変更されていたためスキップ: %2$d。エラー: %3$d。"
+
+#: src/Admin/PlanForm.php:406
+msgid "Everything is back in place"
+msgstr "すべて元どおりになりました"
+
+#. translators: %d: number of items.
+#: src/Admin/PlanForm.php:409
+#, php-format
+msgid "%d item done"
+msgid_plural "%d items done"
+msgstr[0] "%d 件の項目が完了しました"
+
+#. translators: 1: number of changes, 2: date and hour.
+#: src/Admin/PlanForm.php:421
+#, php-format
+msgid "%1$d change is in the history, with the previous value. It can be undone until %2$s."
+msgid_plural "%1$d changes are in the history, with the previous value. They can be undone until %2$s."
+msgstr[0] "%1$d 件の変更が、変更前の値とともに履歴にあります。%2$s まで元に戻せます。"
+
+#. translators: %d: number of changes.
+#: src/Admin/PlanForm.php:425
+#, php-format
+msgid "%d change of this batch was undone."
+msgid_plural "%d changes of this batch were undone."
+msgstr[0] "このバッチの変更 %d 件を元に戻しました。"
+
+#: src/Admin/PlanForm.php:429
+msgid "Undo this batch"
+msgstr "このバッチを元に戻す"
+
+#: src/Admin/PlanForm.php:432
+msgid "See it in the history"
+msgstr "履歴で見る"
+
+#: src/Admin/PlanForm.php:435
+msgid "See the quarantine"
+msgstr "隔離を見る"
+
+#: src/Admin/PlanForm.php:437
+msgid "Back to the routines"
+msgstr "ルーチンに戻る"
+
+#. translators: %d: number of items.
+#: src/Admin/PlanForm.php:486
+#, php-format
+msgid "Simulation: %d item"
+msgid_plural "Simulation: %d items"
+msgstr[0] "シミュレーション: %d 件の項目"
+
+#: src/Admin/PlanForm.php:488
+msgid "Nothing to change."
+msgstr "変更するものはありません。"
+
+#: src/Admin/PlanForm.php:489
+msgid "Close"
+msgstr "閉じる"
+
+#. translators: %s: hour.
+#: src/Admin/PlanForm.php:497
+#, php-format
+msgid "Nothing was changed yet. Check the list, choose, and confirm until %s."
+msgstr "まだ何も変更されていません。リストをチェックし、項目を選び、%s までに確定してください。"
+
+#: src/Admin/PlanForm.php:498
+msgid "What is uncertain is never selected for you."
+msgstr "不確実なものが自動で選択されることはありません。"
+
+#. translators: %d: number of items.
+#: src/Admin/PlanForm.php:504
+#, php-format
+msgid "There are more: one simulation has at most %d items."
+msgstr "ほかにもあります。1 回のシミュレーションは最大 %d 件です。"
+
+#: src/Admin/PlanForm.php:518
+msgid "Whole groups, with the items of every page"
+msgstr "グループ全体 (すべてのページの項目を含む)"
+
+#. translators: 1: kind of item, 2: number of items.
+#: src/Admin/PlanForm.php:522
+#, php-format
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
+
+#. translators: 1: kind of item, 2: number of items.
+#: src/Admin/PlanForm.php:522
+msgid "uncertain"
+msgstr "不確実"
+
+#. translators: 1: page, 2: number of pages.
+#: src/Admin/PlanForm.php:526
+#, php-format
+msgid "Page %1$d of %2$d. In the list below, only the items of this page are chosen one by one, and the choice is lost when the page changes: confirm first."
+msgstr "%2$d ページ中 %1$d ページ目。下のリストで 1 件ずつ選べるのはこのページの項目だけで、ページを移動すると選択は失われます。先に確定してください。"
+
+#: src/Admin/PlanForm.php:532
+msgid "Type the number of selected items to confirm"
+msgstr "確定するには、選択した項目の数を入力してください"
+
+#: src/Admin/PlanForm.php:534 src/Admin/Ui.php:190 src/Admin/Welcome.php:100 assets/screens.js:218
+msgid "Confirm"
+msgstr "確定"
+
+#. translators: %d: number of items.
+#: src/Admin/PlanForm.php:546 src/Cli/Commands.php:495
+#, php-format
+msgid "Left out, because the history has no room to keep them: %d."
+msgstr "履歴に保存する余裕がないため除外: %d。"
+
+#: src/Admin/PlanForm.php:595
+msgid "Items of the simulation"
+msgstr "シミュレーションの項目"
+
+#: src/Admin/PlanForm.php:595 src/Admin/PlanForm.php:599
+msgid "Select"
+msgstr "選択"
+
+#: src/Admin/PlanForm.php:595 src/Admin/PlanForm.php:606 src/Modules/Maintenance/Screen.php:183 src/Modules/Maintenance/Screen.php:186
+msgid "Before"
+msgstr "変更前"
+
+#: src/Admin/PlanForm.php:595 src/Admin/PlanForm.php:607 src/Modules/Maintenance/Screen.php:183 src/Modules/Maintenance/Screen.php:186
+msgid "After"
+msgstr "変更後"
+
+#: src/Admin/PlanForm.php:595 src/Admin/PlanForm.php:613
+msgid "Reason"
+msgstr "理由"
+
+#: src/Admin/PlanForm.php:603
+msgid "Difference"
+msgstr "差分"
+
+#: src/Admin/PlanForm.php:603 src/Modules/Files/FilesScreen.php:253
+msgid "Only line breaks or bytes that are not text are different."
+msgstr "違いは、改行またはテキストではないバイトだけです。"
+
+#: src/Admin/PlanForm.php:631 src/Admin/Ui.php:320
+msgid "Pages of the list"
+msgstr "リストのページ"
+
+#. translators: %d: number of the page.
+#: src/Admin/PlanForm.php:634
+#, php-format
+msgid "Page %d"
+msgstr "ページ %d"
+
+#: src/Admin/QuarantineScreen.php:45
+msgid "The quarantine is empty."
+msgstr "隔離中のファイルはありません。"
+
+#: src/Admin/QuarantineScreen.php:55
+msgid "What leaves the library stays here until you restore it. A file with a date is only deleted after it, and 7 days after a notice in the panel."
+msgstr "ライブラリから外したものは、復元するまでここに残ります。日付のあるファイルが削除されるのは、その日付を過ぎ、さらに管理画面での通知から 7 日が過ぎた後だけです。"
+
+#. translators: %d: number of the file.
+#: src/Admin/QuarantineScreen.php:68
+#, php-format
+msgid "File %d"
+msgstr "ファイル %d"
+
+#. translators: 1: size, 2: date and hour.
+#: src/Admin/QuarantineScreen.php:78
+#, php-format
+msgid "%1$s, kept since %2$s"
+msgstr "%1$s、%2$s から保管"
+
+#. translators: %s: date and hour.
+#: src/Admin/QuarantineScreen.php:80
+msgid "Until you restore it"
+msgstr "復元するまで"
+
+#: src/Admin/QuarantineScreen.php:89 src/Cli/Commands.php:262
+msgid "Restore"
+msgstr "復元"
+
+#: src/Admin/QueueScreen.php:53
+msgid "Not yet"
+msgstr "まだありません"
+
+#: src/Admin/QueueScreen.php:57 src/Admin/QueueScreen.php:58
+msgid "Routines"
+msgstr "ルーチン"
+
+#: src/Admin/QueueScreen.php:57
+msgid "Routines run in WP-Cron, when someone opens the site. A routine that stopped in the middle goes on from where it was."
+msgstr "ルーチンは、誰かがサイトを開いたときに WP-Cron で実行されます。途中で止まったルーチンは、中断したところから続行します。"
+
+#: src/Admin/QueueScreen.php:58 src/Cli/Commands.php:316
+msgid "Routine"
+msgstr "ルーチン"
+
+#: src/Admin/QueueScreen.php:58
+msgid "How often"
+msgstr "頻度"
+
+#: src/Admin/QueueScreen.php:58
+msgid "Last time in the queue"
+msgstr "最後にキューに入った日時"
+
+#: src/Admin/QueueScreen.php:87 src/Admin/SettingsScreen.php:237 src/Modules/Bots/Screen.php:62 src/Modules/Content/Screen.php:310 src/Modules/Legacy/Sitemap/Screen.php:46 src/Modules/Traffic/NotFoundScreen.php:112
+msgid "Save"
+msgstr "保存"
+
+#: src/Admin/QueueScreen.php:110
+msgid "Run now"
+msgstr "今すぐ実行"
+
+#: src/Admin/QueueScreen.php:140 src/Admin/QueueScreen.php:141
+msgid "Queue"
+msgstr "キュー"
+
+#: src/Admin/QueueScreen.php:141
+msgid "Task"
+msgstr "タスク"
+
+#: src/Admin/QueueScreen.php:141 src/Admin/Ui.php:470
+msgid "Progress"
+msgstr "進行状況"
+
+#: src/Admin/QueueScreen.php:141
+msgid "Errors"
+msgstr "エラー"
+
+#: src/Admin/QueueScreen.php:141
+msgid "Updated"
+msgstr "更新日時"
+
+#: src/Admin/QueueScreen.php:186
+msgid "Open"
+msgstr "開く"
+
+#: src/Admin/QueueScreen.php:189
+msgid "Continue now"
+msgstr "今すぐ続行"
+
+#: src/Admin/QueueScreen.php:190 src/Modules/Maintenance/Screen.php:264 assets/screens.js:217
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: src/Admin/SettingsScreen.php:99 src/Admin/SettingsScreen.php:127
+msgid "WordPress adjustments"
+msgstr "WordPress の調整"
+
+#: src/Admin/SettingsScreen.php:101 src/Admin/SettingsScreen.php:166 src/Modules/Content/Audit.php:83 src/Modules/Content/Screen.php:262
+msgid "External links"
+msgstr "外部リンク"
+
+#: src/Admin/SettingsScreen.php:102 src/Admin/SettingsScreen.php:178
+msgid "File rules"
+msgstr "ファイルのルール"
+
+#: src/Admin/SettingsScreen.php:103 src/Modules/Legacy/Sitemap/Screen.php:40
+msgid "Sitemap"
+msgstr "サイトマップ"
+
+#: src/Admin/SettingsScreen.php:104
+msgid "History and quarantine"
+msgstr "履歴と隔離"
+
+#: src/Admin/SettingsScreen.php:107
+msgid "Groups of options"
+msgstr "オプションのグループ"
+
+#: src/Admin/SettingsScreen.php:160
+msgid "Adds attributes to external links in the content shown on the site. The saved content is not changed."
+msgstr "サイトに表示されるコンテンツの外部リンクに属性を追加します。保存されたコンテンツは変更されません。"
+
+#: src/Admin/SettingsScreen.php:176
+msgid "These options change files of the site."
+msgstr "これらのオプションはサイトのファイルを変更します。"
+
+#: src/Admin/SettingsScreen.php:237 src/Modules/Legacy/Sitemap/Screen.php:46
+msgid "Nothing changes before you save."
+msgstr "保存するまで何も変わりません。"
+
+#: src/Admin/TransferScreen.php:28
+msgid "Export"
+msgstr "エクスポート"
+
+#: src/Admin/TransferScreen.php:28
+msgid "A JSON file with the options of the plugin and the schedule of the routines. It has no history, no logs and no data of people."
+msgstr "プラグインのオプションとルーチンのスケジュールを収めた JSON ファイルです。履歴、ログ、個人に関するデータは含まれません。"
+
+#: src/Admin/TransferScreen.php:29
+msgid "Download the settings"
+msgstr "設定をダウンロード"
+
+#: src/Admin/TransferScreen.php:32
+msgid "Import"
+msgstr "インポート"
+
+#: src/Admin/TransferScreen.php:32
+msgid "Choose a file exported by this plugin. A file with something unknown is refused whole. Before anything changes, you see what would change."
+msgstr "このプラグインでエクスポートしたファイルを選んでください。不明な内容を含むファイルは、全体が拒否されます。何かが変わる前に、変更される内容を確かめられます。"
+
+#: src/Admin/TransferScreen.php:35
+msgid "Settings file (.json)"
+msgstr "設定ファイル (.json)"
+
+#: src/Admin/Ui.php:170
+msgid "Pages of this section"
+msgstr "このセクションのページ"
+
+#: src/Admin/Ui.php:189 src/Admin/Welcome.php:99
+msgid "Check"
+msgstr "チェック"
+
+#: src/Admin/Ui.php:255
+msgid "Nothing here."
+msgstr "何もありません。"
+
+#. translators: %s: number.
+#: src/Admin/Ui.php:307
+#, php-format
+msgid "Items: %s"
+msgstr "項目: %s"
+
+#: src/Admin/Ui.php:314
+msgid "Previous"
+msgstr "前へ"
+
+#: src/Admin/Ui.php:315
+msgid "Next"
+msgstr "次へ"
+
+#. translators: 1: done, 2: total.
+#: src/Admin/Ui.php:469 assets/screens.js:173
+#, php-format, js-format
+msgid "%1$s of %2$s done"
+msgstr "%2$s 件中 %1$s 件完了"
+
+#. translators: 1: done, 2: total.
+#: src/Admin/Ui.php:469
+msgid "Looking for items"
+msgstr "項目を探しています"
+
+#: src/Admin/Waiting.php:41
+msgid "The migration stopped"
+msgstr "移行が停止しました"
+
+#: src/Admin/Waiting.php:41
+msgid "Until it ends, the routines stay in read-only mode."
+msgstr "完了するまで、ルーチンは読み取り専用モードのままです。"
+
+#: src/Admin/Waiting.php:41
+msgid "See the steps"
+msgstr "ステップを見る"
+
+#. translators: %s: number of changes.
+#: src/Admin/Waiting.php:54
+#, php-format
+msgid "%s change needs review"
+msgid_plural "%s changes need review"
+msgstr[0] "%s 件の変更に見直しが必要です"
+
+#. translators: %s: number of changes.
+#: src/Admin/Waiting.php:54
+msgid "It was interrupted, or the item changed in the meantime. Look at it before deciding."
+msgstr "中断されたか、その間に項目が変わりました。判断する前に内容を確かめてください。"
+
+#. translators: %s: number of changes.
+#: src/Admin/Waiting.php:54
+msgid "Review"
+msgstr "見直す"
+
+#. translators: %s: number of addresses.
+#: src/Admin/Waiting.php:60
+#, php-format
+msgid "%s broken address to solve"
+msgid_plural "%s broken addresses to solve"
+msgstr[0] "解決が必要な切れた URL: %s 件"
+
+#. translators: %s: number of addresses.
+#: src/Admin/Waiting.php:60
+msgid "Failed on two different days."
+msgstr "異なる 2 日に失敗しました。"
+
+#. translators: %s: number of addresses.
+#: src/Admin/Waiting.php:60
+msgid "See the addresses"
+msgstr "URL を見る"
+
+#. translators: %s: number of adjustments.
+#: src/Admin/Waiting.php:65
+#, php-format
+msgid "%s adjustment turned on by a previous version"
+msgid_plural "%s adjustments turned on by a previous version"
+msgstr[0] "以前のバージョンがオンにした調整: %s 件"
+
+#. translators: %s: number of adjustments.
+#: src/Admin/Waiting.php:65
+msgid "Keep or turn off: nothing changes until you answer."
+msgstr "残すか、オフにするか。回答するまで何も変わりません。"
+
+#. translators: %s: number of files.
+#: src/Admin/Waiting.php:70
+#, php-format
+msgid "%s file of the quarantine near the end of its time"
+msgid_plural "%s files of the quarantine near the end of their time"
+msgstr[0] "期限が近い隔離中のファイル: %s 件"
+
+#. translators: %s: number of files.
+#: src/Admin/Waiting.php:70
+msgid "After it, the file can be deleted. Restore what you want to keep."
+msgstr "期限を過ぎると、ファイルは削除されることがあります。残したいものは復元してください。"
+
+#. translators: %s: number of files.
+#: src/Admin/Waiting.php:70
+msgid "See the files"
+msgstr "ファイルを見る"
+
+#: src/Admin/Waiting.php:105
+msgid "Waiting for you"
+msgstr "対応待ち"
+
+#: src/Admin/Waiting.php:107
+msgid "Nothing is waiting for you."
+msgstr "対応待ちのものはありません。"
+
+#: src/Admin/Waiting.php:110
+msgid "What needs a decision, in the order worth solving."
+msgstr "判断が必要なものを、優先して解決すべき順に並べています。"
+
+#: src/Admin/Welcome.php:98
+msgid "The routine lists what it would do. Nothing changes."
+msgstr "ルーチンが、実行する内容を一覧にします。何も変わりません。"
+
+#: src/Admin/Welcome.php:99
+msgid "Before, after and the reason of each item. What is uncertain is never selected for you."
+msgstr "項目ごとの変更前、変更後、理由です。不確実なものが自動で選択されることはありません。"
+
+#: src/Admin/Welcome.php:100
+msgid "You choose the items and type how many they are."
+msgstr "項目を選び、その数を入力します。"
+
+#. translators: %d: number of days.
+#: src/Admin/Welcome.php:102
+#, php-format
+msgid "%d day to undo, item by item or the whole batch. What has no way back says so before you confirm."
+msgid_plural "%d days to undo, item by item or the whole batch. What has no way back says so before you confirm."
+msgstr[0] "%d 日間は、項目ごとでもバッチ全体でも元に戻せます。戻す手段がないものは、確定する前に知らせます。"
+
+#: src/Admin/Welcome.php:104
+msgid "How every routine works"
+msgstr "すべてのルーチンの流れ"
+
+#: src/Admin/Welcome.php:109
+msgid "What do you want to solve first?"
+msgstr "最初に何を解決しますか？"
+
+#: src/Admin/Welcome.php:112
+msgid "Too many images in the library"
+msgstr "ライブラリに画像が多すぎる"
+
+#: src/Admin/Welcome.php:112
+msgid "Find the ones that nothing uses."
+msgstr "どこでも使われていない画像を探します。"
+
+#: src/Admin/Welcome.php:113
+msgid "There are broken links"
+msgstr "リンク切れがある"
+
+#: src/Admin/Welcome.php:113
+msgid "Check them in a queue, little by little."
+msgstr "キューで少しずつチェックします。"
+
+#: src/Admin/Welcome.php:114
+msgid "Posts lack images and links"
+msgstr "投稿に画像やリンクが足りない"
+
+#: src/Admin/Welcome.php:114
+msgid "See the lists of the audit."
+msgstr "監査の一覧を見ます。"
+
+#: src/Admin/Welcome.php:115
+msgid "I want to know which AI agents come"
+msgstr "どの AI エージェントが来ているか知りたい"
+
+#: src/Admin/Welcome.php:115
+msgid "Turn on the log, with no personal data."
+msgstr "個人データを含まないログをオンにします。"
+
+#: src/Admin/Welcome.php:126
+msgid "Skip and go to the overview"
+msgstr "スキップして概要へ"
+
+#: src/Cli/Commands.php:70 src/Health/SiteHealth.php:146
+msgid "Version"
+msgstr "バージョン"
+
+#: src/Cli/Commands.php:73 src/Modules/Network/Screen.php:66 src/Modules/Network/Screen.php:94
+msgid "Open tasks"
+msgstr "未完了のタスク"
+
+#: src/Cli/Commands.php:112
+msgid "Unknown setting."
+msgstr "不明な設定です。"
+
+#: src/Cli/Commands.php:132
+msgid "Use list, get, set, export or import."
+msgstr "list、get、set、export、import のいずれかを使ってください。"
+
+#: src/Cli/Commands.php:160
+msgid "The arguments are not valid JSON."
+msgstr "引数が有効な JSON ではありません。"
+
+#: src/Cli/Commands.php:163
+msgid "Use --count with the number of items shown without --apply."
+msgstr "--apply なしで表示された項目の数を --count で指定してください。"
+
+#: src/Cli/Commands.php:196
+msgid "Use list, undo <entry> or undo-batch <batch>."
+msgstr "list、undo <entry>、undo-batch <batch> のいずれかを使ってください。"
+
+#: src/Cli/Commands.php:208
+msgid "Nothing was changed. Use --apply to undo."
+msgstr "何も変更されていません。元に戻すには --apply を使ってください。"
+
+#: src/Cli/Commands.php:216
+msgid "Undone."
+msgstr "元に戻しました。"
+
+#: src/Cli/Commands.php:260
+msgid "Use list or restore <file>."
+msgstr "list または restore <file> を使ってください。"
+
+#: src/Cli/Commands.php:264
+msgid "Nothing was changed. Use --apply to restore."
+msgstr "何も変更されていません。復元するには --apply を使ってください。"
+
+#: src/Cli/Commands.php:271
+msgid "Restored."
+msgstr "復元しました。"
+
+#: src/Cli/Commands.php:313
+msgid "Use list, schedule, run [<task>] or start <routine>."
+msgstr "list、schedule、run [<task>]、start <routine> のいずれかを使ってください。"
+
+#: src/Cli/Commands.php:316
+msgid "Tasks"
+msgstr "タスク"
+
+#: src/Cli/Commands.php:316
+msgid "Nothing was run. Use --apply."
+msgstr "何も実行されていません。--apply を使ってください。"
+
+#: src/Cli/Commands.php:329 src/Rest/JobRoutes.php:176 src/Security/Plan.php:81
+msgid "This plan belongs to another user."
+msgstr "このプランは別のユーザーのものです。"
+
+#: src/Cli/Commands.php:393
+msgid "Unauthorized."
+msgstr "権限がありません。"
+
+#: src/Cli/Commands.php:401
+msgid "saved here"
+msgstr "ここで保存"
+
+#: src/Cli/Commands.php:401
+msgid "other origin"
+msgstr "その他の作成元"
+
+#: src/Cli/Commands.php:401
+msgid "none"
+msgstr "なし"
+
+#: src/Cli/Commands.php:406
+msgid "Use list, versions <file>, show <file> [<version>] or restore <file> <version>."
+msgstr "list、versions <file>、show <file> [<version>]、restore <file> <version> のいずれかを使ってください。"
+
+#: src/Cli/Commands.php:430 src/Operations/FileOperation.php:154
+msgid "The file cannot be read."
+msgstr "ファイルを読み取れません。"
+
+#. translators: %s: capability.
+#: src/Cli/Commands.php:444 src/Cli/ContentCommands.php:112
+#, php-format
+msgid "Unauthorized. Use --user with a user that has the capability %s."
+msgstr "権限がありません。--user で、権限 %s を持つユーザーを指定してください。"
+
+#. translators: %d: number of items.
+#: src/Cli/Commands.php:503
+#, php-format
+msgid "%d selected. Nothing was changed."
+msgstr "%d 件を選択しました。何も変更されていません。"
+
+#. translators: %d: number of items.
+#: src/Cli/Commands.php:503
+msgid "Use --apply."
+msgstr "--apply を使ってください。"
+
+#. translators: 1: status, 2: applied, 3: skipped, 4: errors, 5: batch.
+#: src/Cli/Commands.php:513
+#, php-format
+msgid "%1$s: %2$d applied, %3$d skipped, %4$d errors. Batch %5$s."
+msgstr "%1$s: 適用 %2$d、スキップ %3$d、エラー %4$d。バッチ %5$s。"
+
+#: src/Cli/Commands.php:553
+msgid "Unknown action."
+msgstr "不明なアクションです。"
+
+#: src/Cli/Commands.php:556
+msgid "Nothing was changed. Use --apply."
+msgstr "何も変更されていません。--apply を使ってください。"
+
+#: src/Cli/Commands.php:579 src/Modules/Content/Screen.php:170
+msgid "Done."
+msgstr "完了しました。"
+
+#. translators: %s: list of words.
+#: src/Cli/ContentCommands.php:90
+#, php-format
+msgid "Use one of: %s."
+msgstr "次のいずれかを使ってください: %s。"
+
+#: src/Cli/UpdatesCommand.php:42
+msgid "Unauthorized. Use --user."
+msgstr "権限がありません。--user を使ってください。"
+
+#. translators: %d: number of pages.
+#: src/Cli/UpdatesCommand.php:47
+#, php-format
+msgid "%d page would be opened."
+msgid_plural "%d pages would be opened."
+msgstr[0] "%d ページを開くことになります。"
+
+#. translators: %d: number of pages.
+#: src/Cli/UpdatesCommand.php:47
+msgid "Nothing was opened. Use --apply."
+msgstr "何も開いていません。--apply を使ってください。"
+
+#: src/Cli/UpdatesCommand.php:63
+msgid "The pages could not be read."
+msgstr "ページを読み取れませんでした。"
+
+#. translators: %d: number of pages.
+#: src/Cli/UpdatesCommand.php:67
+#, php-format
+msgid "%d page saved."
+msgid_plural "%d pages saved."
+msgstr[0] "%d ページを保存しました。"
+
+#: src/Cli/UpdatesCommand.php:71
+msgid "Use before, after or show."
+msgstr "before、after、show のいずれかを使ってください。"
+
+#. translators: %d: number of differences.
+#: src/Cli/UpdatesCommand.php:87
+#, php-format
+msgid "%d difference."
+msgid_plural "%d differences."
+msgstr[0] "%d 件の違いがあります。"
+
+#. translators: %d: number of pages.
+#: src/Cli/UpdatesCommand.php:91
+#, php-format
+msgid "%d page could not be read."
+msgid_plural "%d pages could not be read."
+msgstr[0] "%d ページを読み取れませんでした。"
+
+#: src/Cli/UpdatesCommand.php:93
+msgid "Not compared yet."
+msgstr "まだ比較していません。"
+
+#: src/Cli/UpdatesCommand.php:93
+msgid "No differences."
+msgstr "違いはありません。"
+
+#. translators: %s: names of plugins.
+#: src/Health/Conflicts.php:109
+#, php-format
+msgid "%s may also publish a sitemap. Keep only one of them."
+msgstr "%s もサイトマップを公開している可能性があります。どちらか一方だけにしてください。"
+
+#. translators: %s: names of plugins.
+#: src/Health/Conflicts.php:116
+#, php-format
+msgid "%s can also change external links. Keep the option in only one of them."
+msgstr "%s も外部リンクを変更できます。このオプションはどちらか一方だけで使ってください。"
+
+#. translators: %s: names of services or plugins.
+#: src/Health/Conflicts.php:123
+#, php-format
+msgid "There is a page cache in front of WordPress (%s). The logs only see what reaches WordPress."
+msgstr "WordPress の手前にページキャッシュがあります (%s)。ログに残るのは WordPress に届いたものだけです。"
+
+#. translators: %s: name of a plugin.
+#: src/Health/Conflicts.php:139
+#, php-format
+msgid "%s does part of what this plugin does. Keep each feature in only one of them."
+msgstr "%s には、このプラグインと重なる機能があります。各機能はどちらか一方だけで使ってください。"
+
+#: src/Health/SiteHealth.php:36
+msgid "Facilitated Routines: data"
+msgstr "Facilitated Routines: データ"
+
+#: src/Health/SiteHealth.php:37
+msgid "Facilitated Routines: other plugins"
+msgstr "Facilitated Routines: 他のプラグイン"
+
+#: src/Health/SiteHealth.php:38
+msgid "Facilitated Routines: queue"
+msgstr "Facilitated Routines: キュー"
+
+#: src/Health/SiteHealth.php:39
+msgid "Facilitated Routines: quarantine"
+msgstr "Facilitated Routines: 隔離"
+
+#. translators: %s: names of tables.
+#: src/Health/SiteHealth.php:59
+msgid "Tables of Facilitated Routines are missing"
+msgstr "Facilitated Routines のテーブルが不足しています"
+
+#. translators: %s: names of tables.
+#: src/Health/SiteHealth.php:59
+#, php-format
+msgid "Missing: %s. Until they exist, the history does not work and the removals of links and images refuse to run. Deactivate and activate the plugin to create them."
+msgstr "不足: %s。テーブルができるまで、履歴は動作せず、リンクと画像の削除は実行できません。作成するには、プラグインを無効化してから有効化してください。"
+
+#: src/Health/SiteHealth.php:62
+msgid "The migration of Facilitated Routines did not end"
+msgstr "Facilitated Routines の移行が完了していません"
+
+#: src/Health/SiteHealth.php:62
+msgid "The plugin is in read-only mode. The report is on its screens and in \"wp faciro migration status\"."
+msgstr "プラグインは読み取り専用モードです。レポートはプラグインの画面と「wp faciro migration status」で見られます。"
+
+#: src/Health/SiteHealth.php:64
+msgid "The data of Facilitated Routines is in order"
+msgstr "Facilitated Routines のデータに問題はありません"
+
+#: src/Health/SiteHealth.php:64
+msgid "The tables of the history, the quarantine and the queue exist."
+msgstr "履歴、隔離、キューのテーブルは存在します。"
+
+#: src/Health/SiteHealth.php:75
+msgid "Facilitated Routines shares features with other plugins"
+msgstr "Facilitated Routines と他のプラグインの機能が重なっています"
+
+#: src/Health/SiteHealth.php:77
+msgid "No conflict with Facilitated Routines was found"
+msgstr "Facilitated Routines との競合は見つかりませんでした"
+
+#: src/Health/SiteHealth.php:77
+msgid "No active plugin repeats a feature that is on."
+msgstr "オンになっている機能と重なる有効なプラグインはありません。"
+
+#. translators: %d: number of tasks.
+#: src/Health/SiteHealth.php:100
+msgid "Tasks of Facilitated Routines are stopped"
+msgstr "Facilitated Routines のタスクが止まっています"
+
+#. translators: %d: number of tasks.
+#: src/Health/SiteHealth.php:100
+#, php-format
+msgid "%d task has been waiting for more than one hour. Check whether WP-Cron runs on this site, or run \"wp faciro jobs run\"."
+msgid_plural "%d tasks have been waiting for more than one hour. Check whether WP-Cron runs on this site, or run \"wp faciro jobs run\"."
+msgstr[0] "%d 件のタスクが 1 時間以上待機しています。このサイトで WP-Cron が動作しているかをチェックするか、「wp faciro jobs run」を実行してください。"
+
+#: src/Health/SiteHealth.php:102
+msgid "The queue of Facilitated Routines is up to date"
+msgstr "Facilitated Routines のキューに滞りはありません"
+
+#: src/Health/SiteHealth.php:102
+msgid "No task is stopped."
+msgstr "止まっているタスクはありません。"
+
+#: src/Health/SiteHealth.php:115
+msgid "The quarantine of Facilitated Routines lost its protection"
+msgstr "Facilitated Routines の隔離の保護が失われました"
+
+#: src/Health/SiteHealth.php:115
+msgid "The folder, or one of the files that stop the server from showing it, is missing or was altered. The names there are still unpredictable."
+msgstr "フォルダー、またはサーバーがその内容を表示しないようにするファイルのいずれかが、見つからないか改変されています。中のファイル名は、引き続き推測できないものです。"
+
+#. translators: %d: number of files.
+#: src/Health/SiteHealth.php:120
+msgid "Files leave the quarantine soon"
+msgstr "まもなく隔離から削除されるファイルがあります"
+
+#. translators: %d: number of files.
+#: src/Health/SiteHealth.php:120
+#, php-format
+msgid "%d file will be deleted in the next 7 days if nobody restores it."
+msgid_plural "%d files will be deleted in the next 7 days if nobody restores them."
+msgstr[0] "復元しない場合、%d 件のファイルが 7 日以内に削除されます。"
+
+#: src/Health/SiteHealth.php:122
+msgid "The quarantine of Facilitated Routines is in order"
+msgstr "Facilitated Routines の隔離に問題はありません"
+
+#: src/Health/SiteHealth.php:122
+msgid "No file is about to be deleted."
+msgstr "まもなく削除されるファイルはありません。"
+
+#: src/Health/SiteHealth.php:150
+msgid "Missing tables"
+msgstr "不足しているテーブル"
+
+#: src/Health/SiteHealth.php:151 src/Health/SiteHealth.php:159 src/Health/SiteHealth.php:163
+msgid "None"
+msgstr "なし"
+
+#: src/Health/SiteHealth.php:158
+msgid "Options that are on"
+msgstr "オンになっているオプション"
+
+#: src/Health/SiteHealth.php:162
+msgid "Other plugins and services found"
+msgstr "見つかった他のプラグインとサービス"
+
+#: src/Health/SiteHealth.php:166
+msgid "Entries in the history"
+msgstr "履歴のエントリ"
+
+#: src/Jobs/Runner.php:65
+msgid "Unknown task."
+msgstr "不明なタスクです。"
+
+#: src/Jobs/Runner.php:118 src/Jobs/Runner.php:178 src/Modules/Maintenance/Screen.php:280 src/Rest/JobRoutes.php:173
+msgid "This task does not exist."
+msgstr "このタスクは存在しません。"
+
+#: src/Jobs/Runner.php:124 src/Migration/Guard.php:90 src/Migration/Screen.php:146
+msgid "Facilitated Routines is in read-only mode until the migration ends. Nothing was changed."
+msgstr "Facilitated Routines は、移行が完了するまで読み取り専用モードです。何も変更されていません。"
+
+#: src/Jobs/Runner.php:128
+msgid "This task is already running."
+msgstr "このタスクはすでに実行中です。"
+
+#: src/Jobs/Runner.php:134
+msgid "The task was interrupted three times."
+msgstr "タスクは 3 回中断されました。"
+
+#: src/Jobs/Runner.php:166
+msgid "The task was interrupted by an error."
+msgstr "タスクはエラーにより中断されました。"
+
+#: src/Jobs/Runner.php:237
+msgid "The task stopped advancing."
+msgstr "タスクが進まなくなりました。"
+
+#: src/Jobs/Scheduler.php:32
+msgid "Cleanup of the history, the quarantine and the queue"
+msgstr "履歴、隔離、キューのクリーンアップ"
+
+#: src/Jobs/Scheduler.php:39
+msgid "Summary by e-mail, for who turned it on"
+msgstr "メールのサマリー (オンにしたユーザー向け)"
+
+#: src/Jobs/Scheduler.php:50
+msgid "Check of links and images (makes requests to other sites)"
+msgstr "リンクと画像のチェック (他のサイトにリクエストを送ります)"
+
+#: src/Jobs/Store.php:54
+msgid "The queue could not be written."
+msgstr "キューに書き込めませんでした。"
+
+#: src/Migration/Choices.php:71
+msgid "There is nothing to answer about this adjustment."
+msgstr "この調整に回答は必要ありません。"
+
+#. translators: %s: error.
+#: src/Migration/Migrator.php:120
+#, php-format
+msgid "Migration: %s"
+msgstr "移行: %s"
+
+#: src/Migration/OldData.php:126
+msgid "The migration did not end."
+msgstr "移行が完了していません。"
+
+#: src/Migration/OldData.php:138
+msgid "The old logs are still being added up. Try again in a moment."
+msgstr "古いログはまだ集計中です。しばらくしてからもう一度お試しください。"
+
+#: src/Migration/OldData.php:142
+msgid "An old log could not be deleted."
+msgstr "古いログを削除できませんでした。"
+
+#. translators: %d: number of tables.
+#: src/Migration/OldData.php:150
+#, php-format
+msgid "Old logs deleted: %d"
+msgstr "削除した古いログ: %d"
+
+#. translators: 1: number of rows, 2: date.
+#: src/Migration/Screen.php:62
+#, php-format
+msgid "The old 404 and AI logs (%1$s rows) were added up by day. They will be deleted on %2$s, with what previous versions kept about visitors (IP address, country and browser)."
+msgstr "古い 404 と AI のログ (%1$s 行) を日ごとに集計しました。以前のバージョンが保存していた訪問者の情報 (IP アドレス、国、ブラウザー) とともに、%2$s に削除されます。"
+
+#: src/Migration/Screen.php:77
+msgid "The migration to this version did not end. Until it does, the plugin is in read-only mode: it shows what it has and changes nothing. Your settings are intact, and the old logs are kept for at least 7 days."
+msgstr "このバージョンへの移行が完了していません。完了するまで、プラグインは読み取り専用モードです。保存済みの情報を表示するだけで、何も変更しません。設定はそのまま残っており、古いログは少なくとも 7 日間保管されます。"
+
+#: src/Migration/Screen.php:100
+msgid "A previous version turned on adjustments without asking. Nothing changes until you answer."
+msgstr "以前のバージョンが、確認なしに調整をオンにしていました。回答するまで何も変わりません。"
+
+#: src/Migration/Screen.php:101
+msgid "Keep or turn off each one"
+msgstr "それぞれ残すかオフにするかを選ぶ"
+
+#. translators: %s: names of tables.
+#: src/Migration/Steps.php:44
+#, php-format
+msgid "Tables missing: %s."
+msgstr "不足しているテーブル: %s。"
+
+#. translators: %s: names of settings.
+#: src/Migration/Steps.php:61
+#, php-format
+msgid "The copy of these settings is different: %s."
+msgstr "次の設定のコピーが一致しません: %s。"
+
+#. translators: %s: file names.
+#: src/Migration/Steps.php:94
+#, php-format
+msgid "Old translation files that could not be deleted: %s."
+msgstr "削除できなかった古い翻訳ファイル: %s。"
+
+#: src/Modules/Abilities/ReadAbilities.php:44
+msgid "Reports of Facilitated Routines. Only reading."
+msgstr "Facilitated Routines のレポート。読み取りのみです。"
+
+#: src/Modules/Abilities/ReadAbilities.php:77
+msgid "List the history"
+msgstr "履歴を一覧表示"
+
+#: src/Modules/Abilities/ReadAbilities.php:77
+msgid "Changes made by the plugin, newest first, with what may be undone."
+msgstr "プラグインによる変更を新しい順に、元に戻せるかどうかとともに示します。"
+
+#: src/Modules/Abilities/ReadAbilities.php:78
+msgid "List the tasks"
+msgstr "タスクを一覧表示"
+
+#: src/Modules/Abilities/ReadAbilities.php:78
+msgid "Tasks of the queue, newest first."
+msgstr "キューのタスク (新しい順)。"
+
+#: src/Modules/Abilities/ReadAbilities.php:79
+msgid "Read the state of the plugin"
+msgstr "プラグインの状態を読み取る"
+
+#: src/Modules/Abilities/ReadAbilities.php:79
+msgid "Version, number of entries in the history, files in quarantine, open tasks and notices about other plugins."
+msgstr "バージョン、履歴のエントリ数、隔離中のファイル、未完了のタスク、他のプラグインに関する通知。"
+
+#: src/Modules/Abilities/ReadAbilities.php:80
+msgid "Read the settings"
+msgstr "設定を読み取る"
+
+#: src/Modules/Abilities/ReadAbilities.php:80
+msgid "Settings of the plugin."
+msgstr "プラグインの設定。"
+
+#: src/Modules/Abilities/ReadAbilities.php:81
+msgid "Read the AI report"
+msgstr "AI レポートを読み取る"
+
+#: src/Modules/Abilities/ReadAbilities.php:81
+msgid "Pages opened by AI agents and visits from AI sites, by agent or site, in the last 30 days."
+msgstr "過去 30 日間に AI エージェントが開いたページと AI サイトからの訪問 (エージェント別、サイト別)。"
+
+#: src/Modules/Abilities/ReadAbilities.php:82
+msgid "Read the 404 report"
+msgstr "404 レポートを読み取る"
+
+#: src/Modules/Abilities/ReadAbilities.php:82
+msgid "Addresses not found, the most asked for first, without their query strings."
+msgstr "見つからない URL を、リクエストの多い順に、クエリ文字列を除いて示します。"
+
+#: src/Modules/Abilities/ReadAbilities.php:83
+msgid "Read the comparison before and after an update"
+msgstr "更新前後の比較を読み取る"
+
+#: src/Modules/Abilities/ReadAbilities.php:83
+msgid "Differences of status, type of content, redirect, title, noindex and canonical in the pages of the sample."
+msgstr "サンプルのページにおける、ステータス、コンテンツの種類、リダイレクト、タイトル、noindex、canonical の違い。"
+
+#: src/Modules/Abilities/ReadAbilities.php:84
+msgid "Read the totals of the database"
+msgstr "データベースの合計を読み取る"
+
+#: src/Modules/Abilities/ReadAbilities.php:84
+msgid "Number of revisions, items in the trash and expired transients."
+msgstr "リビジョン、ゴミ箱の項目、期限切れのトランジェントの数。"
+
+#: src/Modules/Bots/Screen.php:41 src/Modules/Traffic/NotFoundScreen.php:124
+msgid "The table of this log could not be read or updated. Deactivate and activate the plugin; if it continues, ask the hosting whether the database user can alter tables."
+msgstr "このログのテーブルを読み取れないか、更新できませんでした。プラグインを無効化してから有効化してください。解消しない場合は、データベースのユーザーがテーブルを変更できるかどうかをホスティング会社に問い合わせてください。"
+
+#: src/Modules/Bots/Screen.php:58 src/Modules/Traffic/NotFoundScreen.php:108
+msgid "Log"
+msgstr "ログ"
+
+#: src/Modules/Bots/Screen.php:58
+msgid "Counts pages opened by AI agents and by people that arrive from AI sites. Stores the page, the agent or site and how many times per day: no IP address, no query string and no user agent text. Records are deleted after 90 days. Above the limits of pages, the count goes on without the page."
+msgstr "AI エージェントが開いたページと、AI サイトから来た人が開いたページを数えます。保存するのは、ページ、エージェントまたはサイト、1 日あたりの回数です。IP アドレス、クエリ文字列、ユーザーエージェントの文字列は保存しません。記録は 90 日後に削除されます。ページ数の上限を超えると、ページを記録せずに集計を続けます。"
+
+#. translators: %s: names of the caches found.
+#: src/Modules/Bots/Screen.php:77
+#, php-format
+msgid "Found in front of WordPress: %s. Pages delivered from cache never reach the plugin, so the numbers below can be lower than the real ones."
+msgstr "WordPress の手前で見つかったもの: %s。キャッシュから配信されたページはプラグインに届かないため、以下の数値は実際より少ないことがあります。"
+
+#: src/Modules/Bots/Screen.php:82
+msgid "Only pages generated by WordPress are counted. A page cache, a CDN or a static copy of the site answers without WordPress, and those visits are not here. Use the server log for a complete count."
+msgstr "数えるのは WordPress が生成したページだけです。ページキャッシュ、CDN、サイトの静的コピーは WordPress を介さずに応答するため、それらの訪問はここに含まれません。完全な集計にはサーバーのログを使ってください。"
+
+#: src/Modules/Bots/Screen.php:141
+msgid "Any program can use the name of an agent. Confirmed means that the request came from an address published by the operator. Out of the list can be an imitation or an address newer than the list packaged with this version. Not visible means that a proxy or CDN hides the address of the visitor."
+msgstr "エージェントの名前は、どのプログラムでも名乗ることができます。「確認済み」は、運営者が公開しているアドレスからのリクエストだったことを意味します。「リストにない」は、なりすまし、またはこのバージョンに同梱されたリストより新しいアドレスの可能性があります。「アドレスが見えない」は、プロキシまたは CDN が訪問者のアドレスを隠していることを意味します。"
+
+#: src/Modules/Bots/Screen.php:143
+msgid "No agent recorded yet."
+msgstr "記録されたエージェントはまだありません。"
+
+#: src/Modules/Bots/Screen.php:149
+msgid "Agent"
+msgstr "エージェント"
+
+#: src/Modules/Bots/Screen.php:149
+msgid "Operator"
+msgstr "運営者"
+
+#: src/Modules/Bots/Screen.php:149
+msgid "Confirmed"
+msgstr "確認済み"
+
+#: src/Modules/Bots/Screen.php:149
+msgid "Out of the list"
+msgstr "リストにない"
+
+#: src/Modules/Bots/Screen.php:149
+msgid "Address not visible"
+msgstr "アドレスが見えない"
+
+#: src/Modules/Bots/Screen.php:149
+msgid "No list to check"
+msgstr "チェックに使うリストなし"
+
+#: src/Modules/Bots/Screen.php:149 src/Modules/Bots/Screen.php:191 src/Modules/Traffic/NotFoundScreen.php:141
+msgid "30 days"
+msgstr "30 日間"
+
+#: src/Modules/Bots/Screen.php:149 src/Modules/Bots/Screen.php:191 src/Modules/Traffic/NotFoundScreen.php:142
+msgid "Total"
+msgstr "合計"
+
+#: src/Modules/Bots/Screen.php:149 src/Modules/Bots/Screen.php:191 src/Modules/Traffic/NotFoundScreen.php:191
+msgid "Last"
+msgstr "最後"
+
+#: src/Modules/Bots/Screen.php:151
+msgid "Agents recognized and source of each list of addresses"
+msgstr "認識するエージェントと各アドレスリストの出典"
+
+#: src/Modules/Bots/Screen.php:156
+msgid "list given by code of this site"
+msgstr "このサイトのコードが指定したリスト"
+
+#: src/Modules/Bots/Screen.php:158
+msgid "No published list: cannot be verified"
+msgstr "公開されたリストがないため検証できません"
+
+#: src/Modules/Bots/Screen.php:174 src/Modules/Bots/Screen.php:191
+msgid "People sent by AI sites"
+msgstr "AI サイトから来た人"
+
+#: src/Modules/Bots/Screen.php:175
+msgid "Counted by the exact address of the referring site, or by utm_source when there is no referrer. Browsers and applications that send neither are not counted, and a referrer can be forged."
+msgstr "参照元サイトの正確なアドレスで、参照元がない場合は utm_source で数えます。どちらも送信しないブラウザーやアプリケーションは数えられません。また、参照元は偽装されることがあります。"
+
+#: src/Modules/Bots/Screen.php:183
+msgid "No visit recorded yet."
+msgstr "記録された訪問はまだありません。"
+
+#: src/Modules/Bots/Screen.php:191 src/Modules/Network/Screen.php:66
+msgid "Site"
+msgstr "サイト"
+
+#: src/Modules/Bots/Screen.php:191 src/Modules/Traffic/NotFoundScreen.php:139
+msgid "Today"
+msgstr "今日"
+
+#: src/Modules/Bots/Screen.php:191 src/Modules/Traffic/NotFoundScreen.php:140
+msgid "7 days"
+msgstr "7 日間"
+
+#: src/Modules/Bots/Screen.php:209
+msgid "Records of previous versions"
+msgstr "以前のバージョンの記録"
+
+#. translators: %s: number of records.
+#: src/Modules/Bots/Screen.php:212
+#, php-format
+msgid "Records made up to version 2.6.48: %s. They mixed agents and people and are not in the reports. Each one is deleted 90 days after being recorded."
+msgstr "バージョン 2.6.48 までの記録: %s 件。エージェントと人が混在しているため、レポートには含まれません。それぞれ記録から 90 日後に削除されます。"
+
+#: src/Modules/Content/Audit.php:83 src/Modules/Content/Screen.php:262 src/Modules/Content/Screen.php:319 src/Modules/Maintenance/Screen.php:294
+msgid "Title"
+msgstr "タイトル"
+
+#: src/Modules/Content/Audit.php:83 src/Modules/Content/Screen.php:262
+msgid "Internal links"
+msgstr "内部リンク"
+
+#: src/Modules/Content/Audit.php:83 src/Modules/Content/Screen.php:262
+msgid "Posts that link to it"
+msgstr "リンク元の投稿"
+
+#: src/Modules/Content/Audit.php:83
+msgid "In a menu"
+msgstr "メニュー内"
+
+#: src/Modules/Content/Audit.php:83 src/Modules/Content/Screen.php:262
+msgid "Images without alt"
+msgstr "alt のない画像"
+
+#: src/Modules/Content/Audit.php:83 src/Modules/Content/Screen.php:189 src/Modules/Content/Screen.php:262
+msgid "Links without title"
+msgstr "title のないリンク"
+
+#: src/Modules/Content/Audit.php:83 src/Modules/Content/Screen.php:262
+msgid "Titles equal to the text"
+msgstr "テキストと同じ title"
+
+#: src/Modules/Content/Audit.php:159 src/Modules/Content/Screen.php:53
+msgid "Unknown filter."
+msgstr "不明な絞り込みです。"
+
+#: src/Modules/Content/Screen.php:75 src/Rest/JobRoutes.php:119
+msgid "This routine does not exist."
+msgstr "このルーチンは存在しません。"
+
+#: src/Modules/Content/Screen.php:183
+msgid "Without featured image"
+msgstr "アイキャッチ画像なし"
+
+#: src/Modules/Content/Screen.php:184
+msgid "Without internal links"
+msgstr "内部リンクなし"
+
+#: src/Modules/Content/Screen.php:185
+msgid "Without external links"
+msgstr "外部リンクなし"
+
+#: src/Modules/Content/Screen.php:186
+msgid "Orphans"
+msgstr "孤立した投稿"
+
+#: src/Modules/Content/Screen.php:187
+msgid "Images without alt in the text"
+msgstr "本文の alt のない画像"
+
+#: src/Modules/Content/Screen.php:188
+msgid "Images of the library without alt"
+msgstr "ライブラリの alt のない画像"
+
+#: src/Modules/Content/Screen.php:190
+msgid "Link titles equal to the text"
+msgstr "テキストと同じリンクの title"
+
+#: src/Modules/Content/Screen.php:206
+msgid "Lists of the audit"
+msgstr "監査の一覧"
+
+#: src/Modules/Content/Screen.php:244
+msgid "Also what is not published"
+msgstr "未公開のものも含める"
+
+#: src/Modules/Content/Screen.php:245
+msgid "Download CSV"
+msgstr "CSV をダウンロード"
+
+#: src/Modules/Content/Screen.php:256
+msgid "(in a menu)"
+msgstr "(メニュー内)"
+
+#: src/Modules/Content/Screen.php:298
+msgid "The text is saved in the library. The content of the posts is not changed, and an image already inserted keeps the text it has there."
+msgstr "テキストはライブラリに保存されます。投稿のコンテンツは変更されず、すでに挿入された画像には、そこにあるテキストが残ります。"
+
+#: src/Modules/Digest/Digest.php:124
+msgid "Stop receiving the weekly summary of Facilitated Routines from this site?"
+msgstr "このサイトからの Facilitated Routines の週次サマリーの受信を停止しますか？"
+
+#: src/Modules/Digest/Digest.php:124
+msgid "Stop receiving"
+msgstr "受信を停止"
+
+#: src/Modules/Digest/Digest.php:133
+msgid "Done. You will no longer receive the summary of Facilitated Routines from this site."
+msgstr "完了しました。今後、このサイトから Facilitated Routines のサマリーは届きません。"
+
+#: src/Modules/Digest/Digest.php:133
+msgid "This link is no longer valid. The summary may already be off; if you still receive it, turn it off in the Maintenance screen of the plugin."
+msgstr "このリンクはもう有効ではありません。サマリーはすでにオフになっている可能性があります。まだ届く場合は、プラグインのメンテナンス画面でオフにしてください。"
+
+#. translators: %s: name of the site.
+#: src/Modules/Digest/Digest.php:206
+#, php-format
+msgid "[%s] Weekly summary of Facilitated Routines"
+msgstr "[%s] Facilitated Routines の週次サマリー"
+
+#. translators: 1: number of days, 2: address of the site.
+#: src/Modules/Digest/Digest.php:208
+#, php-format
+msgid "Last %1$d days of %2$s:"
+msgstr "%2$s の過去 %1$d 日間:"
+
+#: src/Modules/Digest/Digest.php:209
+msgid "You receive this because you turned it on. To stop, open this link:"
+msgstr "このメールは、サマリーをオンにしているため届いています。停止するには、次のリンクを開いてください:"
+
+#: src/Modules/Digest/Digest.php:227 src/Modules/Digest/Digest.php:242
+msgid "Facilitated Routines: summary by e-mail"
+msgstr "Facilitated Routines: メールのサマリー"
+
+#: src/Modules/Digest/Digest.php:261
+msgid "Summary by e-mail of Facilitated Routines"
+msgstr "Facilitated Routines のメールのサマリー"
+
+#: src/Modules/Digest/Digest.php:265
+msgid "Turned on at (UTC)"
+msgstr "オンにした日時 (UTC)"
+
+#: src/Modules/Digest/Digest.php:269
+msgid "Last one sent at (UTC)"
+msgstr "最後の送信日時 (UTC)"
+
+#: src/Modules/Digest/Digest.php:313
+msgid "Facilitated Routines: maintenance"
+msgstr "Facilitated Routines: メンテナンス"
+
+#: src/Modules/Digest/Digest.php:314
+msgid "When an administrator turns on the summary by e-mail, the site keeps that choice, its date and the date of the last message until it is turned off. When the database cleanup deletes posts of the trash or old revisions, their text and custom fields stay in the history for the days set in the plugin, so that the deletion can be undone. Comments are not copied."
+msgstr "管理者がメールのサマリーをオンにすると、オフにするまで、サイトはその選択、選択した日付、最後のメッセージの日付を保存します。データベースのクリーンアップがゴミ箱の投稿や古いリビジョンを削除すると、削除を元に戻せるように、そのテキストとカスタムフィールドがプラグインで設定した日数の間、履歴に残ります。コメントはコピーされません。"
+
+#. translators: %d: number of addresses.
+#: src/Modules/Digest/Summary.php:69
+#, php-format
+msgid "%d address not found (404)."
+msgid_plural "%d addresses not found (404)."
+msgstr[0] "見つからない URL (404): %d 件。"
+
+#. translators: %d: number of pages.
+#: src/Modules/Digest/Summary.php:91
+#, php-format
+msgid "%d page opened by AI agents."
+msgid_plural "%d pages opened by AI agents."
+msgstr[0] "AI エージェントが開いたページ: %d 件。"
+
+#. translators: %d: number of visits.
+#: src/Modules/Digest/Summary.php:95
+#, php-format
+msgid "%d visit that came from an AI site."
+msgid_plural "%d visits that came from AI sites."
+msgstr[0] "AI サイトからの訪問: %d 件。"
+
+#. translators: %d: number of changes.
+#: src/Modules/Digest/Summary.php:119
+#, php-format
+msgid "%d change made by the plugin, that can be undone."
+msgid_plural "%d changes made by the plugin, that can be undone."
+msgstr[0] "プラグインによる、元に戻せる変更: %d 件。"
+
+#. translators: %d: number of changes.
+#: src/Modules/Digest/Summary.php:123
+#, php-format
+msgid "%d change was interrupted and waits for review."
+msgid_plural "%d changes were interrupted and wait for review."
+msgstr[0] "中断され、見直しを待っている変更: %d 件。"
+
+#. translators: %d: number of tasks.
+#: src/Modules/Digest/Summary.php:127
+#, php-format
+msgid "%d task of the queue failed."
+msgid_plural "%d tasks of the queue failed."
+msgstr[0] "失敗したキューのタスク: %d 件。"
+
+#. translators: %d: number of changes.
+#: src/Modules/Digest/Summary.php:132 src/Security/Notice.php:50
+#, php-format
+msgid "%d change will no longer be possible to undo in the next 7 days."
+msgid_plural "%d changes will no longer be possible to undo in the next 7 days."
+msgstr[0] "今後 7 日以内に元に戻せなくなる変更: %d 件。"
+
+#. translators: %d: number of files.
+#: src/Modules/Digest/Summary.php:137 src/Security/Notice.php:45
+#, php-format
+msgid "%d file in quarantine will be deleted in the next 7 days. Restore it if it is still needed."
+msgid_plural "%d files in quarantine will be deleted in the next 7 days. Restore the ones still needed."
+msgstr[0] "今後 7 日以内に削除される隔離中のファイル: %d 件。まだ必要なものは復元してください。"
+
+#. translators: %d: number of differences.
+#: src/Modules/Digest/Summary.php:143
+#, php-format
+msgid "%d difference in the pages after the update."
+msgid_plural "%d differences in the pages after the update."
+msgstr[0] "更新後のページの違い: %d 件。"
+
+#: src/Modules/Digest/Summary.php:146
+msgid "An update ended and the pages were not compared yet."
+msgstr "更新が終わりましたが、ページはまだ比較されていません。"
+
+#. translators: %d: number of notices.
+#: src/Modules/Digest/Summary.php:151
+#, php-format
+msgid "%d notice about another plugin or the hosting."
+msgid_plural "%d notices about other plugins or the hosting."
+msgstr[0] "他のプラグインまたはホスティングに関する通知: %d 件。"
+
+#: src/Modules/Files/FilesScreen.php:68 src/Operations/FileOperation.php:168 src/Operations/FileOperation.php:188
+msgid "Unknown file."
+msgstr "不明なファイルです。"
+
+#: src/Modules/Files/FilesScreen.php:107
+msgid "Change being checked"
+msgstr "チェック中の変更"
+
+#: src/Modules/Files/FilesScreen.php:124
+msgid "On the server"
+msgstr "サーバー上"
+
+#: src/Modules/Files/FilesScreen.php:124
+msgid "No file yet"
+msgstr "ファイルはまだありません"
+
+#: src/Modules/Files/FilesScreen.php:129 src/Modules/Files/UploadsHtaccess.php:270
+msgid "This file belongs to the whole installation. Only the network administrator can change it, on the main site."
+msgstr "このファイルはインストール全体に属しています。変更できるのは、メインサイトのネットワーク管理者だけです。"
+
+#: src/Modules/Files/FilesScreen.php:160
+msgid "Suggested content, not saved yet. Review it and save."
+msgstr "提案されたコンテンツです。まだ保存されていません。見直してから保存してください。"
+
+#: src/Modules/Files/FilesScreen.php:163
+msgid "This is the text you typed. It was not saved."
+msgstr "入力されたテキストです。保存されていません。"
+
+#: src/Modules/Files/FilesScreen.php:170
+msgid "Suggest content"
+msgstr "コンテンツを提案"
+
+#: src/Modules/Files/FilesScreen.php:172
+msgid "Simulate the removal"
+msgstr "削除をシミュレーション"
+
+#: src/Modules/Files/FilesScreen.php:191
+msgid "Previous versions"
+msgstr "以前のバージョン"
+
+#: src/Modules/Files/FilesScreen.php:196
+msgid "Simulate the restoration"
+msgstr "復元をシミュレーション"
+
+#: src/Modules/Files/FilesScreen.php:198
+msgid "Compare with the current content:"
+msgstr "現在のコンテンツと比較:"
+
+#: src/Modules/Files/FilesScreen.php:238
+msgid "Comparison"
+msgstr "比較"
+
+#: src/Modules/Files/FilesScreen.php:245
+msgid "The contents are too large to be compared here."
+msgstr "コンテンツが大きすぎるため、ここでは比較できません。"
+
+#: src/Modules/Files/FilesScreen.php:249
+msgid "What would change in the current content, if this version were restored."
+msgstr "このバージョンを復元した場合に、現在のコンテンツで変わる内容です。"
+
+#: src/Modules/Files/FilesScreen.php:251
+msgid "The version is equal to the current content."
+msgstr "このバージョンは現在のコンテンツと同じです。"
+
+#: src/Modules/Files/FilesScreen.php:270
+msgid "Check the content on the server:"
+msgstr "サーバー上のコンテンツをチェック:"
+
+#: src/Modules/Files/FilesScreen.php:300
+msgid "There is no robots.txt file: WordPress answers with its own version."
+msgstr "robots.txt ファイルがないため、WordPress が独自の内容を返しています。"
+
+#: src/Modules/Files/FilesScreen.php:300
+msgid "The file does not exist yet."
+msgstr "ファイルはまだ存在しません。"
+
+#: src/Modules/Files/FilesScreen.php:303
+msgid "This site is in a subfolder. Robots and ad systems only read these files in the root of the domain."
+msgstr "このサイトはサブフォルダーにあります。ロボットと広告システムは、ドメインのルートにあるこれらのファイルだけを読み取ります。"
+
+#. translators: %s: plugin names
+#: src/Modules/Files/FilesScreen.php:308
+#, php-format
+msgid "Another component may also answer for this file: %s. A file saved here usually takes precedence over it."
+msgstr "別のコンポーネントもこのファイルを返している可能性があります: %s。通常は、ここで保存したファイルが優先されます。"
+
+#: src/Modules/Files/FilesScreen.php:394
+msgid "the whole site is blocked for every robot that has no group of its own."
+msgstr "独自のグループがないすべてのロボットに対して、サイト全体がブロックされています。"
+
+#. translators: %d: line number
+#: src/Modules/Files/FilesScreen.php:405
+#, php-format
+msgid "line %d does not have the fields of an ads.txt record."
+msgstr "%d 行目に ads.txt レコードのフィールドがありません。"
+
+#: src/Modules/Files/FilesScreen.php:412
+msgid "the first line should be a title that starts with \"# \"."
+msgstr "1 行目は「# 」で始まるタイトルにする必要があります。"
+
+#. translators: %d: line number
+#: src/Modules/Files/FilesScreen.php:437
+#, php-format
+msgid "line %d has no \":\" and is ignored."
+msgstr "%d 行目には「:」がないため無視されます。"
+
+#. translators: %d: line number
+#: src/Modules/Files/FilesScreen.php:440
+#, php-format
+msgid "line %d is a rule before any User-agent and is ignored."
+msgstr "%d 行目は User-agent より前のルールのため無視されます。"
+
+#. translators: %d: line number
+#: src/Modules/Files/FilesScreen.php:443
+#, php-format
+msgid "line %d needs the complete address of the sitemap."
+msgstr "%d 行目にはサイトマップの完全な URL が必要です。"
+
+#: src/Modules/Files/FilesScreen.php:460
+msgid "Create or edit the ads.txt file for your website. This file helps advertisers verify authorized digital sellers for your website."
+msgstr "サイトの ads.txt ファイルを作成または編集します。このファイルは、広告主がサイトの認定デジタル販売者を確認するのに役立ちます。"
+
+#: src/Modules/Files/FilesScreen.php:463
+msgid "Create or edit the robots.txt file for your website. This file tells search engines how to crawl your site."
+msgstr "サイトの robots.txt ファイルを作成または編集します。このファイルは、サイトのクロール方法を検索エンジンに伝えます。"
+
+#: src/Modules/Files/FilesScreen.php:465
+msgid "Create or edit the llms.txt file for your website. This file provides information about your site for AI tools and language models."
+msgstr "サイトの llms.txt ファイルを作成または編集します。このファイルは、AI ツールと言語モデルにサイトの情報を提供します。"
+
+#: src/Modules/Files/RootFile.php:121 src/Operations/FileOperation.php:112
+msgid "The file exists but cannot be read."
+msgstr "ファイルは存在しますが、読み取れません。"
+
+#: src/Modules/Files/RootFile.php:177
+msgid "Empty content was not saved and the file was not changed."
+msgstr "コンテンツが空のため保存されず、ファイルは変更されませんでした。"
+
+#: src/Modules/Files/RootFile.php:219 src/Operations/FileOperation.php:175
+msgid "This version cannot be read."
+msgstr "このバージョンは読み取れません。"
+
+#: src/Modules/Files/RootFile.php:222
+msgid "This version no longer exists."
+msgstr "このバージョンはもう存在しません。"
+
+#: src/Modules/Files/RootFile.php:314 src/Operations/FileOperation.php:117
+msgid "Only a file saved here can be removed here."
+msgstr "ここで削除できるのは、ここで保存したファイルだけです。"
+
+#: src/Modules/Files/RootFile.php:324 src/Modules/Files/RootFile.php:374
+msgid "The server did not allow changing the file."
+msgstr "サーバーがファイルの変更を許可しませんでした。"
+
+#: src/Modules/Files/RootFile.php:365
+msgid "The file on the server was not saved here. Mark the confirmation to replace it."
+msgstr "サーバー上のファイルは、ここで保存されたものではありません。置き換えるには、確認欄にチェックを入れてください。"
+
+#: src/Modules/Files/RootFile.php:462
+msgid "Another change of this file is in progress. Try again."
+msgstr "このファイルは別の変更が進行中です。もう一度お試しください。"
+
+#. translators: %s: size
+#: src/Modules/Files/RootFile.php:580
+#, php-format
+msgid "The content is larger than %s and cannot be edited here."
+msgstr "コンテンツが %s を超えているため、ここでは編集できません。"
+
+#: src/Modules/Files/RootFile.php:583
+msgid "The content is not valid UTF-8 text and cannot be edited here."
+msgstr "コンテンツが有効な UTF-8 テキストではないため、ここでは編集できません。"
+
+#: src/Modules/Files/RootFile.php:604
+msgid "The file changed on the server after this page was opened. Check the current content and try again."
+msgstr "このページを開いた後に、サーバー上のファイルが変わりました。現在のコンテンツをチェックして、もう一度お試しください。"
+
+#: src/Modules/Files/RootFile.php:613
+msgid "The copy of the current content could not be stored, so the file was not changed."
+msgstr "現在のコンテンツのコピーを保存できなかったため、ファイルは変更されませんでした。"
+
+#: src/Modules/Files/UploadsHtaccess.php:243
+msgid "The .htaccess of the uploads folder could not be changed. Check the folder permissions."
+msgstr "uploads フォルダーの .htaccess を変更できませんでした。フォルダーのパーミッションをチェックしてください。"
+
+#: src/Modules/Files/UploadsHtaccess.php:249
+msgid "The uploads folder already has an .htaccess file that was not written by this plugin. It was kept as it is and the option was turned off."
+msgstr "uploads フォルダーには、このプラグインが書いたものではない .htaccess ファイルがすでにあります。ファイルはそのまま残し、オプションをオフにしました。"
+
+#: src/Modules/Files/UploadsHtaccess.php:251
+msgid "The .htaccess of the uploads folder could not be written. Check the folder permissions. The option was turned off."
+msgstr "uploads フォルダーの .htaccess に書き込めませんでした。フォルダーのパーミッションをチェックしてください。オプションをオフにしました。"
+
+#: src/Modules/Files/UploadsHtaccess.php:297
+msgid "readme.html could not be removed. Check the folder permissions."
+msgstr "readme.html を削除できませんでした。フォルダーのパーミッションをチェックしてください。"
+
+#: src/Modules/Files/UploadsHtaccess.php:372
+msgid "The rules were removed."
+msgstr "ルールを削除しました。"
+
+#: src/Modules/Files/UploadsHtaccess.php:374
+msgid "The rules could not be removed. Check the folder permissions."
+msgstr "ルールを削除できませんでした。フォルダーのパーミッションをチェックしてください。"
+
+#: src/Modules/Files/UploadsHtaccess.php:396
+msgid "This server does not read .htaccess. On Nginx, put these lines in the site configuration, before the PHP location:"
+msgstr "このサーバーは .htaccess を読み取りません。Nginx では、サイトの設定で PHP の location より前に次の行を追加してください:"
+
+#: src/Modules/Files/UploadsHtaccess.php:401
+msgid "The option is on, but the rule is not in the folder. Save to write it."
+msgstr "オプションはオンですが、フォルダーにルールがありません。書き込むには保存してください。"
+
+#. translators: %s: folder names
+#: src/Modules/Files/UploadsHtaccess.php:420
+#, php-format
+msgid "A previous version wrote .htaccess rules that deny PHP in: %s. They can break plugins and themes and are no longer offered."
+msgstr "以前のバージョンが、PHP を拒否する .htaccess のルールを次の場所に書き込んでいました: %s。プラグインやテーマを壊すおそれがあるため、現在は提供していません。"
+
+#: src/Modules/Files/UploadsHtaccess.php:421
+msgid "Remove these rules"
+msgstr "これらのルールを削除"
+
+#: src/Modules/Legacy/Adjustments.php:97
+msgid "Global styles were kept: the active theme is a block theme and depends on them."
+msgstr "グローバルスタイルは残しました。有効なテーマはブロックテーマで、グローバルスタイルに依存しています。"
+
+#: src/Modules/Legacy/Adjustments.php:331
+msgid "Error:"
+msgstr "エラー:"
+
+#: src/Modules/Legacy/Adjustments.php:331
+msgid "The login details are not valid."
+msgstr "ログイン情報が正しくありません。"
+
+#: src/Modules/Legacy/FeedBlock.php:121
+msgid "This site has the option that disables feeds turned on. In previous versions it was on by default and did not block the main feed. The feeds are on the air. What should be done?"
+msgstr "このサイトでは、フィードを無効にするオプションがオンになっています。以前のバージョンでは初期状態でオンでしたが、メインフィードはブロックされていませんでした。フィードは現在も公開されています。どうしますか？"
+
+#: src/Modules/Legacy/FeedBlock.php:122
+msgid "Keep the feeds"
+msgstr "フィードを残す"
+
+#: src/Modules/Legacy/FeedBlock.php:123
+msgid "Block the feeds"
+msgstr "フィードをブロックする"
+
+#. translators: %s is the homepage URL.
+#: src/Modules/Legacy/FeedBlock.php:180
+#, php-format
+msgid "No feed available, please visit our <a href=\"%s\">homepage</a>!"
+msgstr "利用できるフィードはありません。<a href=\"%s\">ホームページ</a>をご覧ください。"
+
+#: src/Modules/Legacy/Sitemap/Screen.php:30
+msgid "Use the sitemap of WordPress or of your SEO plugin. The sitemap of this plugin is kept only on sites that already used it."
+msgstr "WordPress またはお使いの SEO プラグインのサイトマップを使ってください。このプラグインのサイトマップは、すでに使っていたサイトでのみ残されています。"
+
+#: src/Modules/Legacy/Sitemap/Screen.php:34
+msgid "This sitemap is kept for sites that already use it, with the same addresses, and will be removed in version 4.0. Before that, send the sitemap of WordPress (wp-sitemap.xml) or of your SEO plugin to Search Console."
+msgstr "このサイトマップは、すでに使っているサイトのために同じ URL で残されており、バージョン 4.0 で削除されます。その前に、WordPress のサイトマップ (wp-sitemap.xml) またはお使いの SEO プラグインのサイトマップを Search Console に送信してください。"
+
+#: src/Modules/Legacy/Sitemap/Screen.php:38
+msgid "Content with a password and content marked as noindex in Yoast SEO or Rank Math are left out. Of All in One SEO only the mark of each post is read; of SEOPress and The SEO Framework, the mark of each post and term."
+msgstr "パスワード付きのコンテンツと、Yoast SEO または Rank Math で noindex に設定されたコンテンツは除外されます。All in One SEO は投稿ごとの設定のみ、SEOPress と The SEO Framework は投稿とタームごとの設定を読み取ります。"
+
+#: src/Modules/Legacy/Sitemap/Screen.php:41
+msgid "Enable sitemaps"
+msgstr "サイトマップを有効にする"
+
+#: src/Modules/Legacy/Sitemap/Screen.php:41
+msgid "Enables the generation of XML sitemaps."
+msgstr "XML サイトマップの生成を有効にします。"
+
+#. translators: %s: SEO plugins.
+#: src/Modules/Legacy/Sitemap/Screen.php:63
+#, php-format
+msgid "%s is active and may have its own sitemap. Keep only one of them in Search Console."
+msgstr "%s が有効で、独自のサイトマップを持っている可能性があります。Search Console にはどちらか一方だけを残してください。"
+
+#: src/Modules/Legacy/Sitemap/Screen.php:68
+msgid "The sitemap of WordPress (wp-sitemap.xml) is also on the air. Keep only one of them in Search Console."
+msgstr "WordPress のサイトマップ (wp-sitemap.xml) も公開されています。Search Console にはどちらか一方だけを残してください。"
+
+#: src/Modules/Legacy/Sitemap/Screen.php:71
+msgid "This site asks search engines not to index it, so the sitemap answers 404."
+msgstr "このサイトは検索エンジンにインデックスしないよう求めているため、サイトマップは 404 を返します。"
+
+#: src/Modules/Legacy/Sitemap/Screen.php:85
+msgid "Include posts"
+msgstr "投稿を含める"
+
+#: src/Modules/Legacy/Sitemap/Screen.php:85
+msgid "Generate sitemap for blog posts."
+msgstr "ブログ投稿のサイトマップを生成します。"
+
+#: src/Modules/Legacy/Sitemap/Screen.php:87
+msgid "Include pages"
+msgstr "固定ページを含める"
+
+#: src/Modules/Legacy/Sitemap/Screen.php:87
+msgid "Generate sitemap for static pages."
+msgstr "固定ページのサイトマップを生成します。"
+
+#: src/Modules/Legacy/Sitemap/Screen.php:89
+msgid "Include authors"
+msgstr "投稿者を含める"
+
+#: src/Modules/Legacy/Sitemap/Screen.php:89
+msgid "Generate sitemap for author pages."
+msgstr "投稿者ページのサイトマップを生成します。"
+
+#: src/Modules/Legacy/Sitemap/Screen.php:91
+msgid "Include news sitemap"
+msgstr "ニュースサイトマップを含める"
+
+#: src/Modules/Legacy/Sitemap/Screen.php:91
+msgid "Google News format, with posts of the last 2 days."
+msgstr "Google ニュース形式で、過去 2 日間の投稿が対象です。"
+
+#. translators: %s: Custom post type or taxonomy name
+#: src/Modules/Legacy/Sitemap/Screen.php:94
+#, php-format
+msgid "Include %s"
+msgstr "%s を含める"
+
+#. translators: %s: Custom post type or taxonomy name
+#: src/Modules/Legacy/Sitemap/Screen.php:94
+#, php-format
+msgid "Generate sitemap for %s."
+msgstr "%s のサイトマップを生成します。"
+
+#: src/Modules/Links/ContentEditor.php:333
+msgid "Saving with your user would change other parts of this content. Nothing was changed; edit the post by hand."
+msgstr "お使いのアカウントで保存すると、このコンテンツの他の部分が変わってしまいます。何も変更されていません。投稿を手動で編集してください。"
+
+#: src/Modules/Links/ContentEditor.php:344
+msgid "The post was edited during the check. Nothing was changed; check it again."
+msgstr "チェック中に投稿が編集されました。何も変更されていません。もう一度チェックしてください。"
+
+#: src/Modules/Links/ContentEditor.php:414
+msgid "The post was saved, but another plugin changed its content while saving. Check the post and its revisions."
+msgstr "投稿は保存されましたが、保存時に別のプラグインがコンテンツを変更しました。投稿とそのリビジョンをチェックしてください。"
+
+#: src/Modules/Maintenance/Screen.php:58
+msgid "An update ended after you saved the state of the pages."
+msgstr "ページの状態を保存した後に、更新が終わりました。"
+
+#: src/Modules/Maintenance/Screen.php:58
+msgid "Compare now"
+msgstr "今すぐ比較"
+
+#. translators: %d: number of days.
+#: src/Modules/Maintenance/Screen.php:127
+#, php-format
+msgid "Looks for old revisions, what is in the trash and expired transients. Revisions and posts stay in the history for %d day to be undone, so their space is only free after that. Comments and transients have no undo. Make a backup before."
+msgid_plural "Looks for old revisions, what is in the trash and expired transients. Revisions and posts stay in the history for %d days to be undone, so their space is only free after that. Comments and transients have no undo. Make a backup before."
+msgstr[0] "古いリビジョン、ゴミ箱の中身、期限切れのトランジェントを探します。リビジョンと投稿は元に戻せるように %d 日間履歴に残るため、その容量が空くのはその後です。コメントとトランジェントは元に戻せません。事前にバックアップを取ってください。"
+
+#: src/Modules/Maintenance/Screen.php:140
+msgid "Before and after an update"
+msgstr "更新の前後"
+
+#: src/Modules/Maintenance/Screen.php:141
+msgid "Opens up to 60 pages of this site as a visitor would, and keeps status, redirect, title, noindex and canonical. After the update, opens the same pages and shows what changed. Nothing is opened without this button, and no other site is contacted."
+msgstr "このサイトのページを最大 60 件、訪問者と同じように開き、ステータス、リダイレクト、タイトル、noindex、canonical を保存します。更新後に同じページを開き、変わった内容を表示します。このボタンを押さない限り何も開かず、他のサイトには接続しません。"
+
+#: src/Modules/Maintenance/Screen.php:146
+msgid "Addresses that cannot be missing, one per line (optional)"
+msgstr "必ず含める URL、1 行に 1 件 (任意)"
+
+#: src/Modules/Maintenance/Screen.php:147
+msgid "Save the state before the update"
+msgstr "更新前の状態を保存"
+
+#. translators: 1: number of pages, 2: date.
+#: src/Modules/Maintenance/Screen.php:163
+#, php-format
+msgid "%1$d page saved on %2$s."
+msgid_plural "%1$d pages saved on %2$s."
+msgstr[0] "%2$s に %1$d ページを保存しました。"
+
+#: src/Modules/Maintenance/Screen.php:165
+msgid "Compare with now"
+msgstr "現在の状態と比較"
+
+#. translators: %d: number of pages.
+#: src/Modules/Maintenance/Screen.php:168
+#, php-format
+msgid "%d page came from a cache and may be older than the update. Clear the cache and compare again."
+msgid_plural "%d pages came from a cache and may be older than the update. Clear the cache and compare again."
+msgstr[0] "%d ページはキャッシュから返されたもので、更新前の内容の可能性があります。キャッシュを消去して、もう一度比較してください。"
+
+#: src/Modules/Maintenance/Screen.php:171
+msgid "Refused, with an error or without an answer. Of these, only the status is compared:"
+msgstr "拒否、エラー、または応答なし。これらはステータスのみを比較します:"
+
+#. translators: 1: date, 2: number of differences.
+#: src/Modules/Maintenance/Screen.php:177
+#, php-format
+msgid "Comparison of %1$s: %2$d difference"
+msgid_plural "Comparison of %1$s: %2$d differences"
+msgstr[0] "%1$s の比較: %2$d 件の違い"
+
+#: src/Modules/Maintenance/Screen.php:183
+msgid "Differences"
+msgstr "違い"
+
+#: src/Modules/Maintenance/Screen.php:186
+msgid "Versions"
+msgstr "バージョン"
+
+#: src/Modules/Maintenance/Screen.php:186
+msgid "What was updated"
+msgstr "更新されたもの"
+
+#: src/Modules/Maintenance/Screen.php:196
+msgid "What to look for"
+msgstr "探すもの"
+
+#: src/Modules/Maintenance/Screen.php:200
+msgid "Can be undone"
+msgstr "元に戻せます"
+
+#: src/Modules/Maintenance/Screen.php:204
+msgid "Revisions kept by content"
+msgstr "コンテンツごとに残すリビジョン数"
+
+#: src/Modules/Maintenance/Screen.php:205
+msgid "Only revisions older than (days)"
+msgstr "これより古いリビジョンのみ (日数)"
+
+#: src/Modules/Maintenance/Screen.php:206
+msgid "Only what has been in the trash for (days)"
+msgstr "ゴミ箱に入ってからこの日数が過ぎたもののみ (日数)"
+
+#. translators: %s: e-mail.
+#: src/Modules/Maintenance/Screen.php:221
+#, php-format
+msgid "Once a week, only with counts, to the address of your account (%s). A week with nothing to tell has no message. One click in the message turns it off; some e-mail protections open the links of the messages and may turn it off too."
+msgstr "週に 1 回、件数だけを、お使いのアカウントのアドレス (%s) に送ります。伝えることがない週は送りません。メッセージ内を 1 回クリックするとオフになります。メールの保護機能によっては、メッセージ内のリンクを自動で開き、オフにしてしまうことがあります。"
+
+#: src/Modules/Maintenance/Screen.php:222
+msgid "It is on for you."
+msgstr "お使いのアカウントではオンです。"
+
+#: src/Modules/Maintenance/Screen.php:222
+msgid "It is off for you."
+msgstr "お使いのアカウントではオフです。"
+
+#: src/Modules/Maintenance/Screen.php:228
+msgid "Turn off the summary"
+msgstr "サマリーをオフにする"
+
+#: src/Modules/Maintenance/Screen.php:228
+msgid "Turn on the summary"
+msgstr "サマリーをオンにする"
+
+#: src/Modules/Maintenance/Screen.php:241
+msgid "The task stopped."
+msgstr "タスクが停止しました。"
+
+#: src/Modules/Maintenance/Screen.php:247
+msgid "It continues by itself here, in WP-Cron, or with the button."
+msgstr "この画面で自動的に続行するほか、WP-Cron またはボタンでも続行します。"
+
+#: src/Modules/Maintenance/Screen.php:292
+msgid "Type of content"
+msgstr "コンテンツの種類"
+
+#: src/Modules/Maintenance/Screen.php:293
+msgid "Redirect"
+msgstr "リダイレクト"
+
+#: src/Modules/Maintenance/Screen.php:295
+msgid "Index"
+msgstr "インデックス"
+
+#: src/Modules/Maintenance/Screen.php:296
+msgid "Canonical"
+msgstr "canonical"
+
+#: src/Modules/Media/Files.php:104 src/Security/Quarantine.php:81 src/Security/Quarantine.php:182 src/Security/Quarantine.php:258
+msgid "The file could not be moved. Nothing was changed."
+msgstr "ファイルを移動できませんでした。何も変更されていません。"
+
+#: src/Modules/Media/Index.php:51
+msgid "The table of the media index does not exist. Deactivate and activate the plugin."
+msgstr "メディアのインデックスのテーブルが存在しません。プラグインを無効化してから有効化してください。"
+
+#: src/Modules/Media/Index.php:122
+msgid "The site changed a lot since the list was made. Make it again."
+msgstr "リストの作成後に、サイトが大きく変わりました。もう一度作成してください。"
+
+#: src/Modules/Media/Index.php:147
+msgid "The media index is not ready."
+msgstr "メディアのインデックスの準備ができていません。"
+
+#. translators: 1: name of a source of data, 2: number of the item.
+#: src/Modules/Media/Index.php:153
+#, php-format
+msgid "There is content in a format that cannot be read (%1$s, item %2$d)."
+msgstr "読み取れない形式のコンテンツがあります (%1$s、項目 %2$d)。"
+
+#: src/Modules/Media/Index.php:299 src/Modules/Media/Sources.php:112
+msgid "A table could not be read."
+msgstr "テーブルを読み取れませんでした。"
+
+#: src/Modules/Media/Index.php:333
+msgid "A file of the themes or of uploads cannot be read."
+msgstr "テーマまたは uploads のファイルを読み取れません。"
+
+#: src/Modules/Media/Index.php:364
+msgid "A source of media of another plugin failed."
+msgstr "別のプラグインのメディアソースでエラーが発生しました。"
+
+#. translators: %s: name of a source of data.
+#: src/Modules/Media/Index.php:418
+#, php-format
+msgid "The media source \"%s\" of another plugin is not valid."
+msgstr "別のプラグインのメディアソース「%s」が有効ではありません。"
+
+#: src/Modules/Media/Index.php:533
+msgid "The media index could not be written."
+msgstr "メディアのインデックスに書き込めませんでした。"
+
+#: src/Modules/Media/Renamer.php:37
+msgid "There is no image to rename."
+msgstr "名前を変更する画像がありません。"
+
+#: src/Modules/Media/Renamer.php:41
+msgid "The title does not give a name of file."
+msgstr "タイトルからファイル名を作れません。"
+
+#: src/Modules/Media/Renamer.php:45
+msgid "The file is not on this server."
+msgstr "ファイルがこのサーバーにありません。"
+
+#: src/Modules/Media/Renamer.php:50
+msgid "The file already has this name."
+msgstr "ファイルはすでにこの名前です。"
+
+#: src/Modules/Media/Renamer.php:54 src/Modules/Media/Usage.php:144
+msgid "The name of the file has characters that cannot be looked for with certainty."
+msgstr "ファイル名に、確実な検索ができない文字が含まれています。"
+
+#: src/Modules/Media/Renamer.php:68
+msgid "There is no free name."
+msgstr "使用できる名前がありません。"
+
+#. translators: %d: number of a post.
+#: src/Modules/Media/Renamer.php:86
+#, php-format
+msgid "The image is also the featured image of post %d."
+msgstr "この画像は投稿 %d のアイキャッチ画像でもあります。"
+
+#: src/Modules/Media/Renamer.php:90
+msgid "Another attachment uses the same file."
+msgstr "別の添付ファイルが同じファイルを使っています。"
+
+#: src/Modules/Media/Renamer.php:99 src/Modules/Media/Renamer.php:182
+msgid "The file is mentioned in too many places."
+msgstr "このファイルを参照している場所が多すぎます。"
+
+#. translators: %s: where the image is in use.
+#: src/Modules/Media/Renamer.php:107
+#, php-format
+msgid "The address of the file is in a place that cannot follow the change: %s."
+msgstr "ファイルの URL が、変更を反映できない場所にあります: %s。"
+
+#: src/Modules/Media/Renamer.php:167 src/Operations/DatabaseOperation.php:254 src/Operations/FeaturedOperation.php:92 src/Operations/ImageFieldsOperation.php:53 src/Operations/ImageFieldsOperation.php:61 src/Operations/MediaCleanOperation.php:215 src/Operations/MediaRenameOperation.php:187 src/Operations/MediaRenameOperation.php:193 src/Security/Journal.php:421
+msgid "The change could not be undone."
+msgstr "変更を元に戻せませんでした。"
+
+#: src/Modules/Media/Renamer.php:222
+msgid "The map of old addresses could not be written. Nothing was changed."
+msgstr "古い URL の対応表に書き込めませんでした。何も変更されていません。"
+
+#: src/Modules/Media/Renamer.php:249
+msgid "A post was edited at the same time. Nothing was changed."
+msgstr "同時に投稿が編集されました。何も変更されていません。"
+
+#. translators: %d: number of a post.
+#: src/Modules/Media/Renamer.php:314 src/Modules/Media/Renamer.php:325
+#, php-format
+msgid "Post %d mentions the file in a way that cannot follow the change."
+msgstr "投稿 %d は、変更を反映できない形でこのファイルを参照しています。"
+
+#. translators: %d: number of a post.
+#: src/Modules/Media/Renamer.php:321
+#, php-format
+msgid "The user cannot edit post %d, that mentions the file."
+msgstr "このファイルを参照している投稿 %d を編集する権限がユーザーにありません。"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Modules/Media/Screen.php:32
+#, php-format
+msgid "Clean the media, %1$sone list at a time%2$s"
+msgstr "メディアを%1$s 1 リストずつ%2$s整理"
+
+#. translators: %s: number of files.
+#: src/Modules/Media/Screen.php:37
+msgid "They stay there until you restore them"
+msgstr "復元するまでそこに残ります"
+
+#. translators: %d: number of days.
+#: src/Modules/Media/Screen.php:40
+msgid "Each batch goes to the history"
+msgstr "バッチはそれぞれ履歴に残ります"
+
+#: src/Modules/Media/Screen.php:42
+msgid "The images you take out go to the quarantine and come back identical. Names, location and files change too, and each routine says what it keeps. The plugin never deletes an attachment."
+msgstr "外した画像は隔離され、まったく同じ状態に戻せます。名前、位置情報、ファイルも変更の対象で、何を残すかは各ルーチンが示します。プラグインが添付ファイルを削除することはありません。"
+
+#: src/Modules/Media/Screen.php:52 src/Operations/MediaCleanOperation.php:87 src/Operations/MediaRenameOperation.php:131
+msgid "Only listed."
+msgstr "一覧にするだけです。"
+
+#: src/Modules/Media/Screen.php:55
+msgid "Lists images with no reference found in content, fields, options, tables of other plugins and theme files. The ones you choose go to the quarantine and come back identical. The plugin never deletes an attachment."
+msgstr "コンテンツ、フィールド、オプション、他のプラグインのテーブル、テーマのファイルに参照が見つからない画像を一覧にします。選んだ画像は隔離され、まったく同じ状態に戻せます。プラグインが添付ファイルを削除することはありません。"
+
+#: src/Modules/Media/Screen.php:56
+msgid "Shows the old and the new name of each file before changing anything. The content of the posts follows, the old addresses redirect, and each change goes to the history to be undone."
+msgstr "変更する前に、各ファイルの古い名前と新しい名前を表示します。投稿のコンテンツにも反映され、古い URL はリダイレクトされ、それぞれの変更は元に戻せるように履歴に残ります。"
+
+#: src/Modules/Media/Screen.php:57
+msgid "Lists WebP files and sizes that the library does not know. None starts selected."
+msgstr "ライブラリにない WebP ファイルとサイズを一覧にします。最初はどれも選択されていません。"
+
+#. translators: %d: number of days.
+#: src/Modules/Media/Screen.php:59
+#, php-format
+msgid "Erases the place recorded in the pictures, and only it. A copy of each file is kept for %d day to be restored, and then deleted."
+msgid_plural "Erases the place recorded in the pictures, and only it. A copy of each file is kept for %d days to be restored, and then deleted."
+msgstr[0] "写真に記録された場所だけを消去します。各ファイルのコピーを、復元できるように %d 日間保管し、その後削除します。"
+
+#: src/Modules/Media/Sources.php:189
+msgid "There are too many files in the themes or in the uploads folder to check all of them."
+msgstr "テーマまたは uploads フォルダーのファイルが多すぎるため、すべてをチェックできません。"
+
+#: src/Modules/Media/Sources.php:210
+msgid "A folder of the themes or of uploads cannot be read."
+msgstr "テーマまたは uploads のフォルダーを読み取れません。"
+
+#: src/Modules/Media/Sources.php:232
+msgid "A file of the themes or of uploads is too large to check."
+msgstr "テーマまたは uploads のファイルが大きすぎてチェックできません。"
+
+#. translators: %s: name of a table.
+#: src/Modules/Media/Sources.php:298
+#, php-format
+msgid "The table %s cannot be checked by parts."
+msgstr "テーブル %s は分割してチェックできません。"
+
+#: src/Modules/Media/Support.php:60
+msgid "WordPress cannot write files in the uploads folder of this server."
+msgstr "WordPress はこのサーバーの uploads フォルダーにファイルを書き込めません。"
+
+#. translators: %s: folder of a plugin.
+#: src/Modules/Media/Support.php:65
+#, php-format
+msgid "The plugin %s keeps media in another server."
+msgstr "プラグイン %s はメディアを別のサーバーに保管しています。"
+
+#. translators: %s: folder of a plugin or theme.
+#: src/Modules/Media/Support.php:90
+#, php-format
+msgid "The index does not know how %s stores images."
+msgstr "%s が画像をどのように保存しているか、インデックスでは把握できません。"
+
+#: src/Modules/Media/Usage.php:45
+msgid "It has no file on this server, or it is too recent."
+msgstr "このサーバーにファイルがないか、新しすぎます。"
+
+#: src/Modules/Media/Usage.php:91
+msgid "another attachment with the same file"
+msgstr "同じファイルを使う別の添付ファイル"
+
+#. translators: %s: where the image is in use.
+#: src/Modules/Media/Usage.php:105
+#, php-format
+msgid "In use: %s."
+msgstr "使用中: %s。"
+
+#: src/Modules/Media/Usage.php:107
+msgid "The name of the file is too common to be sure."
+msgstr "ファイル名がありふれているため、確実に判断できません。"
+
+#. translators: %s: title of a post.
+#: src/Modules/Media/Usage.php:110
+#, php-format
+msgid "Nothing points to it, but it was uploaded to \"%s\" and the theme may list the images of a post."
+msgstr "参照元はありませんが、「%s」にアップロードされており、テーマが投稿の画像を一覧表示している可能性があります。"
+
+#: src/Modules/Media/Usage.php:112
+msgid "Nothing in this site points to it. Other sites, e-mails and feeds cannot be checked."
+msgstr "このサイト内に参照元はありません。他のサイト、メール、フィードはチェックできません。"
+
+#: src/Modules/Media/Usage.php:137
+msgid "It is in the trash or in the quarantine."
+msgstr "ゴミ箱または隔離の中にあります。"
+
+#: src/Modules/Media/Usage.php:140
+msgid "It was uploaded less than a day ago."
+msgstr "アップロードから 1 日経っていません。"
+
+#: src/Modules/Media/Usage.php:149
+msgid "It was made for the theme or is kept in another server."
+msgstr "テーマのために作られたか、別のサーバーに保管されています。"
+
+#: src/Modules/Media/Usage.php:153
+msgid "It is the icon or the logo of the site."
+msgstr "サイトのアイコンまたはロゴです。"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Modules/Network/Screen.php:59
+#, php-format
+msgid "All the sites %1$sin one screen%2$s"
+msgstr "すべてのサイトを%1$s 1 つの画面に%2$s"
+
+#. translators: %d: number of sites.
+#: src/Modules/Network/Screen.php:61
+msgid "Active in the whole network."
+msgstr "ネットワーク全体で有効です。"
+
+#. translators: %d: number of sites.
+#: src/Modules/Network/Screen.php:61
+msgid "Active site by site."
+msgstr "サイトごとに有効化されています。"
+
+#. translators: %d: number of sites.
+#: src/Modules/Network/Screen.php:61
+#, php-format
+msgid "%d site."
+msgid_plural "%d sites."
+msgstr[0] "%d サイト。"
+
+#. translators: %d: number of sites.
+#: src/Modules/Network/Screen.php:61
+msgid "Nothing is changed here: each site has its own panel."
+msgstr "ここでは何も変更されません。各サイトに専用の管理画面があります。"
+
+#: src/Modules/Network/Screen.php:65 src/Modules/Network/Screen.php:80
+msgid "Sites of the network"
+msgstr "ネットワークのサイト"
+
+#: src/Modules/Network/Screen.php:66
+msgid "Active"
+msgstr "有効"
+
+#: src/Modules/Network/Screen.php:66
+msgid "Version of the data"
+msgstr "データのバージョン"
+
+#: src/Modules/Network/Screen.php:66 src/Modules/Network/Screen.php:95
+msgid "Failed tasks"
+msgstr "失敗したタスク"
+
+#: src/Modules/Network/Screen.php:66 src/Modules/Network/Screen.php:96
+msgid "For review"
+msgstr "見直し待ち"
+
+#: src/Modules/Network/Screen.php:66 src/Modules/Network/Screen.php:97 src/Plugin.php:151
+msgid "In quarantine"
+msgstr "隔離中"
+
+#: src/Modules/Network/Screen.php:69
+msgid "archived, spam or deleted"
+msgstr "アーカイブ、スパム、または削除済み"
+
+#: src/Modules/Network/Screen.php:72
+msgid "Yes"
+msgstr "はい"
+
+#: src/Modules/Network/Screen.php:72
+msgid "No"
+msgstr "いいえ"
+
+#: src/Modules/Network/Screen.php:73
+msgid "No data"
+msgstr "データなし"
+
+#: src/Modules/Network/Screen.php:73
+msgid "without the tables of the history"
+msgstr "履歴のテーブルなし"
+
+#: src/Modules/Network/Screen.php:99
+msgid "Sums"
+msgstr "合計"
+
+#: src/Modules/Network/Screen.php:113
+msgid "In the sites of this page"
+msgstr "このページのサイト"
+
+#: src/Modules/Traffic/Converter.php:36
+msgid "Unknown source."
+msgstr "不明なソースです。"
+
+#: src/Modules/Traffic/Converter.php:47 src/Modules/Traffic/Converter.php:187
+msgid "The conversion is already running."
+msgstr "変換はすでに実行中です。"
+
+#: src/Modules/Traffic/Converter.php:161
+msgid "The records of the previous versions could not be read."
+msgstr "以前のバージョンの記録を読み取れませんでした。"
+
+#: src/Modules/Traffic/Converter.php:190
+msgid "The daily totals could not be written. Nothing was converted in this step."
+msgstr "日ごとの合計を書き込めませんでした。このステップでは何も変換されていません。"
+
+#: src/Modules/Traffic/NotFoundScreen.php:52
+msgid "Mark the confirmation to delete every record."
+msgstr "すべての記録を削除するには、確認欄にチェックを入れてください。"
+
+#: src/Modules/Traffic/NotFoundScreen.php:55 src/Rest/TrafficRoutes.php:157
+msgid "The records could not be deleted."
+msgstr "記録を削除できませんでした。"
+
+#: src/Modules/Traffic/NotFoundScreen.php:55
+msgid "Records deleted."
+msgstr "記録を削除しました。"
+
+#: src/Modules/Traffic/NotFoundScreen.php:57
+msgid "Choose an address."
+msgstr "URL を選んでください。"
+
+#. translators: %d: number of rows.
+#: src/Modules/Traffic/NotFoundScreen.php:78
+#, php-format
+msgid "%d row deleted"
+msgid_plural "%d rows deleted"
+msgstr[0] "%d 行を削除しました"
+
+#: src/Modules/Traffic/NotFoundScreen.php:90
+msgid "Requests per day"
+msgstr "1 日あたりのリクエスト"
+
+#: src/Modules/Traffic/NotFoundScreen.php:90
+msgid "The last 14 days, today at the end."
+msgstr "過去 14 日間 (最後が今日)。"
+
+#: src/Modules/Traffic/NotFoundScreen.php:91
+msgid "Requests not found"
+msgstr "見つからないリクエスト"
+
+#: src/Modules/Traffic/NotFoundScreen.php:108
+msgid "Counts the addresses that do not exist, by day. Stores only the path and the number of times: no IP address, browser, referring page or query string, and parts that look like an e-mail, a phone or document number or a key are hidden. Records are deleted after 90 days. Above the limits of addresses, the count goes to \"Other addresses\"."
+msgstr "存在しない URL を日ごとに数えます。保存するのはパスと回数だけです。IP アドレス、ブラウザー、参照元ページ、クエリ文字列は保存せず、メールアドレス、電話番号、書類番号、キーのように見える部分は隠します。記録は 90 日後に削除されます。URL 数の上限を超えた分は「その他の URL」に集計されます。"
+
+#: src/Modules/Traffic/NotFoundScreen.php:144
+msgid "Requests"
+msgstr "リクエスト"
+
+#. translators: %s: number of records.
+#: src/Modules/Traffic/NotFoundScreen.php:153
+#, php-format
+msgid "Records of previous versions not added to these totals yet: %s."
+msgstr "まだこの合計に加算されていない以前のバージョンの記録: %s 件。"
+
+#: src/Modules/Traffic/NotFoundScreen.php:171
+msgid "Addresses"
+msgstr "URL"
+
+#: src/Modules/Traffic/NotFoundScreen.php:171
+msgid "Deleting a record has no way back."
+msgstr "記録の削除に戻す手段はありません。"
+
+#. translators: %d: number of days.
+#: src/Modules/Traffic/NotFoundScreen.php:177
+#, php-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d 日"
+
+#: src/Modules/Traffic/NotFoundScreen.php:181
+msgid "Period"
+msgstr "期間"
+
+#: src/Modules/Traffic/NotFoundScreen.php:184
+msgid "Other addresses"
+msgstr "その他の URL"
+
+#. translators: %s: address.
+#: src/Modules/Traffic/NotFoundScreen.php:187
+#, php-format
+msgid "Delete the records of %s? It cannot be undone."
+msgstr "%s の記録を削除しますか？この操作は元に戻せません。"
+
+#: src/Modules/Traffic/NotFoundScreen.php:188
+msgid "Delete"
+msgstr "削除"
+
+#: src/Modules/Traffic/NotFoundScreen.php:191
+msgid "Addresses not found"
+msgstr "見つからない URL"
+
+#: src/Modules/Traffic/NotFoundScreen.php:191
+msgid "Times"
+msgstr "回数"
+
+#: src/Modules/Traffic/NotFoundScreen.php:191
+msgid "Days"
+msgstr "日数"
+
+#: src/Modules/Traffic/NotFoundScreen.php:191
+msgid "First"
+msgstr "最初"
+
+#: src/Modules/Traffic/NotFoundScreen.php:202 src/Modules/Traffic/NotFoundScreen.php:205
+msgid "Clear all logs"
+msgstr "すべてのログを消去"
+
+#: src/Modules/Traffic/NotFoundScreen.php:204
+msgid "Delete every 404 record, also the ones of previous versions. It cannot be undone."
+msgstr "以前のバージョンのものも含め、404 の記録をすべて削除します。この操作は元に戻せません。"
+
+#: src/Modules/Updates/Check.php:51
+msgid "There is no state saved before the update. Save it first."
+msgstr "更新前の状態が保存されていません。先に保存してください。"
+
+#: src/Modules/Updates/Check.php:98
+msgid "The site could not open its own pages. Nothing was saved."
+msgstr "サイトが自身のページを開けませんでした。何も保存されていません。"
+
+#: src/Modules/Updates/Check.php:254
+msgid "The state before the update was saved again in the meantime. Compare again."
+msgstr "その間に、更新前の状態が再び保存されました。もう一度比較してください。"
+
+#. translators: %d: number of addresses.
+#: src/Modules/Updates/Pages.php:32
+#, php-format
+msgid "At most %d addresses."
+msgstr "URL は最大 %d 件です。"
+
+#: src/Modules/Updates/Pages.php:37
+msgid "Only addresses of pages of this site, outside the panel, are accepted."
+msgstr "管理画面を除く、このサイトのページの URL だけを受け付けます。"
+
+#: src/Operations/AltOperation.php:51
+msgid "Send the attachments and their texts."
+msgstr "添付ファイルとそのテキストを送信してください。"
+
+#: src/Operations/AltOperation.php:106
+msgid "This image does not exist."
+msgstr "この画像は存在しません。"
+
+#: src/Operations/AltOperation.php:162
+msgid "Write the text."
+msgstr "テキストを入力してください。"
+
+#: src/Operations/AltOperation.php:216
+msgid "The text could not be saved."
+msgstr "テキストを保存できませんでした。"
+
+#: src/Operations/BrokenLinksOperation.php:47 src/Operations/MediaRenameOperation.php:73 src/Operations/Operation.php:83
+msgid "Unknown arguments."
+msgstr "不明な引数です。"
+
+#: src/Operations/BrokenLinksOperation.php:111
+msgid "These addresses are no longer confirmed as broken. Nothing was changed."
+msgstr "これらの URL は、切れていると確定した状態ではなくなりました。何も変更されていません。"
+
+#: src/Operations/BrokenLinksOperation.php:115
+msgid "It is part of a block that needs it, or its HTML is incomplete. Nothing was changed; edit the post by hand."
+msgstr "これを必要とするブロックの一部であるか、HTML が不完全です。何も変更されていません。投稿を手動で編集してください。"
+
+#: src/Operations/ContentOperation.php:50
+msgid "This operation has no plan."
+msgstr "この操作にはプランがありません。"
+
+#: src/Operations/ContentOperation.php:63 src/Operations/ContentOperation.php:87 src/Operations/FeaturedOperation.php:77 src/Rest/ContentRoutes.php:100
+msgid "The post no longer exists."
+msgstr "投稿はもう存在しません。"
+
+#: src/Operations/DatabaseOperation.php:100
+msgid "The arguments of the cleanup are not valid."
+msgstr "クリーンアップの引数が有効ではありません。"
+
+#: src/Operations/DatabaseOperation.php:183
+msgid "It has text that the history cannot keep."
+msgstr "履歴に保存できないテキストが含まれています。"
+
+#: src/Operations/DatabaseOperation.php:233
+msgid "It was not deleted: it changed, or another plugin refused."
+msgstr "削除されませんでした。変更されていたか、別のプラグインが拒否しました。"
+
+#: src/Operations/DatabaseOperation.php:247 src/Security/Journal.php:262 src/Security/Journal.php:268 src/Security/Journal.php:276
+msgid "This entry cannot be undone."
+msgstr "このエントリは元に戻せません。"
+
+#. translators: 1: title, 2: date.
+#: src/Operations/DatabaseOperation.php:326
+#, php-format
+msgid "Revision of \"%1$s\", %2$s"
+msgstr "「%1$s」のリビジョン、%2$s"
+
+#. translators: %d: number of revisions.
+#: src/Operations/DatabaseOperation.php:328
+#, php-format
+msgid "The %d newest revision of the same content stays."
+msgid_plural "The %d newest revisions of the same content stay."
+msgstr[0] "同じコンテンツの最新のリビジョン %d 件は残ります。"
+
+#: src/Operations/DatabaseOperation.php:331
+msgid "Deleted. It can be undone while it is in the history."
+msgstr "削除しました。履歴にある間は元に戻せます。"
+
+#. translators: %s: date.
+#: src/Operations/DatabaseOperation.php:360 src/Operations/DatabaseOperation.php:416
+#, php-format
+msgid "In the trash since %s."
+msgstr "%s からゴミ箱にあります。"
+
+#. translators: %s: date.
+#: src/Operations/DatabaseOperation.php:360 src/Operations/DatabaseOperation.php:416
+msgid "In the trash, without a date."
+msgstr "ゴミ箱にありますが、日付がありません。"
+
+#. translators: %d: number of comments.
+#: src/Operations/DatabaseOperation.php:365
+#, php-format
+msgid "%d comment leaves with it and does not return on undo."
+msgid_plural "%d comments leave with it and do not return on undo."
+msgstr[0] "%d 件のコメントも一緒に削除され、元に戻しても復活しません。"
+
+#: src/Operations/DatabaseOperation.php:369
+msgid "It is in a menu: the item of the menu leaves with it and does not return on undo."
+msgstr "メニューに含まれています。メニュー項目も一緒に削除され、元に戻しても復活しません。"
+
+#. translators: %s: type of content.
+#: src/Operations/DatabaseOperation.php:374
+#, php-format
+msgid "Type \"%s\": data that its plugin keeps elsewhere may not return on undo."
+msgstr "種類「%s」: プラグインが別の場所に保管しているデータは、元に戻しても復活しないことがあります。"
+
+#: src/Operations/DatabaseOperation.php:384
+msgid "Deleted. Undo brings back the text, the custom fields and the terms, not its revisions."
+msgstr "削除しました。元に戻すと、テキスト、カスタムフィールド、タームは復活しますが、リビジョンは復活しません。"
+
+#. translators: 1: id, 2: title.
+#: src/Operations/DatabaseOperation.php:414
+#, php-format
+msgid "Comment %1$d on \"%2$s\""
+msgstr "「%2$s」へのコメント %1$d"
+
+#: src/Operations/DatabaseOperation.php:419
+msgid "Deleted for good. Personal data is not copied to the history, so there is no undo."
+msgstr "完全に削除しました。個人データは履歴にコピーされないため、元に戻せません。"
+
+#. translators: %s: date.
+#: src/Operations/DatabaseOperation.php:452
+#, php-format
+msgid "Expired at %s (UTC)."
+msgstr "%s (UTC) に期限が切れました。"
+
+#: src/Operations/DatabaseOperation.php:455
+msgid "Deleted. It had already expired, so there is nothing to undo."
+msgstr "削除しました。すでに期限が切れていたため、元に戻すものはありません。"
+
+#: src/Operations/DatabaseOperation.php:646
+msgid "It is no longer what the plan found."
+msgstr "プランの作成時とは異なる状態になっています。"
+
+#: src/Operations/FeaturedOperation.php:43
+msgid "The featured image could not be confirmed as missing. Nothing was changed."
+msgstr "アイキャッチ画像が存在しないことを確かめられませんでした。何も変更されていません。"
+
+#: src/Operations/FileOperation.php:82
+msgid "Send \"file\" (robots, ads or llms) and \"do\" (save with \"text\", restore with \"version\", or remove)."
+msgstr "「file」(robots、ads、llms) と「do」(「text」を伴う save、「version」を伴う restore、または remove) を送信してください。"
+
+#: src/Operations/FileOperation.php:85
+msgid "The content is too large."
+msgstr "コンテンツが大きすぎます。"
+
+#: src/Operations/FileOperation.php:125
+msgid "The file on the server was not saved here. Select it to replace it; its content stays in the versions."
+msgstr "サーバー上のファイルは、ここで保存されたものではありません。置き換えるには選択してください。その内容はバージョンに残ります。"
+
+#: src/Operations/FileOperation.php:125
+msgid "The content is different."
+msgstr "コンテンツが異なります。"
+
+#: src/Operations/FileOperation.php:195 src/Operations/SettingsOperation.php:160
+msgid "The previous value cannot be read."
+msgstr "変更前の値を読み取れません。"
+
+#: src/Operations/ImageFieldsOperation.php:40 src/Operations/MediaCleanOperation.php:109 src/Operations/MediaRenameOperation.php:151
+msgid "The attachment no longer exists."
+msgstr "添付ファイルはもう存在しません。"
+
+#: src/Operations/ImageLocationOperation.php:70
+msgid "The file has the place where the picture was taken."
+msgstr "ファイルに撮影場所が記録されています。"
+
+#: src/Operations/ImageLocationOperation.php:72
+msgid "with location"
+msgstr "位置情報あり"
+
+#: src/Operations/ImageLocationOperation.php:73
+msgid "without location"
+msgstr "位置情報なし"
+
+#: src/Operations/ImageLocationOperation.php:122
+msgid "The location could not be erased. Nothing was changed."
+msgstr "位置情報を消去できませんでした。何も変更されていません。"
+
+#: src/Operations/MediaCleanOperation.php:90 src/Operations/OrphanFilesOperation.php:240
+msgid "quarantine"
+msgstr "隔離"
+
+#: src/Operations/MediaCleanOperation.php:155 src/Security/UploadsPath.php:46
+msgid "The file does not exist."
+msgstr "ファイルが存在しません。"
+
+#: src/Operations/MediaCleanOperation.php:161
+msgid "The attachment could not leave the library. Nothing was changed."
+msgstr "添付ファイルをライブラリから外せませんでした。何も変更されていません。"
+
+#: src/Operations/MediaCleanOperation.php:204
+msgid "A file of this image is not in the quarantine. Nothing was changed."
+msgstr "この画像のファイルの 1 つが隔離の中にありません。何も変更されていません。"
+
+#. translators: 1: number of files, 2: number of posts.
+#: src/Operations/MediaRenameOperation.php:125
+#, php-format
+msgid "%1$d files change; the content of %2$d posts follows; the old addresses answer with a redirect."
+msgstr "%1$d 件のファイルが変わり、%2$d 件の投稿のコンテンツに反映され、古い URL はリダイレクトを返します。"
+
+#: src/Operations/MediaRenameOperation.php:157
+msgid "The metadata of the image cannot be stored in the history."
+msgstr "画像のメタデータを履歴に保存できません。"
+
+#: src/Operations/MediaRenameOperation.php:172
+msgid "The name would not be the one that was shown. Make the list again."
+msgstr "表示された名前と異なる名前になります。リストをもう一度作成してください。"
+
+#: src/Operations/OrphanFilesOperation.php:116
+msgid "Another plugin or a rule of the server may be serving the WebP files."
+msgstr "別のプラグインまたはサーバーのルールが WebP ファイルを配信している可能性があります。"
+
+#: src/Operations/OrphanFilesOperation.php:127
+msgid "The file is in use, or it belongs to an attachment."
+msgstr "ファイルは使用中か、添付ファイルに属しています。"
+
+#: src/Operations/OrphanFilesOperation.php:208
+msgid "WebP next to a file of the library, unknown to it. A rule of the server or a CDN may serve it: check before."
+msgstr "ライブラリのファイルの隣にあり、ライブラリにない WebP です。サーバーのルールまたは CDN が配信している可能性があります。事前にチェックしてください。"
+
+#: src/Operations/OrphanFilesOperation.php:216
+msgid "Size that the image no longer has. A theme that makes sizes when the page opens may use it: check before."
+msgstr "画像にはもうないサイズです。ページを開いたときにサイズを生成するテーマが使っている可能性があります。事前にチェックしてください。"
+
+#: src/Operations/SettingsOperation.php:78
+msgid "Send the settings in \"values\"."
+msgstr "設定を「values」で送信してください。"
+
+#: src/Operations/SettingsOperation.php:112
+msgid "The value is different."
+msgstr "値が異なります。"
+
+#: src/Operations/SettingsOperation.php:134
+msgid "This setting does not exist here."
+msgstr "この設定はここには存在しません。"
+
+#: src/Rest/Api.php:138
+msgid "It must be an object."
+msgstr "オブジェクトである必要があります。"
+
+#: src/Rest/ContentRoutes.php:30 src/Rest/HistoryRoutes.php:31 src/Rest/JobRoutes.php:56 src/Rest/TrafficRoutes.php:65
+msgid "Total."
+msgstr "合計。"
+
+#: src/Rest/ContentRoutes.php:31 src/Rest/JobRoutes.php:34
+msgid "Items."
+msgstr "項目。"
+
+#: src/Rest/ContentRoutes.php:34
+msgid "Posts no other links to."
+msgstr "他の投稿からリンクされていない投稿。"
+
+#: src/Rest/ContentRoutes.php:36
+msgid "Links of the post."
+msgstr "投稿のリンク。"
+
+#: src/Rest/ContentRoutes.php:48
+msgid "Whether the index was built."
+msgstr "インデックスが作成されたかどうか。"
+
+#: src/Rest/HistoryRoutes.php:32 src/Rest/PlanRoutes.php:42
+msgid "Items of the page asked for."
+msgstr "リクエストされたページの項目。"
+
+#: src/Rest/HistoryRoutes.php:35
+msgid "Entry."
+msgstr "エントリ。"
+
+#: src/Rest/HistoryRoutes.php:36 src/Rest/JobRoutes.php:33 src/Rest/PlanRoutes.php:34
+msgid "Status."
+msgstr "ステータス。"
+
+#: src/Rest/HistoryRoutes.php:37
+msgid "Value before, for who may edit the item."
+msgstr "変更前の値 (項目を編集できるユーザー向け)。"
+
+#: src/Rest/HistoryRoutes.php:38
+msgid "Who did it."
+msgstr "実行したユーザー。"
+
+#: src/Rest/HistoryRoutes.php:39
+msgid "When, in UTC."
+msgstr "日時 (UTC)。"
+
+#: src/Rest/HistoryRoutes.php:54
+msgid "Only the entries that can be undone."
+msgstr "元に戻せるエントリのみ。"
+
+#: src/Rest/HistoryRoutes.php:104
+msgid "Entries undone."
+msgstr "元に戻したエントリ。"
+
+#: src/Rest/HistoryRoutes.php:105
+msgid "Entries that could not be undone, and why."
+msgstr "元に戻せなかったエントリとその理由。"
+
+#: src/Rest/HistoryRoutes.php:106
+msgid "Entries for the next call."
+msgstr "次の呼び出しで扱うエントリ。"
+
+#: src/Rest/HistoryRoutes.php:131
+msgid "Whether the file is back."
+msgstr "ファイルが戻ったかどうか。"
+
+#: src/Rest/HistoryRoutes.php:165 src/Security/Journal.php:257
+msgid "This entry does not exist."
+msgstr "このエントリは存在しません。"
+
+#: src/Rest/JobRoutes.php:31 src/Rest/MaintenanceRoutes.php:64
+msgid "Task."
+msgstr "タスク。"
+
+#: src/Rest/JobRoutes.php:32
+msgid "Type."
+msgstr "種類。"
+
+#: src/Rest/JobRoutes.php:35
+msgid "Items done."
+msgstr "完了した項目。"
+
+#: src/Rest/JobRoutes.php:36
+msgid "Errors."
+msgstr "エラー。"
+
+#: src/Rest/JobRoutes.php:57
+msgid "Tasks."
+msgstr "タスク。"
+
+#: src/Rest/MaintenanceRoutes.php:56
+msgid "When the state before was saved."
+msgstr "更新前の状態を保存した日時。"
+
+#: src/Rest/MaintenanceRoutes.php:57
+msgid "When it was compared."
+msgstr "比較した日時。"
+
+#: src/Rest/MaintenanceRoutes.php:58
+msgid "Pages of the sample."
+msgstr "サンプルのページ。"
+
+#: src/Rest/MaintenanceRoutes.php:59
+msgid "Differences."
+msgstr "違い。"
+
+#: src/Rest/MaintenanceRoutes.php:60
+msgid "Pages that could not be read."
+msgstr "読み取れなかったページ。"
+
+#: src/Rest/MaintenanceRoutes.php:61
+msgid "Pages answered by a cache."
+msgstr "キャッシュが応答したページ。"
+
+#: src/Rest/MaintenanceRoutes.php:62
+msgid "Versions that changed."
+msgstr "変わったバージョン。"
+
+#: src/Rest/MaintenanceRoutes.php:63
+msgid "Whether an update ended and nobody compared."
+msgstr "更新が終わり、まだ誰も比較していないかどうか。"
+
+#: src/Rest/MaintenanceRoutes.php:74
+msgid "Whether the current user receives the summary."
+msgstr "現在のユーザーがサマリーを受信しているかどうか。"
+
+#: src/Rest/MigrationRoutes.php:39
+msgid "State: pending, done or failed."
+msgstr "状態: pending、done、failed のいずれか。"
+
+#: src/Rest/MigrationRoutes.php:40
+msgid "Whether the plugin only shows."
+msgstr "プラグインが表示のみを行う状態かどうか。"
+
+#: src/Rest/MigrationRoutes.php:41
+msgid "Steps, with what each one did."
+msgstr "ステップと、それぞれが行ったこと。"
+
+#: src/Rest/MigrationRoutes.php:42
+msgid "Adjustments waiting for an answer."
+msgstr "回答待ちの調整。"
+
+#: src/Rest/MigrationRoutes.php:43
+msgid "Old logs and when they will be deleted."
+msgstr "古いログとその削除予定日時。"
+
+#: src/Rest/MigrationRoutes.php:65
+msgid "Adjustments still waiting."
+msgstr "まだ回答待ちの調整。"
+
+#: src/Rest/PlanRoutes.php:32
+msgid "Plan."
+msgstr "プラン。"
+
+#: src/Rest/PlanRoutes.php:33
+msgid "Operation."
+msgstr "操作。"
+
+#: src/Rest/PlanRoutes.php:35
+msgid "Checksum, asked in the confirmation."
+msgstr "確定時に求められるチェックサム。"
+
+#: src/Rest/PlanRoutes.php:36
+msgid "End of the time to confirm, in UTC."
+msgstr "確定できる期限 (UTC)。"
+
+#: src/Rest/PlanRoutes.php:37
+msgid "Whether there were more items than a plan holds."
+msgstr "1 つのプランに収まらない数の項目があったかどうか。"
+
+#: src/Rest/PlanRoutes.php:38
+msgid "Items left out because the history has no room for them."
+msgstr "履歴に余裕がないため除外した項目。"
+
+#: src/Rest/PlanRoutes.php:39
+msgid "Items: total, selected, done, applied, skipped and errors."
+msgstr "項目: 合計、選択済み、完了、適用、スキップ、エラー。"
+
+#: src/Rest/PlanRoutes.php:40
+msgid "Batch in the history."
+msgstr "履歴のバッチ。"
+
+#: src/Rest/PlanRoutes.php:41
+msgid "Error, if any."
+msgstr "エラー (ある場合)。"
+
+#: src/Rest/SettingsRoutes.php:34
+msgid "Settings by name."
+msgstr "名前ごとの設定。"
+
+#: src/Rest/SettingsRoutes.php:50 src/Rest/SettingsRoutes.php:77
+msgid "Plan with the changes. Nothing changes until it is confirmed."
+msgstr "変更を含むプラン。確定するまで何も変わりません。"
+
+#: src/Rest/SettingsRoutes.php:62
+msgid "Name of the plugin."
+msgstr "プラグインの名前。"
+
+#: src/Rest/SettingsRoutes.php:63
+msgid "Version of the plugin."
+msgstr "プラグインのバージョン。"
+
+#: src/Rest/SettingsRoutes.php:64
+msgid "Version of the format."
+msgstr "形式のバージョン。"
+
+#: src/Rest/SettingsRoutes.php:103
+msgid "Routines and how often they run."
+msgstr "ルーチンとその実行頻度。"
+
+#: src/Rest/SettingsRoutes.php:115
+msgid "Plugins and services found."
+msgstr "見つかったプラグインとサービス。"
+
+#: src/Rest/SettingsRoutes.php:116
+msgid "What to do about them."
+msgstr "それらへの対処方法。"
+
+#: src/Rest/SettingsRoutes.php:157 src/Settings/Importer.php:47
+msgid "The file is empty or too large."
+msgstr "ファイルが空か、大きすぎます。"
+
+#: src/Rest/SettingsRoutes.php:191
+msgid "This routine does not exist or its frequency cannot be changed."
+msgstr "このルーチンは存在しないか、頻度を変更できません。"
+
+#: src/Rest/TrafficRoutes.php:42
+msgid "Totals by kind and name."
+msgstr "種類と名前ごとの合計。"
+
+#: src/Rest/TrafficRoutes.php:66
+msgid "Addresses of the page asked for. An empty path is the sum of the others."
+msgstr "リクエストされたページの URL。空のパスは、その他の合計です。"
+
+#: src/Rest/TrafficRoutes.php:79
+msgid "Rows deleted."
+msgstr "削除した行。"
+
+#: src/Rest/TrafficRoutes.php:90
+msgid "Files."
+msgstr "ファイル。"
+
+#: src/Rest/TrafficRoutes.php:103
+msgid "File."
+msgstr "ファイル。"
+
+#: src/Rest/TrafficRoutes.php:104 src/Rest/TrafficRoutes.php:119
+msgid "Content."
+msgstr "コンテンツ。"
+
+#: src/Rest/TrafficRoutes.php:105
+msgid "Versions, newest first."
+msgstr "バージョン (新しい順)。"
+
+#: src/Rest/TrafficRoutes.php:120
+msgid "Whether it has bytes that are not text, left out of the content shown."
+msgstr "テキストではないバイトがあり、表示するコンテンツから除かれているかどうか。"
+
+#: src/Rest/TrafficRoutes.php:121
+msgid "Whether it is the content on the server."
+msgstr "サーバー上のコンテンツかどうか。"
+
+#: src/Rest/TrafficRoutes.php:133
+msgid "The table of this log could not be read."
+msgstr "このログのテーブルを読み取れませんでした。"
+
+#: src/Security/Journal.php:75
+msgid "The previous value is too large for the history. Nothing was changed."
+msgstr "変更前の値が大きすぎて履歴に保存できません。何も変更されていません。"
+
+#: src/Security/Journal.php:78
+msgid "The history reached its size limit. Nothing was changed. Wait for older entries to expire, or reduce the days they are kept."
+msgstr "履歴がサイズの上限に達しました。何も変更されていません。古いエントリの期限が切れるのを待つか、保存日数を減らしてください。"
+
+#: src/Security/Journal.php:102
+msgid "The history could not be written. Nothing was changed."
+msgstr "履歴に書き込めませんでした。何も変更されていません。"
+
+#: src/Security/Journal.php:271
+msgid "The time to undo this entry is over."
+msgstr "このエントリを元に戻せる期間は終了しました。"
+
+#: src/Security/Journal.php:412
+msgid "It was changed again after this entry. Nothing was undone."
+msgstr "このエントリの後に再び変更されたため、何も元に戻していません。"
+
+#: src/Security/Notice.php:36
+msgid "The tables of the history could not be created. Until they exist, the removals of links and images refuse to run. Check whether the database user may create tables."
+msgstr "履歴のテーブルを作成できませんでした。テーブルができるまで、リンクと画像の削除は実行できません。データベースのユーザーがテーブルを作成できるかどうかをチェックしてください。"
+
+#: src/Security/Plan.php:78
+msgid "This plan does not exist."
+msgstr "このプランは存在しません。"
+
+#: src/Security/Plan.php:96
+msgid "The plan was altered. Make it again."
+msgstr "プランが改変されています。もう一度作成してください。"
+
+#: src/Security/Plan.php:137 src/Security/Plan.php:174
+msgid "This plan cannot be confirmed: it is not ready, or it was already used."
+msgstr "このプランは確定できません。準備ができていないか、すでに使用されています。"
+
+#: src/Security/Plan.php:141
+msgid "The plan is more than 30 minutes old. Make it again."
+msgstr "プランの作成から 30 分以上経過しています。もう一度作成してください。"
+
+#: src/Security/Plan.php:148
+msgid "The plan is not the one that was shown. Make it again."
+msgstr "表示されたプランと異なります。もう一度作成してください。"
+
+#: src/Security/Plan.php:153
+msgid "An item selected is not in the plan."
+msgstr "選択した項目の中に、プランに含まれないものがあります。"
+
+#: src/Security/Plan.php:157
+msgid "The number typed is not the number of selected items."
+msgstr "入力した数が、選択した項目の数と一致しません。"
+
+#: src/Security/Plan.php:246
+msgid "The plan is too large or has text that cannot be stored. Nothing was changed."
+msgstr "プランが大きすぎるか、保存できないテキストが含まれています。何も変更されていません。"
+
+#: src/Security/Plan.php:414
+msgid "The change was interrupted by an error."
+msgstr "変更はエラーにより中断されました。"
+
+#: src/Security/Privacy.php:34 src/Security/Privacy.php:49
+msgid "Facilitated Routines: history"
+msgstr "Facilitated Routines: 履歴"
+
+#: src/Security/Privacy.php:73
+msgid "Action"
+msgstr "操作"
+
+#: src/Security/Privacy.php:78 src/Security/Privacy.php:133 src/Security/Privacy.php:153
+msgid "Done at (UTC)"
+msgstr "実行日時 (UTC)"
+
+#: src/Security/Privacy.php:81
+msgid "Undone at (UTC)"
+msgstr "元に戻した日時 (UTC)"
+
+#: src/Security/Privacy.php:92
+msgid "History of Facilitated Routines"
+msgstr "Facilitated Routines の履歴"
+
+#: src/Security/Privacy.php:125
+msgid "Tasks of Facilitated Routines"
+msgstr "Facilitated Routines のタスク"
+
+#: src/Security/Privacy.php:125
+msgid "Quarantine of Facilitated Routines"
+msgstr "Facilitated Routines の隔離"
+
+#: src/Security/Privacy.php:145
+msgid "File versions of Facilitated Routines"
+msgstr "Facilitated Routines のファイルのバージョン"
+
+#: src/Security/Privacy.php:258
+msgid "This site uses the Facilitated Routines plugin. It keeps, for a limited time, a history of the changes made by users of the panel: which user, when, which item and the value before the change, so the change can be undone."
+msgstr "このサイトは Facilitated Routines プラグインを使用しています。管理画面のユーザーが行った変更の履歴を、一定期間保存します。保存するのは、どのユーザーが、いつ、どの項目を変更したかと、変更前の値です。これにより変更を元に戻せます。"
+
+#: src/Security/Privacy.php:259
+msgid "If the 404 log is on, it keeps the path of the addresses that do not exist and how many times each one was requested per day. If the AI report is on, it keeps the page, the name of the robot or of the site of origin and the daily total. Neither keeps the IP address, the browser, the referring page or the query string. The logs of versions up to 2.6.48, which had these data, stay for up to 90 days after each visit and leave 30 days after the notice in the panel."
+msgstr "404 ログがオンの場合、存在しない URL のパスと、それぞれの 1 日あたりのリクエスト回数を保存します。AI レポートがオンの場合、ページ、ロボットまたは参照元サイトの名前、1 日の合計を保存します。どちらも IP アドレス、ブラウザー、参照元ページ、クエリ文字列は保存しません。これらのデータを含むバージョン 2.6.48 までのログは、各訪問から最長 90 日間残り、管理画面での通知から 30 日後に削除されます。"
+
+#: src/Security/Quarantine.php:50 src/Security/UploadsPath.php:127
+msgid "This path is not accepted."
+msgstr "このパスは使用できません。"
+
+#: src/Security/Quarantine.php:54
+msgid "The file cannot be read. Nothing was changed."
+msgstr "ファイルを読み取れません。何も変更されていません。"
+
+#: src/Security/Quarantine.php:76
+msgid "The quarantine could not be written. Nothing was changed."
+msgstr "隔離フォルダーに書き込めませんでした。何も変更されていません。"
+
+#: src/Security/Quarantine.php:108
+msgid "A copy of the file could not be kept. Nothing was changed."
+msgstr "ファイルのコピーを保管できませんでした。何も変更されていません。"
+
+#: src/Security/Quarantine.php:167 src/Security/Quarantine.php:244 src/Security/Quarantine.php:276
+msgid "The file in the quarantine is missing or was altered."
+msgstr "隔離中のファイルが見つからないか、改変されています。"
+
+#: src/Security/Quarantine.php:251
+msgid "The folder of the file could not be created."
+msgstr "ファイルのフォルダーを作成できませんでした。"
+
+#: src/Security/Quarantine.php:254
+msgid "This file is already being restored."
+msgstr "このファイルはすでに復元中です。"
+
+#: src/Security/Quarantine.php:500
+msgid "There is no quarantine."
+msgstr "隔離フォルダーがありません。"
+
+#: src/Security/Quarantine.php:504
+msgid "The quarantine folder could not be created. Nothing was changed."
+msgstr "隔離フォルダーを作成できませんでした。何も変更されていません。"
+
+#: src/Security/Quarantine.php:509
+msgid "The quarantine folder is missing."
+msgstr "隔離フォルダーが見つかりません。"
+
+#: src/Security/Quarantine.php:514
+msgid "This server does not let the plugin move files. Nothing was changed."
+msgstr "このサーバーでは、プラグインがファイルを移動できません。何も変更されていません。"
+
+#: src/Security/Quarantine.php:518
+msgid "The quarantine folder could not be protected. Nothing was changed."
+msgstr "隔離フォルダーを保護できませんでした。何も変更されていません。"
+
+#: src/Security/UploadsPath.php:29
+msgid "The uploads folder is not on this server or cannot be read. Nothing was changed."
+msgstr "uploads フォルダーがこのサーバーにないか、読み取れません。何も変更されていません。"
+
+#: src/Security/UploadsPath.php:63
+msgid "There is another file in that place."
+msgstr "その場所には別のファイルがあります。"
+
+#: src/Settings/Importer.php:54
+msgid "The file is not valid JSON."
+msgstr "ファイルが有効な JSON ではありません。"
+
+#. translators: %s: name found in the file.
+#: src/Settings/Importer.php:69
+#, php-format
+msgid "The file has something this version does not know: \"%s\"."
+msgstr "このバージョンでは扱えない内容がファイルに含まれています: 「%s」。"
+
+#: src/Settings/Importer.php:73
+msgid "The file is not of this plugin."
+msgstr "このプラグインのファイルではありません。"
+
+#: src/Settings/Importer.php:76
+msgid "The file is of a version this one does not read."
+msgstr "このバージョンでは読み取れないバージョンのファイルです。"
+
+#: src/Settings/Importer.php:79
+msgid "The file has no settings."
+msgstr "ファイルに設定がありません。"
+
+#. translators: %s: name of a setting.
+#: src/Settings/Repository.php:124
+#, php-format
+msgid "\"%s\" was not saved: the site refused the value."
+msgstr "「%s」は保存されませんでした。サイトが値を拒否しました。"
+
+#. translators: %s: name of a setting.
+#: src/Settings/Schema.php:154
+#, php-format
+msgid "Unknown setting: \"%s\"."
+msgstr "不明な設定です: 「%s」。"
+
+#. translators: %s: name of a setting.
+#: src/Settings/Schema.php:160
+#, php-format
+msgid "The value of \"%s\" is not valid."
+msgstr "「%s」の値が有効ではありません。"
+
+#. translators: %d: number of items.
+#: assets/screens.js:108
+#, js-format
+msgid "%d item selected."
+msgid_plural "%d items selected."
+msgstr[0] "%d 件の項目を選択中。"
+
+#. translators: %d: number of items.
+#: assets/screens.js:111
+#, js-format
+msgid "The number typed is not the number of selected items (%d)."
+msgstr "入力した数が、選択した項目の数 (%d) と一致しません。"
+
+#: assets/screens.js:119
+msgid "All but the uncertain"
+msgstr "不確実なものを除くすべて"
+
+#: assets/screens.js:164
+msgid "Finished."
+msgstr "完了しました。"
+
+#: assets/screens.js:188
+msgid "The connection failed. The task goes on in the queue; use the button to continue now."
+msgstr "接続に失敗しました。タスクはキューで続行されます。今すぐ続行するにはボタンを使ってください。"

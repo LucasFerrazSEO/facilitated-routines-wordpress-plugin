@@ -24,7 +24,7 @@ class Inventory {
 	 */
 	const META = array(
 		'post' => array( '_faciro_new' ),
-		'user' => array(),
+		'user' => array( 'faciro_welcome_skipped' ),
 	);
 
 	/**

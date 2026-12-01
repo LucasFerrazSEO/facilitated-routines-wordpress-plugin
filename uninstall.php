@@ -3,7 +3,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) { exit; }
 
 // The files in quarantine go back to their places before the tables leave
 if ( is_readable( __DIR__ . '/src/autoload.php' ) ) { require_once __DIR__ . '/src/autoload.php'; }
-if ( ! defined( 'FACIRO_VERSION' ) ) { define( 'FACIRO_VERSION', '2.7.0' ); }
+if ( ! defined( 'FACIRO_VERSION' ) ) { define( 'FACIRO_VERSION', '2.8.0' ); }
 
 if ( is_readable( __DIR__ . '/src/Modules/Files/UploadsHtaccess.php' ) ) { require_once __DIR__ . '/src/Modules/Files/UploadsHtaccess.php'; }
 
@@ -29,6 +29,8 @@ function faciro_uninstall_site() {
     foreach ( $names as $name ) {
         if ( ! $held || 'faciro_quarantine_dir' !== $name ) { delete_option( $name ); }
     }
+    delete_metadata( 'user', 0, 'faciro_welcome_skipped', '', true );
+    delete_metadata( 'post', 0, '_faciro_new', '', true );
     delete_transient( 'faciro_module_errors' );
     delete_transient( 'faciro_sitemap_layout' );
     delete_transient( 'faciro_sitemap_changed' );

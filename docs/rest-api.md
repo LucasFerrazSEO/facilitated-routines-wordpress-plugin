@@ -27,7 +27,7 @@ In the [read-only mode](migration.md) of the migration, `faciro_run` and `faciro
 | `/plans/{id}` | GET `run`, DELETE `run` | Reads the items, or discards |
 | `/plans/{id}/confirm` | POST `run` | `count`, `hash` and, optionally, `selected` |
 | `/plans/{id}/run` | POST `run` | Goes on with the plan |
-| `/history` | GET `view` | Filters `operation`, `status` and `batch` |
+| `/history` | GET `view` | Filters `operation`, `status`, `batch` and `undoable` (only what can still be undone) |
 | `/history/{id}` | GET `view` | One entry |
 | `/history/{id}/undo` | POST `run` | Undoes one entry |
 | `/history/batch/{batch}/undo` | POST `run` | Undoes a batch |

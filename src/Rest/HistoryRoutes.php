@@ -49,6 +49,12 @@ class HistoryRoutes {
 					'args'       => Api::paging() + array(
 						'batch'     => Api::text( '^[a-f0-9-]{36}$', false ),
 						'operation' => Api::text( '^[a-z][a-z0-9_]{0,39}$', false ),
+						'undoable'  => array(
+							'type'              => 'boolean',
+							'description'       => __( 'Only the entries that can be undone.', 'facilitated-routines' ),
+							'validate_callback' => 'rest_validate_request_arg',
+							'sanitize_callback' => 'rest_sanitize_request_arg',
+						),
 						'status'    => array(
 							'type'              => 'string',
 							'enum'              => array( 'pending', 'done', 'failed', 'undoing', 'undone', 'review', 'note' ),
@@ -140,6 +146,7 @@ class HistoryRoutes {
 				'batch'     => (string) $request['batch'],
 				'operation' => (string) $request['operation'],
 				'status'    => (string) $request['status'],
+				'undoable'  => (bool) $request['undoable'],
 			)
 		);
 		$found['items'] = array_map( array( __CLASS__, 'shape' ), $found['items'] );
@@ -247,7 +254,7 @@ class HistoryRoutes {
 	 * @param array<string, mixed> $row Row.
 	 * @return array<int, string|int>
 	 */
-	private static function needed( array $row ) {
+	public static function needed( array $row ) {
 		return (int) $row['attachment_id'] && get_post( (int) $row['attachment_id'] ) ? array( 'delete_post', (int) $row['attachment_id'] ) : array( 'manage_options' );
 	}
 

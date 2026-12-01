@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| Versión | 2.7.0 |
+| Versión | 2.8.0 |
 | Requisitos | WordPress 6.9 y PHP 7.4 o posteriores |
 | Licencia y precio | GPL-2.0-or-later, gratuito, sin versión de pago |
-| Idiomas | Inglés, portugués y español |
+| Idiomas | Inglés, español, alemán, japonés, francés, portugués (Brasil y Portugal), ruso e italiano |
 | Interfaces | Panel, REST API, WP-CLI, hooks y abilities de solo lectura |
 | Dónde instalarlo | [WordPress.org](https://wordpress.org/plugins/facilitated-routines/) |
 
@@ -37,7 +37,7 @@
 
 ## Requisitos
 
-WordPress 6.9 o posterior y PHP 7.4 o posterior. Las pruebas de la versión 2.7.0 se hicieron en WordPress 6.9, 7.1 y 7.2 RC3, con PHP 7.4, 8.5 y 8.6 y con MariaDB 10.6 y 11.8 y MySQL 8.4, en un sitio único y en una red multisitio.
+WordPress 6.9 o posterior y PHP 7.4 o posterior. Las pruebas de la versión 2.8.0 se hicieron en WordPress 6.9, 7.1 y 7.2 RC3, con PHP 7.4, 8.5 y 8.6 y con MariaDB 10.6 y 11.8 y MySQL 8.4, en un sitio único y en una red multisitio.
 
 ## Instalación
 
@@ -52,7 +52,7 @@ Toda rutina que cambia contenido, medios o la base de datos tiene los mismos cua
 3. **Confirmar.** Escribes la cantidad de elementos seleccionados. Una lista de más de 30 minutos hay que volver a hacerla.
 4. **Deshacer.** El historial guarda quién lo hizo, cuándo y el valor anterior durante 30 días (de 7 a 365).
 
-![Historial de cambios, con el usuario, la fecha y el botón para deshacer cada uno](.wordpress-org/screenshot-2.png)
+![Historial de cambios, con el usuario, la fecha, los días que quedan y el botón para deshacer cada uno](.wordpress-org/screenshot-2.png)
 
 ## Funciones
 
@@ -62,6 +62,7 @@ Toda rutina que cambia contenido, medios o la base de datos tiene los mismos cua
 - Una dirección solo figura como rota después de fallar en dos días distintos. Las respuestas dudosas van a otra lista.
 - Quitar un enlace roto conserva su texto. Antes de quitar una imagen rota se vuelve a consultar su dirección.
 - Imágenes destacadas rotas listadas y retiradas de sus entradas.
+- Una barra con cuántas direcciones hay en cada situación.
 
 ### Imágenes sin uso y biblioteca de medios
 
@@ -85,13 +86,13 @@ Toda rutina que cambia contenido, medios o la base de datos tiene los mismos cua
 
 ### Registro de 404 y de bots de IA
 
-- Errores 404 por día, sin datos del visitante.
+- Errores 404 por día, sin datos del visitante, con los últimos 14 días en un gráfico y en una tabla.
 - Agentes de IA que abren páginas: 26 conocidos por su nombre exacto, entre ellos GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Applebot, Amazonbot, CCBot y meta-externalagent. Se comprueban con las direcciones que publican sus operadores, cuando hay lista.
 - Personas que llegan desde ChatGPT, Gemini, Claude, Copilot, Perplexity y otros sitios de IA, en un informe separado.
 
 ### Archivos del sitio
 
-- Editores de robots.txt, ads.txt y llms.txt, con versiones, comparación y restauración. El editor de llms.txt sugiere un borrador a partir del contenido publicado.
+- Editores de robots.txt, ads.txt y llms.txt, con versiones, comparación línea por línea y restauración. El editor de llms.txt sugiere un borrador a partir del contenido publicado.
 - Opción para bloquear archivos PHP en la carpeta de uploads (Apache y LiteSpeed, con las líneas para Nginx) y para quitar el readme.html de WordPress.
 
 ### Base de datos y actualizaciones
@@ -111,7 +112,9 @@ Toda rutina que cambia contenido, medios o la base de datos tiene los mismos cua
 
 ### Panel y automatización
 
-- Resumen general, historial con deshacer por elemento o por lote, cuarentena, cola, programación, e importación y exportación de los ajustes en JSON.
+- Vista general con lo que espera tu decisión, y una primera pantalla para elegir por dónde empezar.
+- Historial con deshacer por elemento o por lote, los días que quedan y un filtro para lo que todavía se puede deshacer.
+- Cuarentena con la miniatura de cada imagen, cola, programación, e importación y exportación de los ajustes en JSON.
 - Resumen semanal por correo, desactivado hasta que cada administrador lo active.
 - Panel de red para multisitio.
 - Pruebas en Salud del sitio y detección de otras herramientas de SEO, caché y CDN, sin solicitudes externas.
@@ -129,7 +132,7 @@ Documentación en inglés.
 - [Hooks](docs/hooks.md) para operaciones, tareas, lugares donde la imagen puede estar en uso, agentes de IA, resumen y límites.
 - Tres capacidades: `faciro_view`, `faciro_run` y `faciro_manage`.
 
-La interfaz está en inglés, portugués y español, se puede usar con el teclado y funciona sin JavaScript.
+La interfaz está en inglés, español, alemán, japonés, francés, portugués (Brasil y Portugal), ruso e italiano, se puede usar con el teclado y funciona sin JavaScript.
 
 ## Qué no hace
 
@@ -161,6 +164,10 @@ Abre Facilitated Routines > Contenido > Enlaces e imágenes e inicia o programa 
 ### ¿Cómo saber qué bots de IA visitan mi sitio WordPress?
 
 Activa el registro de IA en los ajustes y abre Facilitated Routines > Tráfico > Agentes de IA. Las páginas servidas por una caché de página completa pueden no llegar al plugin.
+
+### ¿En qué idiomas está disponible el plugin?
+
+Inglés, español (España), alemán, japonés, francés, portugués (Brasil y Portugal), ruso e italiano. Otras variantes de estos idiomas muestran la interfaz en inglés.
 
 ### ¿Cómo editar llms.txt en WordPress?
 

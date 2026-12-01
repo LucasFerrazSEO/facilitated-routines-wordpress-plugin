@@ -106,14 +106,15 @@ class Screen {
 	 */
 	public function render() {
 		$args = $this->filters();
-		LinksScreen::index( Report::summary(), self::PAGE );
 		$name = $this->tabs( $args );
-		echo '<h2>' . esc_html( $name ) . '</h2>';
+		Ui::card( 'faciro-list', $name );
 		if ( 'attachment_alt' === $args['issue'] ) {
 			$this->attachments( $args, $name );
 		} else {
 			$this->posts( $args, $name );
 		}
+		Ui::card_end();
+		LinksScreen::index( Report::summary(), self::PAGE );
 	}
 
 	/**
@@ -201,7 +202,9 @@ class Screen {
 				'on'   => $issue === $args['issue'],
 			);
 		}
+		echo '<div class="fr-tiles">';
 		Ui::filters( __( 'Lists of the audit', 'facilitated-routines' ), $links );
+		echo '</div>';
 		return $names[ $args['issue'] ];
 	}
 
@@ -292,7 +295,7 @@ class Screen {
 		$found = Audit::attachments_without_alt( $args['page'], $args['per_page'] );
 		$run   = Capabilities::allows( get_current_user_id(), Capabilities::RUN );
 		$rows  = array();
-		echo '<p>' . esc_html__( 'The text is saved in the library. The content of the posts is not changed, and an image already inserted keeps the text it has there.', 'facilitated-routines' ) . '</p>';
+		echo '<p class="fr-about">' . esc_html__( 'The text is saved in the library. The content of the posts is not changed, and an image already inserted keeps the text it has there.', 'facilitated-routines' ) . '</p>';
 		foreach ( $found['items'] as $item ) {
 			$title = '' === $item['title'] ? '#' . $item['id'] : $item['title'];
 			$html  = '';

@@ -7,6 +7,7 @@
 
 namespace FacilitatedRoutines\Modules\Traffic;
 
+use FacilitatedRoutines\Admin\Charts;
 use FacilitatedRoutines\Admin\Labels;
 use FacilitatedRoutines\Admin\Ui;
 use FacilitatedRoutines\Security\Capabilities;
@@ -85,15 +86,31 @@ class NotFoundScreen {
 	 * @return void
 	 */
 	public function render() {
-		echo '<h2>' . esc_html__( 'Log', 'facilitated-routines' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Counts the addresses that do not exist, by day. Stores only the path and the number of times: no IP address, browser, referring page or query string, and parts that look like an e-mail, a phone or document number or a key are hidden. Records are deleted after 90 days. Above the limits of addresses, the count goes to "Other addresses".', 'facilitated-routines' ) . '</p>';
+		echo '<div class="fr-grid fr-grid-wide">';
+		Ui::card( 'faciro-404-chart', __( 'Requests per day', 'facilitated-routines' ), __( 'The last 14 days, today at the end.', 'facilitated-routines' ) );
+		Charts::days( __( 'Requests not found', 'facilitated-routines' ), Hits::by_day( Hits::NOT_FOUND, 14 ), 'faciro-404-days' );
+		Ui::card_end();
+		self::totals();
+		echo '</div>';
+		self::addresses();
+		echo '<div class="fr-grid">';
+		self::settings();
+		self::clear();
+		echo '</div>';
+	}
+
+	/**
+	 * The switch, and what is kept.
+	 *
+	 * @return void
+	 */
+	private static function settings() {
+		Ui::card( 'faciro-404-log', __( 'Log', 'facilitated-routines' ), __( 'Counts the addresses that do not exist, by day. Stores only the path and the number of times: no IP address, browser, referring page or query string, and parts that look like an e-mail, a phone or document number or a key are hidden. Records are deleted after 90 days. Above the limits of addresses, the count goes to "Other addresses".', 'facilitated-routines' ) );
 		echo '<form method="post" class="fr-form" action="' . esc_url( admin_url( 'options.php' ) ) . '">';
 		settings_fields( 'faciro_settings_404' );
 		Ui::toggle( NotFound::OPTION, 1 === (int) get_option( NotFound::OPTION, 0 ), Labels::setting( '404_monitor_enabled' ) );
 		echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Save', 'facilitated-routines' ) . '</button></p></form>';
-		self::totals();
-		self::addresses();
-		self::clear();
+		Ui::card_end();
 	}
 
 	/**
@@ -124,7 +141,8 @@ class NotFoundScreen {
 			'month' => __( '30 days', 'facilitated-routines' ),
 			'total' => __( 'Total', 'facilitated-routines' ),
 		);
-		echo '<section id="faciro-404-totals"><h2>' . esc_html__( 'Requests', 'facilitated-routines' ) . '</h2><dl class="fr-numbers">';
+		Ui::card( 'faciro-404-totals', __( 'Requests', 'facilitated-routines' ) );
+		echo '<dl class="fr-numbers">';
 		foreach ( $names as $key => $name ) {
 			echo '<div data-total="' . esc_attr( $key ) . '"><dt>' . esc_html( $name ) . '</dt><dd>' . esc_html( number_format_i18n( $sum[ $key ] ) ) . '</dd></div>';
 		}
@@ -150,7 +168,7 @@ class NotFoundScreen {
 		$days  = in_array( $days, self::PERIODS, true ) ? $days : 30;
 		$found = Hits::paths( Hits::NOT_FOUND, '', $days, $page, self::PER_PAGE );
 		$base  = admin_url( 'admin.php?page=' . self::PAGE );
-		echo '<section id="faciro-404-paths"><h2>' . esc_html__( 'Addresses', 'facilitated-routines' ) . '</h2>';
+		Ui::card( 'faciro-404-paths', __( 'Addresses', 'facilitated-routines' ), __( 'Deleting a record has no way back.', 'facilitated-routines' ) );
 		$links = array();
 		foreach ( self::PERIODS as $period ) {
 			$links[] = array(
@@ -167,7 +185,7 @@ class NotFoundScreen {
 			ob_start();
 			/* translators: %s: address. */
 			self::form( sprintf( __( 'Delete the records of %s? It cannot be undone.', 'facilitated-routines' ), $name ) );
-			echo '<button type="submit" name="faciro_path" value="' . esc_attr( $item['id'] ) . '" class="button">' . esc_html__( 'Delete', 'facilitated-routines' ) . '<span class="screen-reader-text">: ' . esc_html( $name ) . '</span></button></form>';
+			echo '<button type="submit" name="faciro_path" value="' . esc_attr( $item['id'] ) . '" class="button fr-no-back">' . esc_html__( 'Delete', 'facilitated-routines' ) . '<span class="screen-reader-text">: ' . esc_html( $name ) . '</span></button></form>';
 			$rows[] = array( $name, number_format_i18n( $item['hits'] ), number_format_i18n( $item['days'] ), Ui::day( (string) $item['first'] ), Ui::day( (string) $item['last'] ), array( 'html' => (string) ob_get_clean() ) );
 		}
 		Ui::table( __( 'Addresses not found', 'facilitated-routines' ), array( __( 'Address', 'facilitated-routines' ), __( 'Times', 'facilitated-routines' ), __( 'Days', 'facilitated-routines' ), __( 'First', 'facilitated-routines' ), __( 'Last', 'facilitated-routines' ), __( 'Actions', 'facilitated-routines' ) ), $rows, 'faciro-404' );
@@ -181,10 +199,10 @@ class NotFoundScreen {
 	 * @return void
 	 */
 	private static function clear() {
-		echo '<section><h2>' . esc_html__( 'Clear all logs', 'facilitated-routines' ) . '</h2>';
+		Ui::card( 'faciro-404-clear', __( 'Clear all logs', 'facilitated-routines' ), '', 'trash', 'bad' );
 		self::form();
 		echo '<p><label><input type="checkbox" name="faciro_sure" value="1" required> ' . esc_html__( 'Delete every 404 record, also the ones of previous versions. It cannot be undone.', 'facilitated-routines' ) . '</label></p>';
-		echo '<p><button type="submit" name="faciro_all" value="1" class="button">' . esc_html__( 'Clear all logs', 'facilitated-routines' ) . '</button></p></form></section>';
+		echo '<p><button type="submit" name="faciro_all" value="1" class="button fr-danger">' . esc_html__( 'Clear all logs', 'facilitated-routines' ) . '</button></p></form></section>';
 	}
 
 	/**

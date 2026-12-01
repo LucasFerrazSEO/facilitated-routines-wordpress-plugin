@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Facilitated Routines - Safe Site Maintenance 2.7.0\n"
+"Project-Id-Version: Facilitated Routines - Safe Site Maintenance 2.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/facilitated-routines\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T22:56:11+00:00\n"
+"POT-Creation-Date: 2026-12-01T04:58:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: facilitated-routines\n"
@@ -64,8 +64,7 @@ msgstr ""
 #: src/Modules/Abilities/ReadAbilities.php:43
 #: src/Modules/Legacy/FeedBlock.php:121
 #: src/Modules/Maintenance/Screen.php:58
-#: src/Modules/Network/Screen.php:41
-#: src/Modules/Network/Screen.php:55
+#: src/Modules/Network/Screen.php:42
 #: src/Security/Notice.php:61
 msgid "Facilitated Routines"
 msgstr ""
@@ -98,180 +97,514 @@ msgstr ""
 msgid "The schedule was saved."
 msgstr ""
 
-#: src/Admin/Actions.php:82
+#: src/Admin/Actions.php:86
 msgid "Saved."
 msgstr ""
 
-#: src/Admin/Actions.php:85
-#: src/Admin/PlanForm.php:116
-#: src/Admin/PlanForm.php:130
-#: src/Admin/PlanForm.php:141
+#: src/Admin/Actions.php:89
+#: src/Admin/PlanForm.php:133
+#: src/Admin/PlanForm.php:147
+#: src/Admin/PlanForm.php:158
 #: src/Security/Plan.php:45
 #: src/Security/Plan.php:190
 msgid "Unknown operation."
 msgstr ""
 
-#: src/Admin/Actions.php:141
-#: src/Admin/Actions.php:174
-#: src/Admin/PlanForm.php:113
+#: src/Admin/Actions.php:145
+#: src/Admin/Actions.php:178
+#: src/Admin/HeldPicture.php:263
+#: src/Admin/PlanForm.php:130
 #: src/Cli/Commands.php:550
 #: src/Migration/Screen.php:138
-#: src/Modules/Content/Screen.php:128
+#: src/Modules/Content/Screen.php:129
 #: src/Modules/Digest/Digest.php:36
-#: src/Modules/Files/FilesScreen.php:71
+#: src/Modules/Files/FilesScreen.php:72
 #: src/Modules/Files/UploadsHtaccess.php:369
 #: src/Modules/Legacy/FeedBlock.php:94
 #: src/Modules/Maintenance/Screen.php:69
 #: src/Modules/Maintenance/Screen.php:74
-#: src/Modules/Traffic/NotFoundScreen.php:45
+#: src/Modules/Traffic/NotFoundScreen.php:46
 #: src/Operations/AltOperation.php:159
 #: src/Rest/Api.php:83
-#: src/Rest/HistoryRoutes.php:229
+#: src/Rest/HistoryRoutes.php:236
 #: src/Rest/MigrationRoutes.php:87
 #: src/Rest/TrafficRoutes.php:252
-#: src/Security/Journal.php:202
+#: src/Security/Journal.php:265
 #: src/Security/Plan.php:498
 msgid "Unauthorized"
 msgstr ""
 
-#: src/Admin/HistoryScreen.php:54
-msgid "Everything the plugin changed, with the value before. A change made again by someone else after it is not undone."
+#. translators: 1: name of the chart, 2: sum, 3: number of days.
+#: src/Admin/Charts.php:31
+#, php-format
+msgid "%1$s: %2$s in %3$d days."
 msgstr ""
 
-#: src/Admin/HistoryScreen.php:67
+#. translators: 1: number, 2: day.
+#: src/Admin/Charts.php:34
+#, php-format
+msgid "The highest was %1$s, on %2$s."
+msgstr ""
+
+#: src/Admin/Charts.php:37
+msgid "The numbers are in the table below."
+msgstr ""
+
+#: src/Admin/Charts.php:42
+msgid "The same numbers in a table"
+msgstr ""
+
+#: src/Admin/Charts.php:47
+msgid "Day"
+msgstr ""
+
+#: src/Admin/Charts.php:47
+msgid "Number"
+msgstr ""
+
+#. translators: %s: number. The sign of percentage goes after it.
+#: src/Admin/Charts.php:67
+#, php-format
+msgid "%s%%"
+msgstr ""
+
+#: src/Admin/Diff.php:67
+msgid "Added:"
+msgstr ""
+
+#: src/Admin/Diff.php:67
+msgid "Removed:"
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:57
+#, php-format
+msgid "Start with a %1$ssimulation%2$s"
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:57
+msgid "It only reads and lists. You decide after that, with time, what changes."
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:59
+#, php-format
+msgid "It shows before it changes. %1$sAnd it keeps the way back.%2$s"
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:59
+msgid "Every routine shows what it would do and waits for your confirmation. What can be undone stays in the history; what cannot says so before."
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:61
+#, php-format
+msgid "What is missing in your %1$scontent%2$s"
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:61
+msgid "Lists of what gets in the way of readers and search engines. Opening them changes no post."
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:63
+#, php-format
+msgid "Broken only after %1$stwo days%2$s"
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:63
+msgid "A failure of minutes does not become an alarm: an address is only listed as broken after failing on two different days."
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:65
+#, php-format
+msgid "Addresses that do not exist, %1$swatching nobody%2$s"
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:65
+msgid "Counts the path and how many times, by day. No IP address, browser, referring page or parameters."
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:67
+#, php-format
+msgid "Which %1$sAI agents%2$s read your site"
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:67
+msgid "Two separate reports: agents that open pages, and people sent by AI sites."
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:69
+#, php-format
+msgid "Edit %1$srobots, ads and llms%2$s with a net below"
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:69
+msgid "You see the difference before anything is written, and can restore a previous version."
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:71
+#, php-format
+msgid "Update with %1$sbefore and after%2$s"
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:71
+msgid "Save how the pages are, update the site and see what changed in up to 60 addresses."
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:73
+#, php-format
+msgid "Who changed what, and %1$show to go back%2$s"
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:73
+msgid "Everything the plugin changed, with the value before when it can be undone. A change made again by someone else after it is not undone."
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:75
+#, php-format
+msgid "Kept, %1$snot deleted%2$s"
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:75
+msgid "The files leave their place in the uploads folder and wait here. They come back identical, with their image in the library."
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:77
+#, php-format
+msgid "Long work %1$sgoes on from where it stopped%2$s"
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:77
+#: src/Admin/Ui.php:470
+msgid "The routines run in parts, in WP-Cron, when someone opens the site."
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:79
+#, php-format
+msgid "Turn on only %1$swhat makes sense%2$s"
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:79
+msgid "A new installation starts with everything off."
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:81
+#, php-format
+msgid "Take the settings %1$sto another site%2$s"
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:81
+msgid "A JSON file with the options and the schedule. No history, no logs and no data of people."
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:83
+#, php-format
+msgid "From the previous version, %1$sstep by step%2$s"
+msgstr ""
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:83
+msgid "Each step is checked. If one fails, the plugin stays in read-only mode until it ends."
+msgstr ""
+
+#. translators: %d: number of days.
+#: src/Admin/Heads.php:100
+#: src/Admin/Ui.php:125
+#: src/Modules/Media/Screen.php:40
+#, php-format
+msgid "%d day to undo"
+msgid_plural "%d days to undo"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Heads.php:106
+msgid "For the alternative texts saved here"
+msgstr ""
+
+#: src/Admin/Heads.php:108
+msgid "Each removal goes to the history"
+msgstr ""
+
+#: src/Admin/Heads.php:110
+msgid "Each file saved goes to the history"
+msgstr ""
+
+#: src/Admin/Heads.php:112
+msgid "For revisions and posts. Comments and transients have no way back"
+msgstr ""
+
+#: src/Admin/Heads.php:114
+msgid "Records have no way back"
+msgstr ""
+
+#: src/Admin/Heads.php:114
+msgid "Deleting here is final, and the screen asks before"
+msgstr ""
+
+#: src/Admin/Heads.php:116
+msgid "Each option imported goes to the history"
+msgstr ""
+
+#: src/Admin/Heads.php:118
+msgid "Each option changed goes to the history"
+msgstr ""
+
+#: src/Admin/Heads.php:120
+msgid "Version 2.6.48 can be put back"
+msgstr ""
+
+#: src/Admin/Heads.php:120
+msgid "The options keep their names and values"
+msgstr ""
+
+#. translators: %s: number of files.
+#: src/Admin/Heads.php:124
+#: src/Modules/Media/Screen.php:37
+#, php-format
+msgid "%s file in quarantine"
+msgid_plural "%s files in quarantine"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of files.
+#: src/Admin/Heads.php:124
+#: src/Admin/Overview.php:77
+msgid "They come back identical"
+msgstr ""
+
+#: src/Admin/Heads.php:138
+msgid "Nothing to undo now"
+msgstr ""
+
+#: src/Admin/Heads.php:138
+msgid "What you change and can be undone shows up here"
+msgstr ""
+
+#. translators: %s: number of changes.
+#: src/Admin/Heads.php:141
+#, php-format
+msgid "%s change can be undone"
+msgid_plural "%s changes can be undone"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of days.
+#: src/Admin/Heads.php:143
+#, php-format
+msgid "The time of the first one ends in %d day"
+msgid_plural "The time of the first one ends in %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Heads.php:158
+msgid "Simulate a routine"
+msgstr ""
+
+#: src/Admin/Heads.php:161
+msgid "See the history"
+msgstr ""
+
+#: src/Admin/HeldPicture.php:176
+#: src/Rest/HistoryRoutes.php:233
+#: src/Security/Quarantine.php:157
+#: src/Security/Quarantine.php:236
+msgid "This file is not in the quarantine."
+msgstr ""
+
+#: src/Admin/HeldPicture.php:272
+msgid "This file has no picture to show."
+msgstr ""
+
+#: src/Admin/HeldPicture.php:281
+msgid "This image is too large to be shown here."
+msgstr ""
+
+#: src/Admin/HistoryScreen.php:60
+#: src/Admin/Menu.php:61
+msgid "Changes"
+msgstr ""
+
+#: src/Admin/HistoryScreen.php:69
 #: src/Admin/Menu.php:61
 #: src/Admin/Menu.php:94
 #: src/Cli/Commands.php:71
-#: src/Modules/Network/Screen.php:59
+#: src/Modules/Network/Screen.php:66
 msgid "History"
 msgstr ""
 
-#: src/Admin/HistoryScreen.php:67
-#: src/Admin/PlanForm.php:405
-#: src/Admin/PlanForm.php:410
+#: src/Admin/HistoryScreen.php:69
+#: src/Admin/PlanForm.php:595
+#: src/Admin/PlanForm.php:600
 #: src/Security/Privacy.php:74
 #: src/Security/Privacy.php:129
 #: src/Security/Privacy.php:149
 msgid "Item"
 msgstr ""
 
-#: src/Admin/HistoryScreen.php:67
-#: src/Admin/HistoryScreen.php:186
-#: src/Admin/HistoryScreen.php:218
-#: src/Admin/Overview.php:86
-#: src/Modules/Maintenance/Screen.php:181
-msgid "What"
+#: src/Admin/HistoryScreen.php:69
+#: src/Admin/Ui.php:150
+msgid "Way back"
 msgstr ""
 
-#: src/Admin/HistoryScreen.php:67
-#: src/Admin/HistoryScreen.php:187
-#: src/Admin/HistoryScreen.php:219
-#: src/Admin/LinksScreen.php:125
-#: src/Admin/MigrationScreen.php:63
+#: src/Admin/HistoryScreen.php:69
+#: src/Admin/QueueScreen.php:58
 #: src/Admin/QueueScreen.php:141
-#: src/Modules/Content/Audit.php:83
-#: src/Modules/Maintenance/Screen.php:286
-#: src/Security/Privacy.php:75
-msgid "Status"
-msgstr ""
-
-#: src/Admin/HistoryScreen.php:67
-#: src/Admin/HistoryScreen.php:220
-msgid "When"
-msgstr ""
-
-#: src/Admin/HistoryScreen.php:67
-#: src/Admin/HistoryScreen.php:221
-msgid "Who"
-msgstr ""
-
-#: src/Admin/HistoryScreen.php:67
-#: src/Admin/HistoryScreen.php:222
-msgid "Undo until"
-msgstr ""
-
-#: src/Admin/HistoryScreen.php:67
-#: src/Admin/QuarantineScreen.php:73
-#: src/Admin/QueueScreen.php:59
-#: src/Admin/QueueScreen.php:141
-#: src/Modules/Traffic/NotFoundScreen.php:173
+#: src/Modules/Traffic/NotFoundScreen.php:191
 msgid "Actions"
 msgstr ""
 
-#: src/Admin/HistoryScreen.php:97
-#: src/Admin/HistoryScreen.php:221
+#: src/Admin/HistoryScreen.php:107
+#: src/Admin/HistoryScreen.php:266
 msgid "The queue, or a deleted user"
 msgstr ""
 
+#. translators: %s: date and hour.
+#: src/Admin/HistoryScreen.php:127
+#: src/Admin/QuarantineScreen.php:80
+#, php-format
+msgid "Until %s"
+msgstr ""
+
+#: src/Admin/HistoryScreen.php:130
+#: src/Admin/HistoryScreen.php:133
+#: src/Admin/PlanForm.php:560
+#: src/Modules/Maintenance/Screen.php:200
+msgid "No undo"
+msgstr ""
+
+#: src/Admin/HistoryScreen.php:130
+msgid "The time to undo is over"
+msgstr ""
+
 #. translators: %d: number of the item.
-#: src/Admin/HistoryScreen.php:114
+#: src/Admin/HistoryScreen.php:155
 #, php-format
 msgid "Item %d"
 msgstr ""
 
-#: src/Admin/HistoryScreen.php:135
+#. translators: %d: number of days.
+#: src/Admin/HistoryScreen.php:176
+#: src/Admin/Ui.php:193
+#: src/Admin/Welcome.php:102
 msgid "Undo"
 msgstr ""
 
 #. translators: %s: name of the item.
-#: src/Admin/HistoryScreen.php:138
+#: src/Admin/HistoryScreen.php:179
 #, php-format
 msgid "Put the previous value of \"%s\" back?"
 msgstr ""
 
-#: src/Admin/HistoryScreen.php:141
+#: src/Admin/HistoryScreen.php:183
 msgid "See the batch"
 msgstr ""
 
-#: src/Admin/HistoryScreen.php:160
+#: src/Admin/HistoryScreen.php:202
 msgid "One batch"
 msgstr ""
 
 #. translators: %d: number of changes.
-#: src/Admin/HistoryScreen.php:170
+#: src/Admin/HistoryScreen.php:212
 #, php-format
 msgid "Undo %d change of this batch"
 msgid_plural "Undo the %d changes of this batch"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/HistoryScreen.php:172
+#: src/Admin/HistoryScreen.php:214
 msgid "Undo every change of this batch?"
 msgstr ""
 
-#: src/Admin/HistoryScreen.php:190
-#: src/Admin/LinksScreen.php:102
-#: src/Modules/Content/Screen.php:237
+#: src/Admin/HistoryScreen.php:229
+#: src/Admin/HistoryScreen.php:263
+#: src/Modules/Maintenance/Screen.php:183
+msgid "What"
+msgstr ""
+
+#: src/Admin/HistoryScreen.php:230
+#: src/Admin/HistoryScreen.php:264
+#: src/Admin/LinksScreen.php:141
+#: src/Admin/MigrationScreen.php:63
+#: src/Admin/QueueScreen.php:141
+#: src/Modules/Content/Audit.php:83
+#: src/Modules/Maintenance/Screen.php:291
+#: src/Security/Privacy.php:75
+msgid "Status"
+msgstr ""
+
+#: src/Admin/HistoryScreen.php:233
+#: src/Admin/LinksScreen.php:118
+#: src/Modules/Content/Screen.php:240
 msgid "All"
 msgstr ""
 
-#: src/Admin/HistoryScreen.php:196
-#: src/Modules/Content/Screen.php:241
+#: src/Admin/HistoryScreen.php:239
+msgid "Only what can be undone"
+msgstr ""
+
+#: src/Admin/HistoryScreen.php:240
+#: src/Modules/Content/Screen.php:244
 msgid "Filter"
 msgstr ""
 
-#: src/Admin/HistoryScreen.php:198
+#: src/Admin/HistoryScreen.php:242
 msgid "Show everything"
 msgstr ""
 
-#: src/Admin/HistoryScreen.php:211
+#: src/Admin/HistoryScreen.php:255
 msgid "Back to the history"
 msgstr ""
 
-#: src/Admin/HistoryScreen.php:226
-#: src/Admin/HistoryScreen.php:231
+#: src/Admin/HistoryScreen.php:265
+msgid "When"
+msgstr ""
+
+#: src/Admin/HistoryScreen.php:266
+msgid "Who"
+msgstr ""
+
+#: src/Admin/HistoryScreen.php:267
+msgid "Undo until"
+msgstr ""
+
+#: src/Admin/HistoryScreen.php:271
+#: src/Admin/HistoryScreen.php:276
 msgid "Value before"
 msgstr ""
 
-#: src/Admin/HistoryScreen.php:229
+#: src/Admin/HistoryScreen.php:274
 msgid "Empty, or your account cannot see it."
 msgstr ""
 
-#: src/Admin/HistoryScreen.php:234
+#: src/Admin/HistoryScreen.php:279
 msgid "Only the beginning is shown. The undo uses the complete value."
 msgstr ""
 
-#: src/Admin/HistoryScreen.php:256
+#: src/Admin/HistoryScreen.php:302
 msgid "The file did not exist."
 msgstr ""
 
@@ -525,11 +858,11 @@ msgid "From 7 to 365. After that, the previous value is deleted."
 msgstr ""
 
 #: src/Admin/Labels.php:61
-msgid "Days a file stays in quarantine"
+msgid "Days of a file in quarantine that has a deadline"
 msgstr ""
 
 #: src/Admin/Labels.php:61
-msgid "From 7 to 365. After that, and 7 days after the notice in the panel, the file is deleted."
+msgid "From 7 to 365. After that, and 7 days after the notice in the panel, the file is deleted. Media and files you send to the quarantine have no deadline: they stay until you restore them. The copy made before the location is erased follows the days of the history."
 msgstr ""
 
 #: src/Admin/Labels.php:62
@@ -574,8 +907,8 @@ msgid "Location of images"
 msgstr ""
 
 #: src/Admin/Labels.php:94
-#: src/Modules/Content/Screen.php:307
-#: src/Modules/Content/Screen.php:316
+#: src/Modules/Content/Screen.php:310
+#: src/Modules/Content/Screen.php:319
 msgid "Alternative text"
 msgstr ""
 
@@ -608,13 +941,12 @@ msgstr ""
 
 #: src/Admin/Labels.php:111
 #: src/Admin/Labels.php:203
-#: src/Admin/Overview.php:75
-#: src/Admin/Overview.php:76
 msgid "Off"
 msgstr ""
 
 #: src/Admin/Labels.php:133
 #: src/Admin/Labels.php:165
+#: src/Admin/Ui.php:205
 msgid "Done"
 msgstr ""
 
@@ -678,14 +1010,16 @@ msgstr ""
 msgid "Cleanup"
 msgstr ""
 
+#. translators: %s: e-mail.
 #: src/Admin/Labels.php:186
 #: src/Modules/Digest/Digest.php:125
 #: src/Modules/Digest/Digest.php:134
-#: src/Modules/Maintenance/Screen.php:216
+#: src/Modules/Maintenance/Screen.php:221
 msgid "Summary by e-mail"
 msgstr ""
 
 #: src/Admin/Labels.php:187
+#: src/Admin/LinksScreen.php:53
 #: src/Jobs/Scheduler.php:49
 msgid "Index of links"
 msgstr ""
@@ -744,7 +1078,7 @@ msgstr ""
 
 #: src/Admin/Labels.php:240
 #: src/Admin/SettingsScreen.php:100
-#: src/Admin/SettingsScreen.php:151
+#: src/Admin/SettingsScreen.php:150
 msgid "Images"
 msgstr ""
 
@@ -767,7 +1101,7 @@ msgid "External link"
 msgstr ""
 
 #: src/Admin/Labels.php:260
-#: src/Modules/Content/Screen.php:316
+#: src/Modules/Content/Screen.php:319
 msgid "Image"
 msgstr ""
 
@@ -781,12 +1115,14 @@ msgid "Invalid address"
 msgstr ""
 
 #: src/Admin/Labels.php:277
-#: src/Admin/LinksScreen.php:100
+#: src/Admin/LinksScreen.php:63
+#: src/Admin/LinksScreen.php:116
 msgid "Not checked"
 msgstr ""
 
 #: src/Admin/Labels.php:278
-#: src/Admin/LinksScreen.php:101
+#: src/Admin/LinksScreen.php:62
+#: src/Admin/LinksScreen.php:117
 msgid "Working"
 msgstr ""
 
@@ -871,98 +1207,111 @@ msgstr ""
 msgid "Add up the old AI log"
 msgstr ""
 
-#: src/Admin/LinksScreen.php:37
+#: src/Admin/LinksScreen.php:39
 msgid "Remove broken links"
 msgstr ""
 
-#: src/Admin/LinksScreen.php:37
+#: src/Admin/LinksScreen.php:39
 msgid "Only addresses that failed on two different days. The link leaves and its text stays; the rest of the content keeps every byte."
 msgstr ""
 
-#: src/Admin/LinksScreen.php:38
+#: src/Admin/LinksScreen.php:40
 msgid "Remove broken images"
 msgstr ""
 
-#: src/Admin/LinksScreen.php:38
+#: src/Admin/LinksScreen.php:40
 msgid "Only images that answered 404 or 410 on two different days. Each address is asked again before leaving."
 msgstr ""
 
-#: src/Admin/LinksScreen.php:39
+#: src/Admin/LinksScreen.php:41
 msgid "Remove broken featured images"
 msgstr ""
 
-#: src/Admin/LinksScreen.php:39
+#: src/Admin/LinksScreen.php:41
 msgid "Only featured images whose file answered 404 or 410 on two different days. The post stays without a featured image."
 msgstr ""
 
-#: src/Admin/LinksScreen.php:51
+#: src/Admin/LinksScreen.php:55
 msgid "The index of links was not built yet: except for the featured image, the lists are empty or incomplete until it is."
 msgstr ""
 
 #. translators: 1: date, 2: number.
-#: src/Admin/LinksScreen.php:54
+#: src/Admin/LinksScreen.php:58
 #, php-format
 msgid "Index built on %1$s. Changes waiting to be read: %2$s."
 msgstr ""
 
-#: src/Admin/LinksScreen.php:56
-msgid "The index does not see links in menus, widgets, templates, synced patterns and shortcodes. A link is only shown as broken after failing on two different days; checking makes requests to the sites of the links."
+#: src/Admin/LinksScreen.php:60
+msgid "Situation of the addresses"
+msgstr ""
+
+#: src/Admin/LinksScreen.php:64
+msgid "Waiting for the second day"
 msgstr ""
 
 #: src/Admin/LinksScreen.php:65
-msgid "Build the index again"
-msgstr ""
-
-#: src/Admin/LinksScreen.php:65
-msgid "Check the links and images"
-msgstr ""
-
-#: src/Admin/LinksScreen.php:69
-#: src/Admin/PlanForm.php:282
-#: src/Modules/Maintenance/Screen.php:251
-msgid "Continue"
-msgstr ""
-
-#: src/Admin/LinksScreen.php:97
-msgid "Broken (two days)"
-msgstr ""
-
-#: src/Admin/LinksScreen.php:98
-msgid "Failed once, waiting for the second day"
-msgstr ""
-
-#: src/Admin/LinksScreen.php:99
+#: src/Admin/LinksScreen.php:115
 msgid "Not confirmed"
 msgstr ""
 
-#: src/Admin/LinksScreen.php:123
-#: src/Admin/LinksScreen.php:125
+#: src/Admin/LinksScreen.php:66
+msgid "Broken"
+msgstr ""
+
+#: src/Admin/LinksScreen.php:70
+msgid "The index does not see links in menus, widgets, templates, synced patterns and shortcodes. A link is only shown as broken after failing on two different days; checking makes requests to the sites of the links."
+msgstr ""
+
+#: src/Admin/LinksScreen.php:80
+msgid "Build the index again"
+msgstr ""
+
+#: src/Admin/LinksScreen.php:80
+msgid "Check the links and images"
+msgstr ""
+
+#: src/Admin/LinksScreen.php:84
+#: src/Admin/PlanForm.php:363
+#: src/Modules/Maintenance/Screen.php:256
+msgid "Continue"
+msgstr ""
+
+#: src/Admin/LinksScreen.php:113
+msgid "Broken (two days)"
+msgstr ""
+
+#: src/Admin/LinksScreen.php:114
+msgid "Failed once, waiting for the second day"
+msgstr ""
+
+#: src/Admin/LinksScreen.php:139
+#: src/Admin/LinksScreen.php:141
 msgid "Addresses found in the content"
 msgstr ""
 
-#: src/Admin/LinksScreen.php:124
+#: src/Admin/LinksScreen.php:140
 msgid "Situation"
 msgstr ""
 
-#: src/Admin/LinksScreen.php:125
+#: src/Admin/LinksScreen.php:141
 #: src/Modules/Content/Audit.php:83
-#: src/Modules/Maintenance/Screen.php:181
-#: src/Modules/Traffic/NotFoundScreen.php:173
+#: src/Modules/Maintenance/Screen.php:183
+#: src/Modules/Traffic/NotFoundScreen.php:191
 msgid "Address"
 msgstr ""
 
-#: src/Admin/LinksScreen.php:125
+#: src/Admin/LinksScreen.php:141
 #: src/Modules/Content/Audit.php:83
-#: src/Modules/Content/Screen.php:237
-#: src/Modules/Content/Screen.php:259
+#: src/Modules/Content/Screen.php:240
+#: src/Modules/Content/Screen.php:262
 msgid "Type"
 msgstr ""
 
-#: src/Admin/LinksScreen.php:125
+#: src/Admin/LinksScreen.php:141
 msgid "Days of failure"
 msgstr ""
 
-#: src/Admin/LinksScreen.php:125
+#: src/Admin/LinksScreen.php:141
 msgid "Post"
 msgstr ""
 
@@ -997,18 +1346,14 @@ msgid "AI agents and sites"
 msgstr ""
 
 #: src/Admin/Menu.php:58
-#: src/Modules/Bots/Screen.php:137
-#: src/Modules/Bots/Screen.php:146
+#: src/Modules/Bots/Screen.php:140
+#: src/Modules/Bots/Screen.php:149
 msgid "AI agents"
 msgstr ""
 
 #: src/Admin/Menu.php:60
 #: src/Admin/Menu.php:93
 msgid "Maintenance"
-msgstr ""
-
-#: src/Admin/Menu.php:61
-msgid "Changes"
 msgstr ""
 
 #: src/Admin/Menu.php:62
@@ -1029,15 +1374,12 @@ msgid "Import and export"
 msgstr ""
 
 #: src/Admin/Menu.php:89
+#: src/Modules/Files/FilesScreen.php:166
 msgid "Content"
 msgstr ""
 
 #: src/Admin/Menu.php:91
 msgid "Traffic"
-msgstr ""
-
-#: src/Admin/Menu.php:221
-msgid "Pages of this section"
 msgstr ""
 
 #: src/Admin/MigrationScreen.php:39
@@ -1048,7 +1390,8 @@ msgstr ""
 msgid "The options keep the names and values of the previous versions, so version 2.6.48 can be installed over this one without losing settings. The history, the quarantine and the totals by day stay in the database until the plugin is deleted."
 msgstr ""
 
-#: src/Admin/MigrationScreen.php:49
+#. translators: %s: version.
+#: src/Admin/MigrationScreen.php:51
 #: src/Admin/MigrationScreen.php:63
 msgid "Steps"
 msgstr ""
@@ -1082,165 +1425,176 @@ msgstr ""
 msgid "Try again"
 msgstr ""
 
-#: src/Admin/MigrationScreen.php:76
+#: src/Admin/MigrationScreen.php:77
 msgid "Adjustments turned on by a previous version"
 msgstr ""
 
-#: src/Admin/MigrationScreen.php:78
+#: src/Admin/MigrationScreen.php:79
 msgid "None is waiting for an answer."
 msgstr ""
 
-#: src/Admin/MigrationScreen.php:81
+#: src/Admin/MigrationScreen.php:83
 msgid "A previous version turned on the adjustments below without asking. Nothing changes until you answer; what you turn off can be undone in the history."
 msgstr ""
 
-#: src/Admin/MigrationScreen.php:88
+#: src/Admin/MigrationScreen.php:91
 msgid "Keep"
 msgstr ""
 
-#: src/Admin/MigrationScreen.php:89
+#: src/Admin/MigrationScreen.php:92
 msgid "Turn off"
 msgstr ""
 
-#: src/Admin/MigrationScreen.php:100
+#: src/Admin/MigrationScreen.php:103
 msgid "Adjustments"
 msgstr ""
 
-#: src/Admin/MigrationScreen.php:100
+#: src/Admin/MigrationScreen.php:103
 msgid "Adjustment"
 msgstr ""
 
-#: src/Admin/MigrationScreen.php:100
+#: src/Admin/MigrationScreen.php:103
 msgid "What it does"
 msgstr ""
 
-#: src/Admin/MigrationScreen.php:100
+#. translators: %s: number of adjustments.
+#: src/Admin/MigrationScreen.php:103
+#: src/Admin/Waiting.php:65
 msgid "Answer"
 msgstr ""
 
-#: src/Admin/MigrationScreen.php:110
+#: src/Admin/MigrationScreen.php:114
 msgid "Logs of previous versions"
 msgstr ""
 
-#: src/Admin/MigrationScreen.php:112
+#: src/Admin/MigrationScreen.php:116
 msgid "There is nothing left of them."
 msgstr ""
 
 #. translators: 1: number of rows, 2: date.
-#: src/Admin/MigrationScreen.php:116
+#: src/Admin/MigrationScreen.php:121
 #, php-format
-msgid "%1$s rows, already added up by day. They will be deleted on %2$s, with the IP addresses, countries and browsers that previous versions kept."
-msgstr ""
+msgid "%1$s row, already added up by day. It will be deleted on %2$s, with the IP addresses, countries and browsers that previous versions kept."
+msgid_plural "%1$s rows, already added up by day. They will be deleted on %2$s, with the IP addresses, countries and browsers that previous versions kept."
+msgstr[0] ""
+msgstr[1] ""
 
-#: src/Admin/MigrationScreen.php:117
+#: src/Admin/MigrationScreen.php:122
 #: src/Migration/Screen.php:63
 msgid "Delete now"
 msgstr ""
 
-#: src/Admin/MigrationScreen.php:117
+#: src/Admin/MigrationScreen.php:122
 msgid "Delete the old logs now? It cannot be undone."
 msgstr ""
 
-#: src/Admin/Overview.php:34
-msgid "Every routine shows what it would do, waits for your confirmation and keeps the previous value to be undone."
+#: src/Admin/Overview.php:58
+msgid "Broken links and images"
 msgstr ""
 
 #: src/Admin/Overview.php:58
-msgid "Broken links and images, confirmed on two days"
+msgid "Failed on two different days"
 msgstr ""
 
 #: src/Admin/Overview.php:58
 msgid "Index not built yet"
 msgstr ""
 
-#: src/Admin/Overview.php:59
-msgid "Open tasks in the queue"
+#: src/Admin/Overview.php:72
+msgid "In 30 days"
 msgstr ""
 
-#: src/Admin/Overview.php:60
-#: src/Admin/QuarantineScreen.php:73
+#: src/Admin/Overview.php:73
+msgid "The log is off"
+msgstr ""
+
+#: src/Admin/Overview.php:74
+msgid "Requests not found (404)"
+msgstr ""
+
+#: src/Admin/Overview.php:75
+msgid "Pages opened by AI agents"
+msgstr ""
+
+#: src/Admin/Overview.php:77
+#: src/Admin/QuarantineScreen.php:43
 #: src/Health/SiteHealth.php:170
 msgid "Files in quarantine"
 msgstr ""
 
-#: src/Admin/Overview.php:61
-msgid "Changes that need review"
+#: src/Admin/Overview.php:79
+msgid "Open tasks in the queue"
 msgstr ""
 
-#: src/Admin/Overview.php:75
-msgid "Requests not found (404) in 30 days"
+#: src/Admin/Overview.php:79
+msgid "They go on by themselves"
 msgstr ""
 
-#: src/Admin/Overview.php:76
-msgid "Pages opened by AI agents in 30 days"
+#: src/Admin/Overview.php:79
+msgid "Nothing is running"
 msgstr ""
 
-#: src/Admin/Overview.php:85
-#: src/Admin/Overview.php:86
+#: src/Admin/Overview.php:80
 msgid "Now"
 msgstr ""
 
-#: src/Admin/Overview.php:86
-msgid "Number"
-msgstr ""
-
-#: src/Admin/Overview.php:96
+#: src/Admin/Overview.php:95
 msgid "Posts without featured image, links or alternative text, with CSV."
 msgstr ""
 
-#: src/Admin/Overview.php:97
+#: src/Admin/Overview.php:96
 msgid "Broken links and images of the content, checked in a queue."
 msgstr ""
 
-#: src/Admin/Overview.php:98
+#: src/Admin/Overview.php:97
 msgid "Unused images to the quarantine, file names, unknown files and location of pictures."
 msgstr ""
 
-#: src/Admin/Overview.php:99
+#: src/Admin/Overview.php:98
 msgid "Addresses that visitors asked for and do not exist."
 msgstr ""
 
-#: src/Admin/Overview.php:100
+#: src/Admin/Overview.php:99
 msgid "AI agents that open pages, and people sent by AI sites."
 msgstr ""
 
-#: src/Admin/Overview.php:101
+#: src/Admin/Overview.php:100
 msgid "robots.txt, ads.txt and llms.txt, with versions."
 msgstr ""
 
-#: src/Admin/Overview.php:102
+#: src/Admin/Overview.php:101
 msgid "Pages compared before and after an update, database cleanup and weekly summary."
 msgstr ""
 
-#: src/Admin/Overview.php:103
+#: src/Admin/Overview.php:102
 msgid "What was changed, by whom, and the undo."
 msgstr ""
 
-#: src/Admin/Overview.php:104
+#: src/Admin/Overview.php:103
 msgid "What starts turned off: adjustments of WordPress, images, links and logs."
 msgstr ""
 
-#: src/Admin/Overview.php:107
-msgid "Screens"
+#: src/Admin/Overview.php:109
+msgid "All the areas"
 msgstr ""
 
-#: src/Admin/PlanForm.php:93
+#: src/Admin/PlanForm.php:110
 #: src/Cli/Commands.php:489
 msgid "The plan could not be made."
 msgstr ""
 
-#: src/Admin/PlanForm.php:143
+#: src/Admin/PlanForm.php:160
 msgid "The list was discarded. Nothing was changed."
 msgstr ""
 
 #. translators: 1: changes undone, 2: changes that could not be undone, 3: reason of the first one.
-#: src/Admin/PlanForm.php:165
+#: src/Admin/PlanForm.php:182
 #, php-format
 msgid "Undone: %1$d. Not possible: %2$d. %3$s"
 msgstr ""
 
 #. translators: %d: number of changes.
-#: src/Admin/PlanForm.php:169
+#: src/Admin/PlanForm.php:186
 #, php-format
 msgid "%d change was not undone yet. Use the button again."
 msgid_plural "%d changes were not undone yet. Use the button again."
@@ -1248,7 +1602,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of changes.
-#: src/Admin/PlanForm.php:172
+#: src/Admin/PlanForm.php:189
 #: src/Cli/Commands.php:228
 #, php-format
 msgid "%d change undone."
@@ -1256,216 +1610,257 @@ msgid_plural "%d changes undone."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/PlanForm.php:193
+#: src/Admin/PlanForm.php:212
 #: src/Cli/Commands.php:567
 msgid "Read-only mode until the migration ends."
 msgstr ""
 
-#: src/Admin/PlanForm.php:193
+#: src/Admin/PlanForm.php:212
 msgid "Your account can see this screen, and cannot run this routine."
 msgstr ""
 
-#: src/Admin/PlanForm.php:210
-#: src/Admin/TransferScreen.php:34
-#: src/Modules/Files/FilesScreen.php:167
-msgid "Simulate"
-msgstr ""
-
-#: src/Admin/PlanForm.php:210
-#: src/Admin/TransferScreen.php:34
+#: src/Admin/PlanForm.php:229
+#: src/Admin/TransferScreen.php:35
 msgid "Only lists. Nothing changes before you confirm."
 msgstr ""
 
-#: src/Admin/PlanForm.php:279
+#: src/Admin/PlanForm.php:230
+#: src/Admin/TransferScreen.php:35
+#: src/Admin/Ui.php:188
+#: src/Admin/Welcome.php:98
+#: src/Modules/Files/FilesScreen.php:169
+msgid "Simulate"
+msgstr ""
+
+#. translators: %s: time, like "6 days".
+#: src/Admin/PlanForm.php:258
+#, php-format
+msgid "Last change: %s ago."
+msgstr ""
+
+#. translators: %s: time, like "6 days".
+#: src/Admin/PlanForm.php:258
+msgid "No change in the history."
+msgstr ""
+
+#: src/Admin/PlanForm.php:360
 msgid "Doing what was confirmed"
 msgstr ""
 
-#: src/Admin/PlanForm.php:279
+#: src/Admin/PlanForm.php:360
 msgid "Simulating"
 msgstr ""
 
-#: src/Admin/PlanForm.php:283
+#: src/Admin/PlanForm.php:364
 msgid "Stop here"
 msgstr ""
 
-#: src/Admin/PlanForm.php:283
-#: src/Admin/PlanForm.php:392
+#: src/Admin/PlanForm.php:364
+#: src/Admin/PlanForm.php:499
 msgid "Discard this list"
 msgstr ""
 
-#: src/Admin/PlanForm.php:292
+#: src/Admin/PlanForm.php:373
 msgid "This list is no longer valid. Simulate again."
 msgstr ""
 
 #. translators: 1: items done, 2: items skipped, 3: items with error.
-#: src/Admin/PlanForm.php:313
+#: src/Admin/PlanForm.php:394
 #, php-format
 msgid "Done: %1$d. Skipped because they changed: %2$d. Errors: %3$d."
 msgstr ""
 
-#: src/Admin/PlanForm.php:326
-msgid "Undo this batch"
-msgstr ""
-
-#: src/Admin/PlanForm.php:329
-msgid "See it in the history"
+#: src/Admin/PlanForm.php:406
+msgid "Everything is back in place"
 msgstr ""
 
 #. translators: %d: number of items.
-#: src/Admin/PlanForm.php:346
+#: src/Admin/PlanForm.php:409
+#, php-format
+msgid "%d item done"
+msgid_plural "%d items done"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of changes, 2: date and hour.
+#: src/Admin/PlanForm.php:421
+#, php-format
+msgid "%1$d change is in the history, with the previous value. It can be undone until %2$s."
+msgid_plural "%1$d changes are in the history, with the previous value. They can be undone until %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of changes.
+#: src/Admin/PlanForm.php:425
+#, php-format
+msgid "%d change of this batch was undone."
+msgid_plural "%d changes of this batch were undone."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/PlanForm.php:429
+msgid "Undo this batch"
+msgstr ""
+
+#: src/Admin/PlanForm.php:432
+msgid "See it in the history"
+msgstr ""
+
+#: src/Admin/PlanForm.php:435
+msgid "See the quarantine"
+msgstr ""
+
+#: src/Admin/PlanForm.php:437
+msgid "Back to the routines"
+msgstr ""
+
+#. translators: %d: number of items.
+#: src/Admin/PlanForm.php:486
 #, php-format
 msgid "Simulation: %d item"
 msgid_plural "Simulation: %d items"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %d: number of items.
-#: src/Admin/PlanForm.php:349
-#: src/Cli/Commands.php:495
-#, php-format
-msgid "Left out, because the history has no room to keep them: %d."
-msgstr ""
-
-#: src/Admin/PlanForm.php:352
+#: src/Admin/PlanForm.php:488
 msgid "Nothing to change."
 msgstr ""
 
-#: src/Admin/PlanForm.php:353
+#: src/Admin/PlanForm.php:489
 msgid "Close"
 msgstr ""
 
 #. translators: %s: hour.
-#: src/Admin/PlanForm.php:359
+#: src/Admin/PlanForm.php:497
 #, php-format
 msgid "Nothing was changed yet. Check the list, choose, and confirm until %s."
 msgstr ""
 
-#: src/Admin/PlanForm.php:360
+#: src/Admin/PlanForm.php:498
 msgid "What is uncertain is never selected for you."
 msgstr ""
 
 #. translators: %d: number of items.
-#: src/Admin/PlanForm.php:363
+#: src/Admin/PlanForm.php:504
 #, php-format
 msgid "There are more: one simulation has at most %d items."
 msgstr ""
 
-#: src/Admin/PlanForm.php:377
+#: src/Admin/PlanForm.php:518
 msgid "Whole groups, with the items of every page"
 msgstr ""
 
 #. translators: 1: kind of item, 2: number of items.
-#: src/Admin/PlanForm.php:381
+#: src/Admin/PlanForm.php:522
 #, php-format
 msgid "%1$s: %2$s"
 msgstr ""
 
 #. translators: 1: kind of item, 2: number of items.
-#: src/Admin/PlanForm.php:381
+#: src/Admin/PlanForm.php:522
 msgid "uncertain"
 msgstr ""
 
 #. translators: 1: page, 2: number of pages.
-#: src/Admin/PlanForm.php:385
+#: src/Admin/PlanForm.php:526
 #, php-format
 msgid "Page %1$d of %2$d. In the list below, only the items of this page are chosen one by one, and the choice is lost when the page changes: confirm first."
 msgstr ""
 
-#: src/Admin/PlanForm.php:390
+#: src/Admin/PlanForm.php:532
 msgid "Type the number of selected items to confirm"
 msgstr ""
 
-#: src/Admin/PlanForm.php:391
-#: assets/screens.js:201
+#: src/Admin/PlanForm.php:534
+#: src/Admin/Ui.php:190
+#: src/Admin/Welcome.php:100
+#: assets/screens.js:218
 msgid "Confirm"
 msgstr ""
 
-#: src/Admin/PlanForm.php:405
+#. translators: %d: number of items.
+#: src/Admin/PlanForm.php:546
+#: src/Cli/Commands.php:495
+#, php-format
+msgid "Left out, because the history has no room to keep them: %d."
+msgstr ""
+
+#: src/Admin/PlanForm.php:595
 msgid "Items of the simulation"
 msgstr ""
 
-#: src/Admin/PlanForm.php:405
-#: src/Admin/PlanForm.php:409
+#: src/Admin/PlanForm.php:595
+#: src/Admin/PlanForm.php:599
 msgid "Select"
 msgstr ""
 
-#: src/Admin/PlanForm.php:405
-#: src/Admin/PlanForm.php:416
-#: src/Modules/Maintenance/Screen.php:181
-#: src/Modules/Maintenance/Screen.php:184
+#: src/Admin/PlanForm.php:595
+#: src/Admin/PlanForm.php:606
+#: src/Modules/Maintenance/Screen.php:183
+#: src/Modules/Maintenance/Screen.php:186
 msgid "Before"
 msgstr ""
 
-#: src/Admin/PlanForm.php:405
-#: src/Admin/PlanForm.php:417
-#: src/Modules/Maintenance/Screen.php:181
-#: src/Modules/Maintenance/Screen.php:184
+#: src/Admin/PlanForm.php:595
+#: src/Admin/PlanForm.php:607
+#: src/Modules/Maintenance/Screen.php:183
+#: src/Modules/Maintenance/Screen.php:186
 msgid "After"
 msgstr ""
 
-#: src/Admin/PlanForm.php:405
-#: src/Admin/PlanForm.php:423
+#: src/Admin/PlanForm.php:595
+#: src/Admin/PlanForm.php:613
 msgid "Reason"
 msgstr ""
 
-#: src/Admin/PlanForm.php:413
+#: src/Admin/PlanForm.php:603
 msgid "Difference"
 msgstr ""
 
-#: src/Admin/PlanForm.php:413
-#: src/Modules/Files/FilesScreen.php:257
+#: src/Admin/PlanForm.php:603
+#: src/Modules/Files/FilesScreen.php:253
 msgid "Only line breaks or bytes that are not text are different."
 msgstr ""
 
-#: src/Admin/PlanForm.php:441
-#: src/Admin/Ui.php:108
+#: src/Admin/PlanForm.php:631
+#: src/Admin/Ui.php:320
 msgid "Pages of the list"
 msgstr ""
 
 #. translators: %d: number of the page.
-#: src/Admin/PlanForm.php:444
+#: src/Admin/PlanForm.php:634
 #, php-format
 msgid "Page %d"
 msgstr ""
 
-#. translators: %d: number of days.
-#: src/Admin/QuarantineScreen.php:41
-#, php-format
-msgid "Files taken out of the site stay here for %d day and come back identical, with their image in the library."
-msgid_plural "Files taken out of the site stay here for %d days and come back identical, with their image in the library."
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: number of days.
-#: src/Admin/QuarantineScreen.php:41
-msgid "A file is only deleted after that time and 7 days after a notice in the panel."
+#: src/Admin/QuarantineScreen.php:45
+msgid "The quarantine is empty."
 msgstr ""
 
-#: src/Admin/QuarantineScreen.php:59
-#: src/Cli/Commands.php:262
-msgid "Restore"
+#: src/Admin/QuarantineScreen.php:55
+msgid "What leaves the library stays here until you restore it. A file with a date is only deleted after it, and 7 days after a notice in the panel."
 msgstr ""
 
 #. translators: %d: number of the file.
-#: src/Admin/QuarantineScreen.php:66
+#: src/Admin/QuarantineScreen.php:68
 #, php-format
 msgid "File %d"
 msgstr ""
 
-#: src/Admin/QuarantineScreen.php:73
-msgid "File"
+#. translators: 1: size, 2: date and hour.
+#: src/Admin/QuarantineScreen.php:78
+#, php-format
+msgid "%1$s, kept since %2$s"
 msgstr ""
 
-#: src/Admin/QuarantineScreen.php:73
-msgid "Size"
+#. translators: %s: date and hour.
+#: src/Admin/QuarantineScreen.php:80
+msgid "Until you restore it"
 msgstr ""
 
-#: src/Admin/QuarantineScreen.php:73
-msgid "Since"
-msgstr ""
-
-#: src/Admin/QuarantineScreen.php:73
-msgid "Until"
+#: src/Admin/QuarantineScreen.php:89
+#: src/Cli/Commands.php:262
+msgid "Restore"
 msgstr ""
 
 #: src/Admin/QueueScreen.php:53
@@ -1473,33 +1868,33 @@ msgid "Not yet"
 msgstr ""
 
 #: src/Admin/QueueScreen.php:57
-#: src/Admin/QueueScreen.php:59
+#: src/Admin/QueueScreen.php:58
 msgid "Routines"
 msgstr ""
 
-#: src/Admin/QueueScreen.php:58
+#: src/Admin/QueueScreen.php:57
 msgid "Routines run in WP-Cron, when someone opens the site. A routine that stopped in the middle goes on from where it was."
 msgstr ""
 
-#: src/Admin/QueueScreen.php:59
+#: src/Admin/QueueScreen.php:58
 #: src/Cli/Commands.php:316
 msgid "Routine"
 msgstr ""
 
-#: src/Admin/QueueScreen.php:59
+#: src/Admin/QueueScreen.php:58
 msgid "How often"
 msgstr ""
 
-#: src/Admin/QueueScreen.php:59
+#: src/Admin/QueueScreen.php:58
 msgid "Last time in the queue"
 msgstr ""
 
 #: src/Admin/QueueScreen.php:87
-#: src/Admin/SettingsScreen.php:238
-#: src/Modules/Bots/Screen.php:60
-#: src/Modules/Content/Screen.php:307
+#: src/Admin/SettingsScreen.php:237
+#: src/Modules/Bots/Screen.php:62
+#: src/Modules/Content/Screen.php:310
 #: src/Modules/Legacy/Sitemap/Screen.php:46
-#: src/Modules/Traffic/NotFoundScreen.php:93
+#: src/Modules/Traffic/NotFoundScreen.php:112
 msgid "Save"
 msgstr ""
 
@@ -1517,7 +1912,7 @@ msgid "Task"
 msgstr ""
 
 #: src/Admin/QueueScreen.php:141
-#: src/Admin/Ui.php:257
+#: src/Admin/Ui.php:470
 msgid "Progress"
 msgstr ""
 
@@ -1529,34 +1924,34 @@ msgstr ""
 msgid "Updated"
 msgstr ""
 
-#: src/Admin/QueueScreen.php:169
+#: src/Admin/QueueScreen.php:186
 msgid "Open"
 msgstr ""
 
-#: src/Admin/QueueScreen.php:172
+#: src/Admin/QueueScreen.php:189
 msgid "Continue now"
 msgstr ""
 
-#: src/Admin/QueueScreen.php:173
-#: src/Modules/Maintenance/Screen.php:259
-#: assets/screens.js:200
+#: src/Admin/QueueScreen.php:190
+#: src/Modules/Maintenance/Screen.php:264
+#: assets/screens.js:217
 msgid "Cancel"
 msgstr ""
 
 #: src/Admin/SettingsScreen.php:99
-#: src/Admin/SettingsScreen.php:128
+#: src/Admin/SettingsScreen.php:127
 msgid "WordPress adjustments"
 msgstr ""
 
 #: src/Admin/SettingsScreen.php:101
-#: src/Admin/SettingsScreen.php:167
+#: src/Admin/SettingsScreen.php:166
 #: src/Modules/Content/Audit.php:83
-#: src/Modules/Content/Screen.php:259
+#: src/Modules/Content/Screen.php:262
 msgid "External links"
 msgstr ""
 
 #: src/Admin/SettingsScreen.php:102
-#: src/Admin/SettingsScreen.php:179
+#: src/Admin/SettingsScreen.php:178
 msgid "File rules"
 msgstr ""
 
@@ -1570,83 +1965,248 @@ msgid "History and quarantine"
 msgstr ""
 
 #: src/Admin/SettingsScreen.php:107
-msgid "A change saved here goes to the history and can be undone there."
-msgstr ""
-
-#: src/Admin/SettingsScreen.php:108
 msgid "Groups of options"
 msgstr ""
 
-#: src/Admin/SettingsScreen.php:161
+#: src/Admin/SettingsScreen.php:160
 msgid "Adds attributes to external links in the content shown on the site. The saved content is not changed."
 msgstr ""
 
-#: src/Admin/SettingsScreen.php:177
+#: src/Admin/SettingsScreen.php:176
 msgid "These options change files of the site."
 msgstr ""
 
-#: src/Admin/TransferScreen.php:27
+#: src/Admin/SettingsScreen.php:237
+#: src/Modules/Legacy/Sitemap/Screen.php:46
+msgid "Nothing changes before you save."
+msgstr ""
+
+#: src/Admin/TransferScreen.php:28
 msgid "Export"
 msgstr ""
 
 #: src/Admin/TransferScreen.php:28
-msgid "A JSON file with the options of this screen and the schedule of the routines. It has no history, no logs and no data of people."
+msgid "A JSON file with the options of the plugin and the schedule of the routines. It has no history, no logs and no data of people."
 msgstr ""
 
 #: src/Admin/TransferScreen.php:29
 msgid "Download the settings"
 msgstr ""
 
-#: src/Admin/TransferScreen.php:31
+#: src/Admin/TransferScreen.php:32
 msgid "Import"
 msgstr ""
 
-#: src/Admin/TransferScreen.php:31
+#: src/Admin/TransferScreen.php:32
 msgid "Choose a file exported by this plugin. A file with something unknown is refused whole. Before anything changes, you see what would change."
 msgstr ""
 
-#: src/Admin/TransferScreen.php:34
+#: src/Admin/TransferScreen.php:35
 msgid "Settings file (.json)"
 msgstr ""
 
-#: src/Admin/Ui.php:43
+#: src/Admin/Ui.php:170
+msgid "Pages of this section"
+msgstr ""
+
+#: src/Admin/Ui.php:189
+#: src/Admin/Welcome.php:99
+msgid "Check"
+msgstr ""
+
+#: src/Admin/Ui.php:255
 msgid "Nothing here."
 msgstr ""
 
 #. translators: %s: number.
-#: src/Admin/Ui.php:95
+#: src/Admin/Ui.php:307
 #, php-format
 msgid "Items: %s"
 msgstr ""
 
-#: src/Admin/Ui.php:102
+#: src/Admin/Ui.php:314
 msgid "Previous"
 msgstr ""
 
-#: src/Admin/Ui.php:103
+#: src/Admin/Ui.php:315
 msgid "Next"
 msgstr ""
 
 #. translators: 1: done, 2: total.
-#: src/Admin/Ui.php:256
-#: assets/screens.js:161
+#: src/Admin/Ui.php:469
+#: assets/screens.js:173
 #, php-format,js-format
 msgid "%1$s of %2$s done"
 msgstr ""
 
 #. translators: 1: done, 2: total.
-#: src/Admin/Ui.php:256
+#: src/Admin/Ui.php:469
 msgid "Looking for items"
+msgstr ""
+
+#: src/Admin/Waiting.php:41
+msgid "The migration stopped"
+msgstr ""
+
+#: src/Admin/Waiting.php:41
+msgid "Until it ends, the routines stay in read-only mode."
+msgstr ""
+
+#: src/Admin/Waiting.php:41
+msgid "See the steps"
+msgstr ""
+
+#. translators: %s: number of changes.
+#: src/Admin/Waiting.php:54
+#, php-format
+msgid "%s change needs review"
+msgid_plural "%s changes need review"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of changes.
+#: src/Admin/Waiting.php:54
+msgid "It was interrupted, or the item changed in the meantime. Look at it before deciding."
+msgstr ""
+
+#. translators: %s: number of changes.
+#: src/Admin/Waiting.php:54
+msgid "Review"
+msgstr ""
+
+#. translators: %s: number of addresses.
+#: src/Admin/Waiting.php:60
+#, php-format
+msgid "%s broken address to solve"
+msgid_plural "%s broken addresses to solve"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of addresses.
+#: src/Admin/Waiting.php:60
+msgid "Failed on two different days."
+msgstr ""
+
+#. translators: %s: number of addresses.
+#: src/Admin/Waiting.php:60
+msgid "See the addresses"
+msgstr ""
+
+#. translators: %s: number of adjustments.
+#: src/Admin/Waiting.php:65
+#, php-format
+msgid "%s adjustment turned on by a previous version"
+msgid_plural "%s adjustments turned on by a previous version"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of adjustments.
+#: src/Admin/Waiting.php:65
+msgid "Keep or turn off: nothing changes until you answer."
+msgstr ""
+
+#. translators: %s: number of files.
+#: src/Admin/Waiting.php:70
+#, php-format
+msgid "%s file of the quarantine near the end of its time"
+msgid_plural "%s files of the quarantine near the end of their time"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of files.
+#: src/Admin/Waiting.php:70
+msgid "After it, the file can be deleted. Restore what you want to keep."
+msgstr ""
+
+#. translators: %s: number of files.
+#: src/Admin/Waiting.php:70
+msgid "See the files"
+msgstr ""
+
+#: src/Admin/Waiting.php:105
+msgid "Waiting for you"
+msgstr ""
+
+#: src/Admin/Waiting.php:107
+msgid "Nothing is waiting for you."
+msgstr ""
+
+#: src/Admin/Waiting.php:110
+msgid "What needs a decision, in the order worth solving."
+msgstr ""
+
+#: src/Admin/Welcome.php:98
+msgid "The routine lists what it would do. Nothing changes."
+msgstr ""
+
+#: src/Admin/Welcome.php:99
+msgid "Before, after and the reason of each item. What is uncertain is never selected for you."
+msgstr ""
+
+#: src/Admin/Welcome.php:100
+msgid "You choose the items and type how many they are."
+msgstr ""
+
+#. translators: %d: number of days.
+#: src/Admin/Welcome.php:102
+#, php-format
+msgid "%d day to undo, item by item or the whole batch. What has no way back says so before you confirm."
+msgid_plural "%d days to undo, item by item or the whole batch. What has no way back says so before you confirm."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Welcome.php:104
+msgid "How every routine works"
+msgstr ""
+
+#: src/Admin/Welcome.php:109
+msgid "What do you want to solve first?"
+msgstr ""
+
+#: src/Admin/Welcome.php:112
+msgid "Too many images in the library"
+msgstr ""
+
+#: src/Admin/Welcome.php:112
+msgid "Find the ones that nothing uses."
+msgstr ""
+
+#: src/Admin/Welcome.php:113
+msgid "There are broken links"
+msgstr ""
+
+#: src/Admin/Welcome.php:113
+msgid "Check them in a queue, little by little."
+msgstr ""
+
+#: src/Admin/Welcome.php:114
+msgid "Posts lack images and links"
+msgstr ""
+
+#: src/Admin/Welcome.php:114
+msgid "See the lists of the audit."
+msgstr ""
+
+#: src/Admin/Welcome.php:115
+msgid "I want to know which AI agents come"
+msgstr ""
+
+#: src/Admin/Welcome.php:115
+msgid "Turn on the log, with no personal data."
+msgstr ""
+
+#: src/Admin/Welcome.php:126
+msgid "Skip and go to the overview"
 msgstr ""
 
 #: src/Cli/Commands.php:70
 #: src/Health/SiteHealth.php:146
-#: src/Modules/Files/FilesScreen.php:251
 msgid "Version"
 msgstr ""
 
 #: src/Cli/Commands.php:73
-#: src/Modules/Network/Screen.php:59
+#: src/Modules/Network/Screen.php:66
+#: src/Modules/Network/Screen.php:94
 msgid "Open tasks"
 msgstr ""
 
@@ -1766,7 +2326,7 @@ msgid "Nothing was changed. Use --apply."
 msgstr ""
 
 #: src/Cli/Commands.php:579
-#: src/Modules/Content/Screen.php:169
+#: src/Modules/Content/Screen.php:170
 msgid "Done."
 msgstr ""
 
@@ -1990,7 +2550,7 @@ msgstr ""
 
 #: src/Jobs/Runner.php:118
 #: src/Jobs/Runner.php:178
-#: src/Modules/Maintenance/Screen.php:275
+#: src/Modules/Maintenance/Screen.php:280
 #: src/Rest/JobRoutes.php:173
 msgid "This task does not exist."
 msgstr ""
@@ -2165,144 +2725,144 @@ msgstr ""
 msgid "Number of revisions, items in the trash and expired transients."
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:42
-#: src/Modules/Traffic/NotFoundScreen.php:107
+#: src/Modules/Bots/Screen.php:41
+#: src/Modules/Traffic/NotFoundScreen.php:124
 msgid "The table of this log could not be read or updated. Deactivate and activate the plugin; if it continues, ask the hosting whether the database user can alter tables."
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:55
-#: src/Modules/Traffic/NotFoundScreen.php:88
+#: src/Modules/Bots/Screen.php:58
+#: src/Modules/Traffic/NotFoundScreen.php:108
 msgid "Log"
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:56
+#: src/Modules/Bots/Screen.php:58
 msgid "Counts pages opened by AI agents and by people that arrive from AI sites. Stores the page, the agent or site and how many times per day: no IP address, no query string and no user agent text. Records are deleted after 90 days. Above the limits of pages, the count goes on without the page."
 msgstr ""
 
 #. translators: %s: names of the caches found.
-#: src/Modules/Bots/Screen.php:74
+#: src/Modules/Bots/Screen.php:77
 #, php-format
 msgid "Found in front of WordPress: %s. Pages delivered from cache never reach the plugin, so the numbers below can be lower than the real ones."
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:79
+#: src/Modules/Bots/Screen.php:82
 msgid "Only pages generated by WordPress are counted. A page cache, a CDN or a static copy of the site answers without WordPress, and those visits are not here. Use the server log for a complete count."
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:138
+#: src/Modules/Bots/Screen.php:141
 msgid "Any program can use the name of an agent. Confirmed means that the request came from an address published by the operator. Out of the list can be an imitation or an address newer than the list packaged with this version. Not visible means that a proxy or CDN hides the address of the visitor."
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:140
+#: src/Modules/Bots/Screen.php:143
 msgid "No agent recorded yet."
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:146
+#: src/Modules/Bots/Screen.php:149
 msgid "Agent"
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:146
+#: src/Modules/Bots/Screen.php:149
 msgid "Operator"
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:146
+#: src/Modules/Bots/Screen.php:149
 msgid "Confirmed"
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:146
+#: src/Modules/Bots/Screen.php:149
 msgid "Out of the list"
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:146
+#: src/Modules/Bots/Screen.php:149
 msgid "Address not visible"
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:146
+#: src/Modules/Bots/Screen.php:149
 msgid "No list to check"
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:146
-#: src/Modules/Bots/Screen.php:187
-#: src/Modules/Traffic/NotFoundScreen.php:124
+#: src/Modules/Bots/Screen.php:149
+#: src/Modules/Bots/Screen.php:191
+#: src/Modules/Traffic/NotFoundScreen.php:141
 msgid "30 days"
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:146
-#: src/Modules/Bots/Screen.php:187
-#: src/Modules/Traffic/NotFoundScreen.php:125
+#: src/Modules/Bots/Screen.php:149
+#: src/Modules/Bots/Screen.php:191
+#: src/Modules/Traffic/NotFoundScreen.php:142
 msgid "Total"
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:146
-#: src/Modules/Bots/Screen.php:187
-#: src/Modules/Traffic/NotFoundScreen.php:173
+#: src/Modules/Bots/Screen.php:149
+#: src/Modules/Bots/Screen.php:191
+#: src/Modules/Traffic/NotFoundScreen.php:191
 msgid "Last"
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:148
+#: src/Modules/Bots/Screen.php:151
 msgid "Agents recognized and source of each list of addresses"
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:153
+#: src/Modules/Bots/Screen.php:156
 msgid "list given by code of this site"
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:155
+#: src/Modules/Bots/Screen.php:158
 msgid "No published list: cannot be verified"
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:171
-#: src/Modules/Bots/Screen.php:187
+#: src/Modules/Bots/Screen.php:174
+#: src/Modules/Bots/Screen.php:191
 msgid "People sent by AI sites"
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:172
+#: src/Modules/Bots/Screen.php:175
 msgid "Counted by the exact address of the referring site, or by utm_source when there is no referrer. Browsers and applications that send neither are not counted, and a referrer can be forged."
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:180
+#: src/Modules/Bots/Screen.php:183
 msgid "No visit recorded yet."
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:187
-#: src/Modules/Network/Screen.php:59
+#: src/Modules/Bots/Screen.php:191
+#: src/Modules/Network/Screen.php:66
 msgid "Site"
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:187
-#: src/Modules/Traffic/NotFoundScreen.php:122
+#: src/Modules/Bots/Screen.php:191
+#: src/Modules/Traffic/NotFoundScreen.php:139
 msgid "Today"
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:187
-#: src/Modules/Traffic/NotFoundScreen.php:123
+#: src/Modules/Bots/Screen.php:191
+#: src/Modules/Traffic/NotFoundScreen.php:140
 msgid "7 days"
 msgstr ""
 
-#: src/Modules/Bots/Screen.php:205
+#: src/Modules/Bots/Screen.php:209
 msgid "Records of previous versions"
 msgstr ""
 
 #. translators: %s: number of records.
-#: src/Modules/Bots/Screen.php:208
+#: src/Modules/Bots/Screen.php:212
 #, php-format
 msgid "Records made up to version 2.6.48: %s. They mixed agents and people and are not in the reports. Each one is deleted 90 days after being recorded."
 msgstr ""
 
 #: src/Modules/Content/Audit.php:83
-#: src/Modules/Content/Screen.php:259
-#: src/Modules/Content/Screen.php:316
-#: src/Modules/Maintenance/Screen.php:289
+#: src/Modules/Content/Screen.php:262
+#: src/Modules/Content/Screen.php:319
+#: src/Modules/Maintenance/Screen.php:294
 msgid "Title"
 msgstr ""
 
 #: src/Modules/Content/Audit.php:83
-#: src/Modules/Content/Screen.php:259
+#: src/Modules/Content/Screen.php:262
 msgid "Internal links"
 msgstr ""
 
 #: src/Modules/Content/Audit.php:83
-#: src/Modules/Content/Screen.php:259
+#: src/Modules/Content/Screen.php:262
 msgid "Posts that link to it"
 msgstr ""
 
@@ -2311,18 +2871,18 @@ msgid "In a menu"
 msgstr ""
 
 #: src/Modules/Content/Audit.php:83
-#: src/Modules/Content/Screen.php:259
+#: src/Modules/Content/Screen.php:262
 msgid "Images without alt"
 msgstr ""
 
 #: src/Modules/Content/Audit.php:83
-#: src/Modules/Content/Screen.php:188
-#: src/Modules/Content/Screen.php:259
+#: src/Modules/Content/Screen.php:189
+#: src/Modules/Content/Screen.php:262
 msgid "Links without title"
 msgstr ""
 
 #: src/Modules/Content/Audit.php:83
-#: src/Modules/Content/Screen.php:259
+#: src/Modules/Content/Screen.php:262
 msgid "Titles equal to the text"
 msgstr ""
 
@@ -2336,51 +2896,51 @@ msgstr ""
 msgid "This routine does not exist."
 msgstr ""
 
-#: src/Modules/Content/Screen.php:182
+#: src/Modules/Content/Screen.php:183
 msgid "Without featured image"
 msgstr ""
 
-#: src/Modules/Content/Screen.php:183
+#: src/Modules/Content/Screen.php:184
 msgid "Without internal links"
 msgstr ""
 
-#: src/Modules/Content/Screen.php:184
+#: src/Modules/Content/Screen.php:185
 msgid "Without external links"
 msgstr ""
 
-#: src/Modules/Content/Screen.php:185
+#: src/Modules/Content/Screen.php:186
 msgid "Orphans"
 msgstr ""
 
-#: src/Modules/Content/Screen.php:186
+#: src/Modules/Content/Screen.php:187
 msgid "Images without alt in the text"
 msgstr ""
 
-#: src/Modules/Content/Screen.php:187
+#: src/Modules/Content/Screen.php:188
 msgid "Images of the library without alt"
 msgstr ""
 
-#: src/Modules/Content/Screen.php:189
+#: src/Modules/Content/Screen.php:190
 msgid "Link titles equal to the text"
 msgstr ""
 
-#: src/Modules/Content/Screen.php:204
+#: src/Modules/Content/Screen.php:206
 msgid "Lists of the audit"
 msgstr ""
 
-#: src/Modules/Content/Screen.php:241
+#: src/Modules/Content/Screen.php:244
 msgid "Also what is not published"
 msgstr ""
 
-#: src/Modules/Content/Screen.php:242
+#: src/Modules/Content/Screen.php:245
 msgid "Download CSV"
 msgstr ""
 
-#: src/Modules/Content/Screen.php:253
+#: src/Modules/Content/Screen.php:256
 msgid "(in a menu)"
 msgstr ""
 
-#: src/Modules/Content/Screen.php:295
+#: src/Modules/Content/Screen.php:298
 msgid "The text is saved in the library. The content of the posts is not changed, and an image already inserted keeps the text it has there."
 msgstr ""
 
@@ -2527,129 +3087,137 @@ msgid_plural "%d notices about other plugins or the hosting."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Modules/Files/FilesScreen.php:67
+#: src/Modules/Files/FilesScreen.php:68
 #: src/Operations/FileOperation.php:168
 #: src/Operations/FileOperation.php:188
 msgid "Unknown file."
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:106
+#: src/Modules/Files/FilesScreen.php:107
 msgid "Change being checked"
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:127
+#: src/Modules/Files/FilesScreen.php:124
+msgid "On the server"
+msgstr ""
+
+#: src/Modules/Files/FilesScreen.php:124
+msgid "No file yet"
+msgstr ""
+
+#: src/Modules/Files/FilesScreen.php:129
 #: src/Modules/Files/UploadsHtaccess.php:270
 msgid "This file belongs to the whole installation. Only the network administrator can change it, on the main site."
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:158
+#: src/Modules/Files/FilesScreen.php:160
 msgid "Suggested content, not saved yet. Review it and save."
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:161
+#: src/Modules/Files/FilesScreen.php:163
 msgid "This is the text you typed. It was not saved."
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:168
+#: src/Modules/Files/FilesScreen.php:170
 msgid "Suggest content"
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:170
+#: src/Modules/Files/FilesScreen.php:172
 msgid "Simulate the removal"
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:189
+#: src/Modules/Files/FilesScreen.php:191
 msgid "Previous versions"
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:194
+#: src/Modules/Files/FilesScreen.php:196
 msgid "Simulate the restoration"
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:196
+#: src/Modules/Files/FilesScreen.php:198
 msgid "Compare with the current content:"
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:236
+#: src/Modules/Files/FilesScreen.php:238
 msgid "Comparison"
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:243
+#: src/Modules/Files/FilesScreen.php:245
 msgid "The contents are too large to be compared here."
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:250
-msgid "Current content"
+#: src/Modules/Files/FilesScreen.php:249
+msgid "What would change in the current content, if this version were restored."
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:255
+#: src/Modules/Files/FilesScreen.php:251
 msgid "The version is equal to the current content."
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:274
+#: src/Modules/Files/FilesScreen.php:270
 msgid "Check the content on the server:"
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:304
+#: src/Modules/Files/FilesScreen.php:300
 msgid "There is no robots.txt file: WordPress answers with its own version."
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:304
+#: src/Modules/Files/FilesScreen.php:300
 msgid "The file does not exist yet."
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:307
+#: src/Modules/Files/FilesScreen.php:303
 msgid "This site is in a subfolder. Robots and ad systems only read these files in the root of the domain."
 msgstr ""
 
 #. translators: %s: plugin names
-#: src/Modules/Files/FilesScreen.php:312
+#: src/Modules/Files/FilesScreen.php:308
 #, php-format
 msgid "Another component may also answer for this file: %s. A file saved here usually takes precedence over it."
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:398
+#: src/Modules/Files/FilesScreen.php:394
 msgid "the whole site is blocked for every robot that has no group of its own."
 msgstr ""
 
 #. translators: %d: line number
-#: src/Modules/Files/FilesScreen.php:409
+#: src/Modules/Files/FilesScreen.php:405
 #, php-format
 msgid "line %d does not have the fields of an ads.txt record."
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:416
+#: src/Modules/Files/FilesScreen.php:412
 msgid "the first line should be a title that starts with \"# \"."
 msgstr ""
 
 #. translators: %d: line number
-#: src/Modules/Files/FilesScreen.php:441
+#: src/Modules/Files/FilesScreen.php:437
 #, php-format
 msgid "line %d has no \":\" and is ignored."
 msgstr ""
 
 #. translators: %d: line number
-#: src/Modules/Files/FilesScreen.php:444
+#: src/Modules/Files/FilesScreen.php:440
 #, php-format
 msgid "line %d is a rule before any User-agent and is ignored."
 msgstr ""
 
 #. translators: %d: line number
-#: src/Modules/Files/FilesScreen.php:447
+#: src/Modules/Files/FilesScreen.php:443
 #, php-format
 msgid "line %d needs the complete address of the sitemap."
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:464
+#: src/Modules/Files/FilesScreen.php:460
 msgid "Create or edit the ads.txt file for your website. This file helps advertisers verify authorized digital sellers for your website."
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:467
+#: src/Modules/Files/FilesScreen.php:463
 msgid "Create or edit the robots.txt file for your website. This file tells search engines how to crawl your site."
 msgstr ""
 
-#: src/Modules/Files/FilesScreen.php:469
-msgid "Create or edit the llms.txt file for your website. This file provides information about your site for AI models and language learning systems."
+#: src/Modules/Files/FilesScreen.php:465
+msgid "Create or edit the llms.txt file for your website. This file provides information about your site for AI tools and language models."
 msgstr ""
 
 #: src/Modules/Files/RootFile.php:121
@@ -2877,128 +3445,136 @@ msgid "Compare now"
 msgstr ""
 
 #. translators: %d: number of days.
-#: src/Modules/Maintenance/Screen.php:126
+#: src/Modules/Maintenance/Screen.php:127
 #, php-format
-msgid "Looks for old revisions, what is in the trash and expired transients. Revisions and posts stay in the history for %d days to be undone, so their space is only free after that. Comments and transients have no undo. Make a backup before."
-msgstr ""
+msgid "Looks for old revisions, what is in the trash and expired transients. Revisions and posts stay in the history for %d day to be undone, so their space is only free after that. Comments and transients have no undo. Make a backup before."
+msgid_plural "Looks for old revisions, what is in the trash and expired transients. Revisions and posts stay in the history for %d days to be undone, so their space is only free after that. Comments and transients have no undo. Make a backup before."
+msgstr[0] ""
+msgstr[1] ""
 
-#: src/Modules/Maintenance/Screen.php:138
+#: src/Modules/Maintenance/Screen.php:140
 msgid "Before and after an update"
 msgstr ""
 
-#: src/Modules/Maintenance/Screen.php:139
+#: src/Modules/Maintenance/Screen.php:141
 msgid "Opens up to 60 pages of this site as a visitor would, and keeps status, redirect, title, noindex and canonical. After the update, opens the same pages and shows what changed. Nothing is opened without this button, and no other site is contacted."
 msgstr ""
 
-#: src/Modules/Maintenance/Screen.php:144
+#: src/Modules/Maintenance/Screen.php:146
 msgid "Addresses that cannot be missing, one per line (optional)"
 msgstr ""
 
-#: src/Modules/Maintenance/Screen.php:145
+#: src/Modules/Maintenance/Screen.php:147
 msgid "Save the state before the update"
 msgstr ""
 
 #. translators: 1: number of pages, 2: date.
-#: src/Modules/Maintenance/Screen.php:161
+#: src/Modules/Maintenance/Screen.php:163
 #, php-format
 msgid "%1$d page saved on %2$s."
 msgid_plural "%1$d pages saved on %2$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Modules/Maintenance/Screen.php:163
+#: src/Modules/Maintenance/Screen.php:165
 msgid "Compare with now"
 msgstr ""
 
 #. translators: %d: number of pages.
-#: src/Modules/Maintenance/Screen.php:166
+#: src/Modules/Maintenance/Screen.php:168
 #, php-format
 msgid "%d page came from a cache and may be older than the update. Clear the cache and compare again."
 msgid_plural "%d pages came from a cache and may be older than the update. Clear the cache and compare again."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Modules/Maintenance/Screen.php:169
+#: src/Modules/Maintenance/Screen.php:171
 msgid "Refused, with an error or without an answer. Of these, only the status is compared:"
 msgstr ""
 
 #. translators: 1: date, 2: number of differences.
-#: src/Modules/Maintenance/Screen.php:175
+#: src/Modules/Maintenance/Screen.php:177
 #, php-format
-msgid "Comparison of %1$s: %2$d differences"
-msgstr ""
+msgid "Comparison of %1$s: %2$d difference"
+msgid_plural "Comparison of %1$s: %2$d differences"
+msgstr[0] ""
+msgstr[1] ""
 
-#: src/Modules/Maintenance/Screen.php:181
+#: src/Modules/Maintenance/Screen.php:183
 msgid "Differences"
 msgstr ""
 
-#: src/Modules/Maintenance/Screen.php:184
+#: src/Modules/Maintenance/Screen.php:186
 msgid "Versions"
 msgstr ""
 
-#: src/Modules/Maintenance/Screen.php:184
+#: src/Modules/Maintenance/Screen.php:186
 msgid "What was updated"
 msgstr ""
 
-#: src/Modules/Maintenance/Screen.php:194
+#: src/Modules/Maintenance/Screen.php:196
 msgid "What to look for"
 msgstr ""
 
 #: src/Modules/Maintenance/Screen.php:200
+msgid "Can be undone"
+msgstr ""
+
+#: src/Modules/Maintenance/Screen.php:204
 msgid "Revisions kept by content"
 msgstr ""
 
-#: src/Modules/Maintenance/Screen.php:201
+#: src/Modules/Maintenance/Screen.php:205
 msgid "Only revisions older than (days)"
 msgstr ""
 
-#: src/Modules/Maintenance/Screen.php:202
+#: src/Modules/Maintenance/Screen.php:206
 msgid "Only what has been in the trash for (days)"
 msgstr ""
 
 #. translators: %s: e-mail.
-#: src/Modules/Maintenance/Screen.php:218
+#: src/Modules/Maintenance/Screen.php:221
 #, php-format
 msgid "Once a week, only with counts, to the address of your account (%s). A week with nothing to tell has no message. One click in the message turns it off; some e-mail protections open the links of the messages and may turn it off too."
 msgstr ""
 
-#: src/Modules/Maintenance/Screen.php:219
+#: src/Modules/Maintenance/Screen.php:222
 msgid "It is on for you."
 msgstr ""
 
-#: src/Modules/Maintenance/Screen.php:219
+#: src/Modules/Maintenance/Screen.php:222
 msgid "It is off for you."
 msgstr ""
 
-#: src/Modules/Maintenance/Screen.php:224
+#: src/Modules/Maintenance/Screen.php:228
 msgid "Turn off the summary"
 msgstr ""
 
-#: src/Modules/Maintenance/Screen.php:224
+#: src/Modules/Maintenance/Screen.php:228
 msgid "Turn on the summary"
 msgstr ""
 
-#: src/Modules/Maintenance/Screen.php:236
+#: src/Modules/Maintenance/Screen.php:241
 msgid "The task stopped."
 msgstr ""
 
-#: src/Modules/Maintenance/Screen.php:242
+#: src/Modules/Maintenance/Screen.php:247
 msgid "It continues by itself here, in WP-Cron, or with the button."
 msgstr ""
 
-#: src/Modules/Maintenance/Screen.php:287
+#: src/Modules/Maintenance/Screen.php:292
 msgid "Type of content"
 msgstr ""
 
-#: src/Modules/Maintenance/Screen.php:288
+#: src/Modules/Maintenance/Screen.php:293
 msgid "Redirect"
 msgstr ""
 
-#: src/Modules/Maintenance/Screen.php:290
+#: src/Modules/Maintenance/Screen.php:295
 msgid "Index"
 msgstr ""
 
-#: src/Modules/Maintenance/Screen.php:291
+#: src/Modules/Maintenance/Screen.php:296
 msgid "Canonical"
 msgstr ""
 
@@ -3104,7 +3680,7 @@ msgstr ""
 #: src/Operations/MediaCleanOperation.php:215
 #: src/Operations/MediaRenameOperation.php:187
 #: src/Operations/MediaRenameOperation.php:193
-#: src/Security/Journal.php:358
+#: src/Security/Journal.php:421
 msgid "The change could not be undone."
 msgstr ""
 
@@ -3129,27 +3705,51 @@ msgstr ""
 msgid "The user cannot edit post %d, that mentions the file."
 msgstr ""
 
-#: src/Modules/Media/Screen.php:29
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Modules/Media/Screen.php:32
+#, php-format
+msgid "Clean the media, %1$sone list at a time%2$s"
+msgstr ""
+
+#. translators: %s: number of files.
+#: src/Modules/Media/Screen.php:37
+msgid "They stay there until you restore them"
+msgstr ""
+
+#. translators: %d: number of days.
+#: src/Modules/Media/Screen.php:40
+msgid "Each batch goes to the history"
+msgstr ""
+
+#: src/Modules/Media/Screen.php:42
+msgid "The images you take out go to the quarantine and come back identical. Names, location and files change too, and each routine says what it keeps. The plugin never deletes an attachment."
+msgstr ""
+
+#: src/Modules/Media/Screen.php:52
 #: src/Operations/MediaCleanOperation.php:87
 #: src/Operations/MediaRenameOperation.php:131
 msgid "Only listed."
 msgstr ""
 
-#: src/Modules/Media/Screen.php:31
+#: src/Modules/Media/Screen.php:55
 msgid "Lists images with no reference found in content, fields, options, tables of other plugins and theme files. The ones you choose go to the quarantine and come back identical. The plugin never deletes an attachment."
 msgstr ""
 
-#: src/Modules/Media/Screen.php:32
-msgid "Shows the old and the new name of each file before changing anything. The content of the posts follows, the old addresses redirect, and everything can be undone."
+#: src/Modules/Media/Screen.php:56
+msgid "Shows the old and the new name of each file before changing anything. The content of the posts follows, the old addresses redirect, and each change goes to the history to be undone."
 msgstr ""
 
-#: src/Modules/Media/Screen.php:33
+#: src/Modules/Media/Screen.php:57
 msgid "Lists WebP files and sizes that the library does not know. None starts selected."
 msgstr ""
 
-#: src/Modules/Media/Screen.php:34
-msgid "Erases the place recorded in the pictures, and only it, keeping a copy that can be restored."
-msgstr ""
+#. translators: %d: number of days.
+#: src/Modules/Media/Screen.php:59
+#, php-format
+msgid "Erases the place recorded in the pictures, and only it. A copy of each file is kept for %d day to be restored, and then deleted."
+msgid_plural "Erases the place recorded in the pictures, and only it. A copy of each file is kept for %d days to be restored, and then deleted."
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/Modules/Media/Sources.php:189
 msgid "There are too many files in the themes or in the uploads folder to check all of them."
@@ -3229,16 +3829,24 @@ msgstr ""
 msgid "It is the icon or the logo of the site."
 msgstr ""
 
-#: src/Modules/Network/Screen.php:56
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Modules/Network/Screen.php:59
+#, php-format
+msgid "All the sites %1$sin one screen%2$s"
+msgstr ""
+
+#. translators: %d: number of sites.
+#: src/Modules/Network/Screen.php:61
 msgid "Active in the whole network."
 msgstr ""
 
-#: src/Modules/Network/Screen.php:56
+#. translators: %d: number of sites.
+#: src/Modules/Network/Screen.php:61
 msgid "Active site by site."
 msgstr ""
 
 #. translators: %d: number of sites.
-#: src/Modules/Network/Screen.php:58
+#: src/Modules/Network/Screen.php:61
 #, php-format
 msgid "%d site."
 msgid_plural "%d sites."
@@ -3246,53 +3854,65 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of sites.
-#: src/Modules/Network/Screen.php:58
+#: src/Modules/Network/Screen.php:61
 msgid "Nothing is changed here: each site has its own panel."
 msgstr ""
 
-#: src/Modules/Network/Screen.php:59
+#: src/Modules/Network/Screen.php:65
+#: src/Modules/Network/Screen.php:80
+msgid "Sites of the network"
+msgstr ""
+
+#: src/Modules/Network/Screen.php:66
 msgid "Active"
 msgstr ""
 
-#: src/Modules/Network/Screen.php:59
+#: src/Modules/Network/Screen.php:66
 msgid "Version of the data"
 msgstr ""
 
-#: src/Modules/Network/Screen.php:59
+#: src/Modules/Network/Screen.php:66
+#: src/Modules/Network/Screen.php:95
 msgid "Failed tasks"
 msgstr ""
 
-#: src/Modules/Network/Screen.php:59
+#: src/Modules/Network/Screen.php:66
+#: src/Modules/Network/Screen.php:96
 msgid "For review"
 msgstr ""
 
-#: src/Modules/Network/Screen.php:59
-#: src/Plugin.php:150
+#: src/Modules/Network/Screen.php:66
+#: src/Modules/Network/Screen.php:97
+#: src/Plugin.php:151
 msgid "In quarantine"
 msgstr ""
 
-#: src/Modules/Network/Screen.php:62
+#: src/Modules/Network/Screen.php:69
 msgid "archived, spam or deleted"
 msgstr ""
 
-#: src/Modules/Network/Screen.php:65
+#: src/Modules/Network/Screen.php:72
 msgid "Yes"
 msgstr ""
 
-#: src/Modules/Network/Screen.php:65
+#: src/Modules/Network/Screen.php:72
 msgid "No"
 msgstr ""
 
-#: src/Modules/Network/Screen.php:66
+#: src/Modules/Network/Screen.php:73
 msgid "No data"
 msgstr ""
 
-#: src/Modules/Network/Screen.php:66
+#: src/Modules/Network/Screen.php:73
 msgid "without the tables of the history"
 msgstr ""
 
-#: src/Modules/Network/Screen.php:73
-msgid "Sites of the network"
+#: src/Modules/Network/Screen.php:99
+msgid "Sums"
+msgstr ""
+
+#: src/Modules/Network/Screen.php:113
+msgid "In the sites of this page"
 msgstr ""
 
 #: src/Modules/Traffic/Converter.php:36
@@ -3312,97 +3932,113 @@ msgstr ""
 msgid "The daily totals could not be written. Nothing was converted in this step."
 msgstr ""
 
-#: src/Modules/Traffic/NotFoundScreen.php:51
+#: src/Modules/Traffic/NotFoundScreen.php:52
 msgid "Mark the confirmation to delete every record."
 msgstr ""
 
-#: src/Modules/Traffic/NotFoundScreen.php:54
+#: src/Modules/Traffic/NotFoundScreen.php:55
 #: src/Rest/TrafficRoutes.php:157
 msgid "The records could not be deleted."
 msgstr ""
 
-#: src/Modules/Traffic/NotFoundScreen.php:54
+#: src/Modules/Traffic/NotFoundScreen.php:55
 msgid "Records deleted."
 msgstr ""
 
-#: src/Modules/Traffic/NotFoundScreen.php:56
+#: src/Modules/Traffic/NotFoundScreen.php:57
 msgid "Choose an address."
 msgstr ""
 
 #. translators: %d: number of rows.
-#: src/Modules/Traffic/NotFoundScreen.php:77
+#: src/Modules/Traffic/NotFoundScreen.php:78
 #, php-format
 msgid "%d row deleted"
 msgid_plural "%d rows deleted"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Modules/Traffic/NotFoundScreen.php:89
+#: src/Modules/Traffic/NotFoundScreen.php:90
+msgid "Requests per day"
+msgstr ""
+
+#: src/Modules/Traffic/NotFoundScreen.php:90
+msgid "The last 14 days, today at the end."
+msgstr ""
+
+#: src/Modules/Traffic/NotFoundScreen.php:91
+msgid "Requests not found"
+msgstr ""
+
+#: src/Modules/Traffic/NotFoundScreen.php:108
 msgid "Counts the addresses that do not exist, by day. Stores only the path and the number of times: no IP address, browser, referring page or query string, and parts that look like an e-mail, a phone or document number or a key are hidden. Records are deleted after 90 days. Above the limits of addresses, the count goes to \"Other addresses\"."
 msgstr ""
 
-#: src/Modules/Traffic/NotFoundScreen.php:127
+#: src/Modules/Traffic/NotFoundScreen.php:144
 msgid "Requests"
 msgstr ""
 
 #. translators: %s: number of records.
-#: src/Modules/Traffic/NotFoundScreen.php:135
+#: src/Modules/Traffic/NotFoundScreen.php:153
 #, php-format
 msgid "Records of previous versions not added to these totals yet: %s."
 msgstr ""
 
-#: src/Modules/Traffic/NotFoundScreen.php:153
+#: src/Modules/Traffic/NotFoundScreen.php:171
 msgid "Addresses"
 msgstr ""
 
+#: src/Modules/Traffic/NotFoundScreen.php:171
+msgid "Deleting a record has no way back."
+msgstr ""
+
 #. translators: %d: number of days.
-#: src/Modules/Traffic/NotFoundScreen.php:159
+#: src/Modules/Traffic/NotFoundScreen.php:177
 #, php-format
 msgid "%d day"
 msgid_plural "%d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Modules/Traffic/NotFoundScreen.php:163
+#: src/Modules/Traffic/NotFoundScreen.php:181
 msgid "Period"
 msgstr ""
 
-#: src/Modules/Traffic/NotFoundScreen.php:166
+#: src/Modules/Traffic/NotFoundScreen.php:184
 msgid "Other addresses"
 msgstr ""
 
 #. translators: %s: address.
-#: src/Modules/Traffic/NotFoundScreen.php:169
+#: src/Modules/Traffic/NotFoundScreen.php:187
 #, php-format
 msgid "Delete the records of %s? It cannot be undone."
 msgstr ""
 
-#: src/Modules/Traffic/NotFoundScreen.php:170
+#: src/Modules/Traffic/NotFoundScreen.php:188
 msgid "Delete"
 msgstr ""
 
-#: src/Modules/Traffic/NotFoundScreen.php:173
+#: src/Modules/Traffic/NotFoundScreen.php:191
 msgid "Addresses not found"
 msgstr ""
 
-#: src/Modules/Traffic/NotFoundScreen.php:173
+#: src/Modules/Traffic/NotFoundScreen.php:191
 msgid "Times"
 msgstr ""
 
-#: src/Modules/Traffic/NotFoundScreen.php:173
+#: src/Modules/Traffic/NotFoundScreen.php:191
 msgid "Days"
 msgstr ""
 
-#: src/Modules/Traffic/NotFoundScreen.php:173
+#: src/Modules/Traffic/NotFoundScreen.php:191
 msgid "First"
 msgstr ""
 
-#: src/Modules/Traffic/NotFoundScreen.php:184
-#: src/Modules/Traffic/NotFoundScreen.php:187
+#: src/Modules/Traffic/NotFoundScreen.php:202
+#: src/Modules/Traffic/NotFoundScreen.php:205
 msgid "Clear all logs"
 msgstr ""
 
-#: src/Modules/Traffic/NotFoundScreen.php:186
+#: src/Modules/Traffic/NotFoundScreen.php:204
 msgid "Delete every 404 record, also the ones of previous versions. It cannot be undone."
 msgstr ""
 
@@ -3482,9 +4118,9 @@ msgid "It was not deleted: it changed, or another plugin refused."
 msgstr ""
 
 #: src/Operations/DatabaseOperation.php:247
-#: src/Security/Journal.php:199
-#: src/Security/Journal.php:205
-#: src/Security/Journal.php:213
+#: src/Security/Journal.php:262
+#: src/Security/Journal.php:268
+#: src/Security/Journal.php:276
 msgid "This entry cannot be undone."
 msgstr ""
 
@@ -3727,31 +4363,29 @@ msgstr ""
 msgid "When, in UTC."
 msgstr ""
 
-#: src/Rest/HistoryRoutes.php:98
+#: src/Rest/HistoryRoutes.php:54
+msgid "Only the entries that can be undone."
+msgstr ""
+
+#: src/Rest/HistoryRoutes.php:104
 msgid "Entries undone."
 msgstr ""
 
-#: src/Rest/HistoryRoutes.php:99
+#: src/Rest/HistoryRoutes.php:105
 msgid "Entries that could not be undone, and why."
 msgstr ""
 
-#: src/Rest/HistoryRoutes.php:100
+#: src/Rest/HistoryRoutes.php:106
 msgid "Entries for the next call."
 msgstr ""
 
-#: src/Rest/HistoryRoutes.php:125
+#: src/Rest/HistoryRoutes.php:131
 msgid "Whether the file is back."
 msgstr ""
 
-#: src/Rest/HistoryRoutes.php:158
-#: src/Security/Journal.php:194
+#: src/Rest/HistoryRoutes.php:165
+#: src/Security/Journal.php:257
 msgid "This entry does not exist."
-msgstr ""
-
-#: src/Rest/HistoryRoutes.php:226
-#: src/Security/Quarantine.php:157
-#: src/Security/Quarantine.php:236
-msgid "This file is not in the quarantine."
 msgstr ""
 
 #: src/Rest/JobRoutes.php:31
@@ -3844,7 +4478,7 @@ msgid "Operation."
 msgstr ""
 
 #: src/Rest/PlanRoutes.php:35
-msgid "Summary, asked in the confirmation."
+msgid "Checksum, asked in the confirmation."
 msgstr ""
 
 #: src/Rest/PlanRoutes.php:36
@@ -3966,11 +4600,11 @@ msgstr ""
 msgid "The history could not be written. Nothing was changed."
 msgstr ""
 
-#: src/Security/Journal.php:208
+#: src/Security/Journal.php:271
 msgid "The time to undo this entry is over."
 msgstr ""
 
-#: src/Security/Journal.php:349
+#: src/Security/Journal.php:412
 msgid "It was changed again after this entry. Nothing was undone."
 msgstr ""
 
@@ -4077,6 +4711,7 @@ msgstr ""
 
 #: src/Security/Quarantine.php:167
 #: src/Security/Quarantine.php:244
+#: src/Security/Quarantine.php:276
 msgid "The file in the quarantine is missing or was altered."
 msgstr ""
 
@@ -4088,23 +4723,23 @@ msgstr ""
 msgid "This file is already being restored."
 msgstr ""
 
-#: src/Security/Quarantine.php:479
+#: src/Security/Quarantine.php:500
 msgid "There is no quarantine."
 msgstr ""
 
-#: src/Security/Quarantine.php:483
+#: src/Security/Quarantine.php:504
 msgid "The quarantine folder could not be created. Nothing was changed."
 msgstr ""
 
-#: src/Security/Quarantine.php:488
+#: src/Security/Quarantine.php:509
 msgid "The quarantine folder is missing."
 msgstr ""
 
-#: src/Security/Quarantine.php:493
+#: src/Security/Quarantine.php:514
 msgid "This server does not let the plugin move files. Nothing was changed."
 msgstr ""
 
-#: src/Security/Quarantine.php:497
+#: src/Security/Quarantine.php:518
 msgid "The quarantine folder could not be protected. Nothing was changed."
 msgstr ""
 
@@ -4174,10 +4809,10 @@ msgstr ""
 msgid "All but the uncertain"
 msgstr ""
 
-#: assets/screens.js:152
+#: assets/screens.js:164
 msgid "Finished."
 msgstr ""
 
-#: assets/screens.js:170
+#: assets/screens.js:188
 msgid "The connection failed. The task goes on in the queue; use the button to continue now."
 msgstr ""

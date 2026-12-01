@@ -87,6 +87,7 @@ class Report {
 			'off'        => (bool) ( (int) $site->deleted || (int) $site->archived || (int) $site->spam ),
 			'active'     => $wide || ( is_array( $active ) && in_array( $plugin, $active, true ) ),
 			'version'    => $read( 'faciro_db_version' ),
+			'read'       => (bool) $options, // The address of the site is always there.
 			'tables'     => '' !== $read( 'faciro_schema' ),
 			'open'       => null,
 			'failed'     => null,

@@ -137,6 +137,12 @@
 		var bar = box.querySelector( 'progress' );
 		var text = box.querySelector( '.fr-progress-text' );
 		var errors = 0;
+		var waits = 0;
+
+		function say( message ) {
+			text.textContent = message;
+			wp.a11y.speak( message, 'assertive' );
+		}
 
 		function number( value ) {
 			return Number( value ).toLocaleString( document.documentElement.lang || undefined );
@@ -148,6 +154,12 @@
 				var done = counts ? counts.done : job.done;
 				var total = counts ? counts.selected : job.total;
 				errors = 0;
+				// Whoever is first in the queue may take long: after some answers without starting, it is left to it.
+				waits = 'pending' === job.status ? waits + 1 : 0;
+				if ( waits > 20 ) {
+					say( box.getAttribute( 'data-fr-wait' ) );
+					return;
+				}
 				if ( 'pending' !== job.status && 'running' !== job.status ) {
 					wp.a11y.speak( __( 'Finished.', 'facilitated-routines' ) );
 					window.location.reload();
@@ -160,15 +172,20 @@
 					/* translators: 1: done, 2: total. */
 					text.textContent = sprintf( __( '%1$s of %2$s done', 'facilitated-routines' ), number( done ), number( total ) );
 				}
-				window.setTimeout( step, 500 );
-			} ).catch( function () {
+				window.setTimeout( step, 500 + 250 * waits );
+			} ).catch( function ( error ) {
+				var status = error && error.data && error.data.status;
+				// Without permission, or without a login, asking again does not help: the server says why.
+				if ( ( 401 === status || 403 === status ) && error.message ) {
+					say( error.message );
+					return;
+				}
 				errors++;
 				if ( errors < 3 ) {
 					window.setTimeout( step, 4000 );
 					return;
 				}
-				text.textContent = __( 'The connection failed. The task goes on in the queue; use the button to continue now.', 'facilitated-routines' );
-				wp.a11y.speak( text.textContent, 'assertive' );
+				say( __( 'The connection failed. The task goes on in the queue; use the button to continue now.', 'facilitated-routines' ) );
 			} );
 		}
 

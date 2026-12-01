@@ -1,6 +1,6 @@
 # What the plugin never does
 
-Limits of version 2.7.0. A change in any of them is announced in the changelog.
+Limits of version 2.8.0. A change in any of them is announced in the changelog.
 
 ## Content and media
 
