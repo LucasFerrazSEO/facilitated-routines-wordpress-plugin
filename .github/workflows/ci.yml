@@ -1,0 +1,188 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+    outputs:
+      sha256:
+        description: SHA-256 of facilitated-routines.zip
+        value: ${{ jobs.package.outputs.sha256 }}
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  metadata:
+    name: Version and readme
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: none
+      - name: Compare header, constants, readme and changelog
+        run: php .github/scripts/check-metadata.php
+      - name: Check the license
+        run: grep -q 'GNU GENERAL PUBLIC LICENSE' LICENSE
+      # Only when the publication workflow, started from a tag, calls this one.
+      - name: Compare with the tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          TAG: ${{ github.ref_name }}
+        run: php .github/scripts/check-metadata.php . "$TAG"
+
+  lint:
+    name: PHP ${{ matrix.php }} syntax and tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+      - name: Check the syntax of every PHP file
+        run: |
+          set -euo pipefail
+          php -v
+          total=0
+          failed=0
+          while IFS= read -r -d '' file; do
+            total=$((total + 1))
+            out="$(php -d error_reporting=-1 -d display_errors=1 -l "$file" 2>&1)" || { failed=1; echo "$out"; continue; }
+            # A deprecation found by the compiler also fails.
+            if grep -Eq '^(PHP )?(Deprecated|Warning|Notice):' <<< "$out"; then failed=1; echo "$out"; fi
+          done < <(git ls-files -z '*.php')
+          echo "files: $total"
+          test "$total" -gt 0
+          exit "$failed"
+      - name: Run the tests
+        run: php tests/run.php
+
+  javascript:
+    name: JavaScript
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the syntax of every script
+        run: |
+          set -euo pipefail
+          total=0
+          while IFS= read -r -d '' file; do
+            total=$((total + 1))
+            node --check "$file"
+          done < <(git ls-files -z '*.js')
+          echo "files: $total"
+          test "$total" -gt 0
+      - name: Look for ways to write HTML or run text as code
+        run: |
+          set -euo pipefail
+          if git ls-files -z '*.js' | xargs -0 grep -nE 'innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(|new Function|\.html\('; then
+            echo "::error::Use textContent and DOM methods"; exit 1
+          fi
+
+  standards:
+    name: PHPCS and PHPStan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+      - name: Install the tools of composer.lock
+        run: |
+          composer validate --strict --no-check-publish
+          composer install --no-interaction --no-progress --prefer-dist
+      - name: PHPCS, every file
+        run: vendor/bin/phpcs
+      - name: PHPCS, WordPress standard in src
+        if: ${{ !cancelled() }}
+        run: vendor/bin/phpcs --standard=phpcs-src.xml.dist
+      - name: PHPStan
+        if: ${{ !cancelled() }}
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
+  package:
+    name: Package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      sha256: ${{ steps.build.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the zip
+        id: build
+        run: |
+          set -euo pipefail
+          bash .github/scripts/build-zip.sh HEAD dist
+          echo "sha256=$(cut -d' ' -f1 dist/facilitated-routines.zip.sha256)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: |
+            dist/facilitated-routines.zip
+            dist/facilitated-routines.zip.sha256
+          if-no-files-found: error
+          retention-days: 14
+
+  plugin-check:
+    name: Plugin Check
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+      - name: Open the zip
+        run: |
+          set -euo pipefail
+          sha256sum --check facilitated-routines.zip.sha256
+          unzip -q facilitated-routines.zip
+      - uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
+        with:
+          build-dir: ./facilitated-routines
+          slug: facilitated-routines

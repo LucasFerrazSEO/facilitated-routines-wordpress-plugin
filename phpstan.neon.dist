@@ -1,0 +1,31 @@
+includes:
+	- vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+	level: 6
+	phpVersion:
+		min: 70400
+		max: 80500
+	# Hooks and filters can return anything, so the types of PHPDoc are checked again at run time.
+	treatPhpDocTypesAsCertain: false
+	paths:
+		- src
+	# Read for their function names, not analysed.
+	scanFiles:
+		- facilitated-routines.php
+	scanDirectories:
+		- includes
+	dynamicConstantNames:
+		- FACIRO_VERSION
+	bootstrapFiles:
+		- .github/phpstan-bootstrap.php
+	ignoreErrors:
+		# An exit stays after the functions that end the request, as a second barrier.
+		-
+			identifier: deadCode.unreachable
+			path: src/*
+		# WordPress accepts the name of the tag as text; the stubs only list the array.
+		-
+			message: '#^Parameter \#1 \$query of method WP_HTML_Tag_Processor::next_tag\(\) expects array.+ given\.$#'
+			identifier: argument.type
+			path: src/*

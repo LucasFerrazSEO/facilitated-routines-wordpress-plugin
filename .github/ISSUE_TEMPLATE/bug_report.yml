@@ -1,0 +1,66 @@
+name: Bug report
+description: Something in the plugin does not work as described.
+title: 'Bug: '
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Vulnerabilities do not go here: see SECURITY.md. English, Portuguese and Spanish are welcome.
+        Remove passwords, e-mail addresses, IP addresses and private URLs before sending.
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin version
+      placeholder: '2.6.48'
+    validations:
+      required: true
+  - type: input
+    id: wordpress
+    attributes:
+      label: WordPress version
+      description: Say also if it is a multisite network.
+    validations:
+      required: true
+  - type: input
+    id: php
+    attributes:
+      label: PHP version and web server
+      placeholder: PHP 8.3, Apache
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the screen...
+        2. Click...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Error messages
+      description: From debug.log or from the browser console, if there are any.
+      render: text
+  - type: textarea
+    id: others
+    attributes:
+      label: Theme and other active plugins
+      description: Mainly SEO, cache and security plugins.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before sending
+      options:
+        - label: I looked for an open issue about the same problem.
+          required: true
+        - label: This is not a vulnerability.
+          required: true

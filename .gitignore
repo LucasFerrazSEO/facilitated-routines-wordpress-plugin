@@ -1,0 +1,7 @@
+/vendor/
+/node_modules/
+/dist/
+/phpcs.xml
+/phpstan.neon
+.DS_Store
+Thumbs.db

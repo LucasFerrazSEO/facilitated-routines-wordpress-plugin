@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<ruleset name="Facilitated Routines">
+	<description>Rules for every file: compatibility, security, database and translation.</description>
+
+	<file>.</file>
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg name="parallel" value="4"/>
+	<arg value="sp"/>
+
+	<exclude-pattern>/\.github/</exclude-pattern>
+	<exclude-pattern>/vendor/</exclude-pattern>
+	<exclude-pattern>/node_modules/</exclude-pattern>
+	<exclude-pattern>/dist/</exclude-pattern>
+	<exclude-pattern>/tests/</exclude-pattern>
+
+	<config name="minimum_wp_version" value="6.9"/>
+	<config name="testVersion" value="7.4-"/>
+
+	<rule ref="PHPCompatibilityWP"/>
+	<rule ref="WordPress.Security"/>
+	<rule ref="WordPress.DB.PreparedSQL"/>
+	<rule ref="WordPress.DB.PreparedSQLPlaceholders"/>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="facilitated-routines"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

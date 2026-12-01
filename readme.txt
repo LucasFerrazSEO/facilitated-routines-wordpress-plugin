@@ -1,60 +1,252 @@
-=== Facilitated Routines ===
+=== Facilitated Routines - Safe Site Maintenance ===
 Contributors: lucasferrazseo
-Tags: seo, sitemap, image, broken links, 404
-Requires at least: 6.8
+Tags: broken links, unused images, 404, llms.txt, image seo
+Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.6.48
+Stable tag: 2.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Technical SEO routines, sitemaps, broken link and image checks, unused media report, 404 log and WordPress adjustments.
+Find broken links and unused images, log 404 errors and AI bots, and edit robots.txt and llms.txt. Bulk changes are simulated first, with undo.
 
 == Description ==
 
-Facilitated Routines brings together routines for sites that publish a lot of content. On a new installation every option starts turned off: check only what you need.
+**Facilitated Routines is a free WordPress plugin for site maintenance and technical SEO.** It finds broken links and broken images, lists unused images in the media library, renames featured images in bulk, logs 404 errors and AI bots, audits content and edits robots.txt, ads.txt and llms.txt.
 
-* Adds missing alt and title to images and rel and target to external links in the rendered content.
-* Lists external links that answer with a 404 error and lets you remove the link, one by one, keeping its text.
-* Lists broken images and lets you remove them post by post.
-* Lists images with no reference found in content, custom fields, widgets or settings. Nothing is deleted, and images that may be in use are left out.
-* Lists posts without featured image, with the edit link.
-* Lists pages without internal or external links.
-* Optionally renames the featured image file to the post slug and fills its title, description and caption. Only images that the user saving the post can edit and that are not used anywhere else are changed; a file shown in the post content is not renamed.
-* Optionally creates WebP files next to JPG and PNG images. The plugin does not replace the images shown on the pages.
-* Sitemaps for posts, pages, public custom post types, taxonomies, authors and recent posts.
-* Editors for robots.txt, ads.txt and llms.txt.
-* 404 log and log of visits whose referrer or user agent mentions an AI service.
-* WordPress adjustments with checkboxes: hide version, disable heartbeat, embeds, shortlink, dashicons on front, XML-RPC, global styles, emojis and more.
-* Security tab to write .htaccess in uploads, wp-content and wp-includes and remove the default readme.
+What sets it apart is the way it changes things. Every routine that changes content, media or the database follows the same four steps:
+
+1. **Simulate.** The plugin lists what it would do. Nothing changes.
+2. **Check.** Each item shows the value before, the value after and the reason. What is uncertain never starts selected.
+3. **Confirm.** You type the number of selected items. A list older than 30 minutes has to be made again.
+4. **Undo.** The history keeps who did it, when and the previous value, for 30 days (from 7 to 365, as you choose).
+
+The few actions that cannot be undone say so before you confirm. On a new installation every option starts turned off. There is no account, no license key, no paid version and no usage tracking.
+
+= Broken link and broken image checker =
+
+* Links and images of the content are checked in a queue, each address once and with a limit by domain.
+* An address is only listed as broken after failing on two different days. Answers that are not conclusive go to a separate list.
+* Removing a broken link keeps its text. Removing a broken image asks its address again first.
+* Broken featured images are listed and removed from their posts.
+
+= Find unused images in the media library =
+
+* An index of content, fields, options, tables of other plugins and theme files shows the images with no reference found.
+* The images you choose go to a quarantine and come back identical. The plugin never deletes an attachment.
+* The search was tested with WooCommerce, Elementor and Advanced Custom Fields.
+* WebP files and sizes that the library does not know are listed first, with nothing selected.
+
+= Bulk rename images, alternative text and GPS data =
+
+* Featured images take the slug of the post, with the old and the new names listed first. The content follows and the old addresses redirect (301).
+* Images without alternative text are listed, and the text is saved in the media library, with undo.
+* Empty title, description and caption are filled from the published post (optional).
+* GPS location is erased from JPEG, WebP and PNG images without compressing them again, with a copy that can be restored.
+
+= 404 error log =
+
+* Addresses that visitors ask for and do not exist, with the total by day (optional).
+* No IP address, browser, referring page or query string is kept.
+
+= AI bot log and visits from AI sites =
+
+* Two separate reports (optional): AI agents that open your pages and people sent by AI sites.
+* The plugin knows 26 agents by exact name, among them GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Applebot, Amazonbot, CCBot and meta-externalagent. An agent is checked against the addresses published by its operator, when there is a list.
+* Visits are recognized from ChatGPT, Gemini, Claude, Copilot, Perplexity and other AI sites.
+
+= robots.txt, ads.txt and llms.txt editor =
+
+* Edit the three files in the panel, with versions, comparison and restoration.
+* The llms.txt editor suggests a draft made from your published content.
+
+= Content audit for technical SEO =
+
+* Posts without featured image, without internal links or without external links, and posts that no other post links to.
+* Images without alternative text, and link titles missing or equal to the text.
+* Export of the lists in CSV.
+
+= Database cleanup and checks around updates =
+
+* Old revisions, posts and comments in the trash and expired transients, listed before anything is deleted.
+* Status, redirect, title, noindex and canonical of up to 60 pages, compared before and after an update, when you ask.
+* Option to deny PHP files in the uploads folder (Apache and LiteSpeed, with the lines for Nginx).
+
+= Panel, history and automation =
+
+* Overview with what is waiting for an answer.
+* History of changes with the user, the date and the previous value, and undo by item or by batch.
+* Quarantine screen, with restoration of each file.
+* Queue that goes on from where it stopped, and schedule by routine (off, every day or every week).
+* Import and export of the settings in JSON. The import is also simulated first.
+* Weekly summary by e-mail, off until each administrator turns it on, with an unsubscribe link.
+* Network panel for the super administrators of a multisite.
+* Interface in English, Portuguese and Spanish, usable by keyboard and without JavaScript.
+* Tests and information in Site Health, and detection of other SEO, cache and CDN tools, without requests.
+* Part of the export and erasure of personal data of WordPress.
+* Migration from 2.6 in steps, with a report and a way back.
+
+= WordPress adjustments, one checkbox each =
+
+* Hide the WordPress version, and remove ver= from CSS and JS addresses on the public pages.
+* Remove the emoji scripts, the global styles, the shortlink, the RSD link, the X-Pingback header and other links of the header.
+* Disable XML-RPC, embeds, and Heartbeat and Dashicons on the public pages.
+* Block RSS and Atom feeds (410).
+* Hide login errors, and hide the admin bar on the public pages, except for the roles you choose.
+* Block the multisite signup page.
+* Disable the sitemap cache of Rank Math, on sites that use it.
+* Remove the readme.html file of WordPress, and block PHP files in the uploads folder.
+* Add noreferrer, noopener, external or nofollow to external links, and open them in a new tab. This is done when the page is shown: the saved content does not change.
+
+= Sitemap =
+
+* Only for sites that already used the sitemaps of this plugin: posts, pages, terms, authors, images and news, with real dates, and without what has a password or is marked as noindex. They leave in version 4.0. New installations use the sitemap of WordPress.
+
+= For developers =
+
+* REST API (facilitated-routines/v1) for settings, plans, history, quarantine, queue, content audit, links, traffic, files and updates.
+* WP-CLI (wp faciro): status, settings, plan, history, quarantine, jobs, audit, links, traffic, files, updates and migration. Commands only simulate unless you pass --apply.
+* Read-only abilities for assistants, through the Abilities API of WordPress.
+* Hooks to add operations, tasks, places where images may be in use, AI agents and lines of the summary, and to change the limits of the checks and logs.
+* Three capabilities (faciro_view, faciro_run and faciro_manage), besides the permission on each object.
+
+= Who it is for =
+
+* Editors and agencies that look after sites with many posts and images.
+* Site owners who want to see each change before it happens.
+* Multisite networks, WooCommerce stores and blogs that need a record of who changed what.
+
+= What it does not do =
+
+* It does not write titles, meta descriptions or schema, and it does not promise positions in search engines or in AI answers. It works next to your SEO plugin.
+* It does not block AI bots by itself. The robots.txt editor is where you write your rules.
+* It does not put the site in maintenance mode.
+* It does not optimize or compress images.
+
+The code, the documentation for developers and the migration guide are on [GitHub](https://github.com/LucasFerrazSEO/facilitated-routines-wordpress-plugin). The author is [Lucas Ferraz](https://lucasferraz.com), an SEO and Generative Engine Optimization specialist.
 
 == Installation ==
 
-1. Upload the plugin folder to /wp-content/plugins/ or install through the panel.
-1. Activate in Plugins.
-1. Open Facilitated Routines in the admin menu to configure.
+1. In the panel, open Plugins > Add New and search for "Facilitated Routines", or upload the folder to /wp-content/plugins/.
+1. Activate the plugin.
+1. Open Facilitated Routines in the menu. The Overview shows what can be run, and Settings has the options.
+
+Before updating from a 2.6 version, make a backup, as before any update.
 
 == Frequently Asked Questions ==
 
-= Do routines have progress bar? =
-Yes. Long operations use paginated AJAX with counters to avoid timeout.
+= How do I find unused images in WordPress? =
+Open Facilitated Routines > Media and start the simulation of unused media. The plugin looks for each image in content, fields, options, tables of other plugins and theme files, and lists those with no reference found. You check the list, confirm the number of items, and the chosen images go to a quarantine. Nothing is deleted.
 
-= Can I disable specific features? =
-Yes. The WordPress adjustments, image options, sitemaps and logs have checkboxes. The reports run only when you click them.
+= How do I check for broken links in WordPress? =
+Open Facilitated Routines > Content > Links and images and start the check, or schedule it. Addresses are checked in a queue, from your own server. A link is only listed as broken after failing on two different days, which keeps a temporary failure out of the list.
 
-= Does the plugin alter existing .htaccess rules? =
-No. We only write files marked with the plugin signature and do not overwrite third-party rules.
+= How do I rename many images without breaking the site? =
+Open Facilitated Routines > Media > Rename featured images and simulate. The plugin shows the old and the new name of each featured image. After you confirm, the content is updated, the old addresses redirect (301) and the batch can be undone.
 
-= What data do the logs store? =
-The 404 log and the AI visits log store URL, referrer, user agent and date. They do not store IP addresses, do not look up the visitor's country and send nothing to third parties. Rows are deleted after 90 days and each log keeps at most 5,000 rows. IP addresses and countries recorded in the 404 log by versions up to 2.6.47 are no longer shown and are deleted with their rows.
+= How do I know which AI bots visit my WordPress site? =
+Turn on the AI log in Settings and open Facilitated Routines > Traffic > AI agents. The report shows the pages opened by agents such as GPTBot, ClaudeBot and PerplexityBot, and says whether the request came from an address published by the operator. Another report shows people sent by AI sites. Pages served by a full page cache may not reach the plugin.
+
+= How do I edit llms.txt in WordPress? =
+Open Facilitated Routines > Files. There is an editor for llms.txt, with a suggested draft made from your published content, previous versions and restoration. robots.txt and ads.txt have the same editor.
+
+= Is Facilitated Routines free? =
+Yes. It is free software under the GPL, with no paid version, account or license key.
+
+= Can I undo what a routine did? =
+Yes, for 30 days, or for the time you choose from 7 to 365 days. The button is on the screen of the routine and in the History. Comments and expired transients deleted by the database cleanup, and deleted log records, have no undo. The screen says so before.
+
+= Does the plugin delete images? =
+No. Unused images go to a quarantine, with their record in the library, and stay there until you restore them. Only the copies made when the location is erased expire. Deleting the plugin puts the files back.
+
+= How sure is the list of unused images? =
+The plugin looks for each image in content, fields, options, tables of other plugins and theme files. It cannot see other sites, e-mails or addresses written by the code of a plugin, so check the list. When there is content it cannot read, or the site uses remote storage, it only lists.
+
+= What changes when I update from 2.6? =
+Your settings stay as they are and you can go back. The 404 and AI logs are added up by day. Rules of .htaccess are kept only in the uploads folder. If a step of the migration fails, the plugin enters a read-only mode until it ends. Adjustments turned on by default by old versions are kept, and a notice lets you keep or turn off each one.
+
+= Do long routines stop in the middle? =
+They run in a queue and go on from where they were, in the open screen or in WP-Cron.
+
+= Can I turn off what I do not use? =
+Yes. Adjustments, image options and logs have checkboxes, and the routines run only when you start them or schedule them.
+
+= Does the plugin change my .htaccess? =
+Only the one of the uploads folder, between markers, and only when you save the option. A file that the plugin did not write is never changed.
+
+= Does it work with another SEO plugin? =
+Yes. The plugin does not write titles, descriptions or schema. It detects other SEO and cache plugins without making requests, and leaves sitemap_index.xml to them.
+
+= Does it work with multisite? =
+Yes, by site or on the network. Files of the root are changed only by a super administrator.
 
 = Does the plugin make external requests? =
-Only when an administrator runs the broken link or broken image checks, which request the addresses found in the content.
+Only for what an administrator starts or schedules. The check of links and images requests the addresses found in the content, with the name of the plugin and the address of your site; addresses of internal networks are refused. The comparison before and after an update opens pages of your own site. The weekly summary is sent by the e-mail of your WordPress. There is no account, no license key and no usage tracking.
 
-= How do I completely uninstall? =
-Deactivate and delete the plugin. Options, scheduled task and log tables are removed. Files you chose to create stay on the server: robots.txt, ads.txt, llms.txt, .htaccess files and WebP images. Turn the .htaccess options off before deactivating to remove those files.
+= What data does the plugin keep? =
+**404 log:** the path and how many times it was requested per day, without IP address, browser, referring page or query string. Parts of the path that look like an e-mail, a phone or document number, an IP address, a key, a search or the name of an author are replaced by [hidden].
+
+**AI log:** the page, the name of the agent or of the AI site, the result of the check and the total per day. The address of the visitor is compared in memory and discarded.
+
+**Retention of both:** 90 days. Each kind and name keeps up to 5,000 addresses, 500 per day and 60 new ones per minute; above that the count goes to a single line, so the totals stay right.
+
+**History:** the user who made each change, the date and the value before it, for the days you choose. It is part of the export and erasure of personal data of WordPress. Deleted revisions and posts stay in it for the same time; comments are never copied.
+
+**Weekly summary:** for each administrator that turns it on, the choice, its date, the date of the last message and the key of the unsubscribe link.
+
+**Logs of previous versions:** their tables, with what those versions kept about visitors, are deleted 30 days after the notice in the panel, or at once by the button.
+
+Nothing is sent to third parties.
+
+= How do I uninstall it completely? =
+Deactivate and delete the plugin. Deactivating removes the .htaccess rules it wrote. Deleting puts the files in quarantine back in their places and removes options, scheduled tasks, history, log tables and the map of old image addresses, so the old addresses of renamed images stop redirecting. A file whose place was taken by another one stays in the quarantine folder. robots.txt, ads.txt, llms.txt and the WebP files created by versions up to 2.6.48 stay on the server.
+
+== Screenshots ==
+
+1. Unused media: what would be done, item by item. What is uncertain is not selected.
+2. History: who changed what, when, and the undo.
+3. Links and images found in the content, by situation.
+4. Addresses not found (404), without data of visitors.
+5. robots.txt, ads.txt and llms.txt, with versions.
+6. Options, which start turned off.
 
 == Changelog ==
+
+= 2.7.0 =
+Requires WordPress 6.9. Includes security hardening.
+
+New
+
+* Simulation, confirmation by number and undo in the routines that change content, media, files of the site or the database. History with who, when and the previous value.
+* New screens for the history, the quarantine, the queue and schedule, import and export and the migration, with keyboard and screen reader support, in English, Portuguese and Spanish. The previous addresses of the screens go on working.
+* Content audit with CSV export, and alternative text edited in the media library.
+* Links and images checked in a queue, with a limit by domain and confirmation on two different days.
+* Unused media with an index of content, fields, options, tables of other plugins and theme files, and a quarantine with identical restoration.
+* Featured images renamed with the content following, redirects (301) and undo by batch.
+* Versions and comparison of robots.txt, ads.txt and llms.txt.
+* Comparison of pages before and after an update.
+* Database cleanup with simulation.
+* Settings exported and imported as JSON.
+* Weekly summary by e-mail, network panel, Site Health tests, exporter and eraser of personal data.
+* REST API facilitated-routines/v1, WP-CLI (wp faciro), read-only abilities, hooks and three capabilities.
+
+Changed
+
+* 404 and AI logs are kept by day, without data about the visitor. The AI report separates agents from people and recognizes exact names only.
+* Sitemaps only for sites that already used them, with fewer queries, real lastmod, valid XML and nothing that has a password or is marked as noindex. New installations use the sitemap of WordPress.
+* Alternative text comes only from the media library, an empty alt is respected, and titles are no longer added to images or links.
+* Links to the same site with or without www, and relative links, count as internal. Feeds are not changed.
+* Attributes of external links leave every other byte of the page as it was.
+* Blocking feeds answers 410. Sites that had the old option on keep their feeds until an administrator answers the question on the screen.
+* .htaccess rules only in uploads, between markers, and removed on deactivation. The rules for wp-content and wp-includes are no longer offered.
+* Heartbeat stays in the editor, ver= stays in the dashboard, login errors of other plugins stay, and roles can keep the admin bar.
+* Remove metadata erases only the GPS location. WebP generation and two options without effect were removed.
+* Public pages load only the features that are on, with no extra query on the home page.
+* Deactivating on the network clears the scheduled events of every site, and deleting a site also deletes its tables.
+
+Migration
+
+* From 2.6 in steps, with a report and a read-only mode if a step fails. Old settings stay as they are.
 
 = 2.6.48 =
 * Security and data loss fixes. All users should update.
@@ -66,6 +258,9 @@ Deactivate and delete the plugin. Options, scheduled task and log tables are rem
 * Removed the unused Account tab and corrected this readme.
 
 == Upgrade Notice ==
+
+= 2.7.0 =
+Simulation, confirmation and undo, new screens and security hardening. Requires WordPress 6.9. Your settings are kept. What old versions logged about visitors is deleted 30 days after a notice in the panel. Make a backup before updating.
 
 = 2.6.48 =
 Security and data loss fixes. Your current settings are preserved. Please update.
