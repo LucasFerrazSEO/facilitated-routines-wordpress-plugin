@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a vulnerability
+    url: https://lucasferraz.com/contato/
+    about: Please do not open an issue. Read SECURITY.md and write in private.
+  - name: Question about using the plugin
+    url: https://wordpress.org/support/plugin/facilitated-routines/
+    about: The support forum on WordPress.org.

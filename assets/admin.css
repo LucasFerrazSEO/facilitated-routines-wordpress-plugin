@@ -1,0 +1,458 @@
+/*
+ * Screens of Facilitated Routines. Colors, type and controls are the ones of the panel of WordPress;
+ * this only arranges what is ours. Every rule begins with .fr-.
+ */
+
+.fr-wrap {
+	max-width: 1200px;
+}
+
+.fr-wrap .fr-nav {
+	margin-top: 4px;
+}
+
+.fr-wrap h2 {
+	margin: 32px 0 8px;
+	padding: 0;
+	font-size: 1.3em;
+}
+
+.fr-wrap h3 {
+	margin: 20px 0 8px;
+	padding: 0;
+}
+
+.fr-wrap p,
+.fr-wrap .description {
+	max-width: 75ch;
+}
+
+/* A form is as wide as its fields need. */
+
+.fr-wrap .fr-form p {
+	max-width: none;
+}
+
+.fr-wrap .fr-section {
+	scroll-margin-top: 48px;
+}
+
+.fr-wrap .fr-section + .fr-section,
+.fr-wrap section + section {
+	border-top: 1px solid #c3c4c7;
+	margin-top: 32px;
+}
+
+.fr-wrap .fr-section:focus {
+	outline: none;
+}
+
+.fr-wrap .fr-section:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+	outline-offset: 8px;
+}
+
+/* Fields never wider than the screen */
+
+.fr-wrap select,
+.fr-wrap textarea,
+.fr-wrap input[type="text"],
+.fr-wrap input[type="file"] {
+	max-width: 100%;
+}
+
+.fr-wrap .fr-form label {
+	overflow-wrap: anywhere;
+}
+
+/* Tables: blocks on a narrow screen, so the page never scrolls to the side. */
+
+.fr-table {
+	margin: 12px 0;
+	table-layout: auto;
+}
+
+.fr-table th,
+.fr-table td {
+	vertical-align: top;
+	overflow-wrap: break-word;
+}
+
+.fr-table tbody th,
+.fr-table .fr-long {
+	overflow-wrap: anywhere;
+}
+
+.fr-table tbody th {
+	font-weight: 600;
+	text-align: start;
+}
+
+.fr-table thead th {
+	overflow-wrap: normal;
+}
+
+.fr-table .fr-form {
+	margin: 0 0 4px;
+}
+
+.fr-table input[type="text"],
+.fr-table select {
+	max-width: 100%;
+}
+
+.fr-table img {
+	max-width: 60px;
+	height: auto;
+}
+
+/* Lists of links */
+
+.fr-filters ul,
+.fr-inline {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	margin: 8px 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fr-filters li,
+.fr-inline li {
+	margin: 0;
+}
+
+.fr-filters a,
+.fr-inline a {
+	display: inline-block;
+	min-height: 24px;
+	line-height: 24px;
+}
+
+.fr-filters a[aria-current] {
+	color: #1d2327;
+	font-weight: 600;
+	text-decoration: none;
+	box-shadow: 0 2px 0 #1d2327;
+}
+
+.fr-pages {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 24px;
+}
+
+.fr-pages ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 0;
+}
+
+.fr-pages li {
+	margin: 0;
+}
+
+.fr-pages .page-numbers:not(ul) {
+	display: inline-block;
+	min-width: 32px;
+	box-sizing: border-box;
+	padding: 4px 8px;
+	text-align: center;
+}
+
+.fr-pages .current {
+	font-weight: 600;
+}
+
+/* Options */
+
+.fr-option {
+	display: flex;
+	gap: 8px;
+	margin: 0 0 16px;
+}
+
+.fr-option input[type="checkbox"] {
+	flex: none;
+	margin: 2px 0 0;
+}
+
+.fr-option label {
+	font-weight: 600;
+}
+
+.fr-option .description {
+	margin: 2px 0 0;
+}
+
+.fr-option pre {
+	overflow-x: auto;
+	max-width: 100%;
+}
+
+.fr-option > div {
+	min-width: 0;
+}
+
+.fr-groups {
+	margin: 8px 0 16px;
+}
+
+.fr-groups legend {
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.fr-groups label {
+	display: block;
+	padding: 3px 0;
+}
+
+.fr-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 12px 0;
+}
+
+.fr-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 12px 0;
+}
+
+.fr-actions p {
+	margin: 0;
+}
+
+.fr-actions progress {
+	display: block;
+}
+
+/* Numbers, and pairs of name and text */
+
+.fr-numbers {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 40px;
+	margin: 8px 0 16px;
+}
+
+.fr-numbers dt {
+	color: #50575e;
+}
+
+.fr-numbers dd {
+	margin: 0;
+	font-size: 1.8em;
+	line-height: 1.3;
+	font-variant-numeric: tabular-nums;
+}
+
+.fr-data {
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	gap: 8px 24px;
+	max-width: 900px;
+	margin: 8px 0 16px;
+}
+
+.fr-data dt {
+	font-weight: 600;
+}
+
+.fr-data dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+/* Simulation */
+
+.fr-progress {
+	margin: 8px 0;
+}
+
+.fr-progress progress {
+	width: 240px;
+	max-width: 100%;
+	height: 12px;
+	vertical-align: middle;
+}
+
+.fr-confirm {
+	margin: 16px 0;
+	padding: 4px 16px;
+	border-inline-start: 4px solid var(--wp-admin-theme-color, #2271b1);
+	background: #fff;
+}
+
+.fr-scroll {
+	overflow: auto;
+	max-width: 100%;
+	max-height: 420px;
+}
+
+.fr-scroll:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+	outline-offset: 2px;
+}
+
+pre.fr-scroll {
+	padding: 12px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+/* Tabs of the options, made by the script */
+
+.fr-tablist {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	margin: 12px 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fr-tablist li {
+	margin: 0;
+}
+
+.fr-tablist[role="tablist"] {
+	gap: 0;
+	border-bottom: 1px solid #c3c4c7;
+}
+
+.fr-tablist [role="tab"] {
+	display: inline-block;
+	padding: 8px 12px;
+	margin-bottom: -1px;
+	border-bottom: 3px solid transparent;
+	color: #50575e;
+	text-decoration: none;
+}
+
+.fr-tablist [role="tab"]:hover {
+	color: var(--wp-admin-theme-color-darker-10, #135e96);
+}
+
+.fr-tablist [role="tab"][aria-selected="true"] {
+	border-bottom-color: var(--wp-admin-theme-color, #2271b1);
+	color: #1d2327;
+	font-weight: 600;
+}
+
+.fr-tablist [role="tab"]:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+	outline-offset: -2px;
+	box-shadow: none;
+}
+
+.fr-panel[role="tabpanel"] {
+	border: 0;
+	margin: 0;
+}
+
+.fr-panel[role="tabpanel"] > h2 {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+/* Question before what cannot be undone */
+
+.fr-dialog {
+	max-width: 420px;
+	padding: 20px 24px;
+	border: 1px solid #8c8f94;
+	color: #1d2327;
+}
+
+.fr-dialog::backdrop {
+	background: rgba(0, 0, 0, 0.6);
+}
+
+.fr-dialog .fr-actions {
+	justify-content: flex-end;
+	margin-bottom: 0;
+}
+
+@media screen and (max-width: 782px) {
+
+	.fr-table,
+	.fr-table tbody,
+	.fr-table tr,
+	.fr-table th,
+	.fr-table td {
+		display: block;
+	}
+
+	.fr-table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.fr-table tr {
+		padding: 8px 0;
+		border-bottom: 1px solid #c3c4c7;
+	}
+
+	.fr-table tbody th,
+	.fr-table tbody td {
+		padding: 4px 10px;
+	}
+
+	.fr-table td[data-colname]:not([colspan])::before {
+		content: attr(data-colname) ": ";
+		color: #50575e;
+	}
+
+	.fr-table td:empty {
+		display: none;
+	}
+
+	.fr-data {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+	}
+
+	.fr-data dd {
+		margin-bottom: 12px;
+	}
+
+	.fr-filters a,
+	.fr-inline a {
+		line-height: 32px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.fr-wrap *,
+	.fr-dialog {
+		scroll-behavior: auto;
+		transition: none !important;
+		animation: none !important;
+	}
+}
+
+@media (forced-colors: active) {
+
+	.fr-tablist [role="tab"][aria-selected="true"] {
+		border-bottom-color: Highlight;
+	}
+}

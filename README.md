@@ -1,17 +1,32 @@
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md)
 
-# facilitated-routines-wordpress-plugin
+# Facilitated Routines: WordPress plugin for broken links, unused images, 404 and AI bot logs
 
-[![License: GPL-2.0-or-later](https://img.shields.io/badge/License-GPL--2.0--or--later-blue.svg)](LICENSE)
+[![License: GPL-2.0-or-later](https://img.shields.io/badge/License-GPL--2.0--or--later-blue.svg)](LICENSE) [![CI](https://github.com/LucasFerrazSEO/facilitated-routines-wordpress-plugin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LucasFerrazSEO/facilitated-routines-wordpress-plugin/actions/workflows/ci.yml)
 
-Source code of [Facilitated Routines](https://wordpress.org/plugins/facilitated-routines/), a free WordPress plugin with technical SEO routines, sitemaps, broken link and image checks, an unused media report, a 404 log and WordPress adjustments.
+[Facilitated Routines](https://wordpress.org/plugins/facilitated-routines/) is a free and open source WordPress plugin for site maintenance and technical SEO. It finds broken links and broken images, lists unused images in the media library, renames featured images in bulk, logs 404 errors and AI bots, audits content and edits robots.txt, ads.txt and llms.txt. Every routine that changes content, media or the database shows the list first, waits for your confirmation and keeps a history to undo it. This repository has its source code.
+
+| | |
+|---|---|
+| Version | 2.7.0 |
+| Requires | WordPress 6.9 and PHP 7.4 or later |
+| License and price | GPL-2.0-or-later, free, no paid version |
+| Languages | English, Portuguese and Spanish |
+| Interfaces | Panel, REST API, WP-CLI, hooks and read-only abilities |
+| Install from | [WordPress.org](https://wordpress.org/plugins/facilitated-routines/) |
+
+![Simulation of unused media: each image with the value before, the value after and the reason, and a field to confirm the number of items](.wordpress-org/screenshot-1.png)
 
 ## Contents
 
 - [Requirements](#requirements)
 - [Installation](#installation)
-- [What it does](#what-it-does)
+- [How a routine works](#how-a-routine-works)
+- [Features](#features)
 - [What it does not do](#what-it-does-not-do)
+- [Privacy](#privacy)
+- [Questions and answers](#questions-and-answers)
+- [Documentation](#documentation)
 - [Repository and releases](#repository-and-releases)
 - [Security](#security)
 - [Learn more](#learn-more)
@@ -22,34 +37,154 @@ Source code of [Facilitated Routines](https://wordpress.org/plugins/facilitated-
 
 ## Requirements
 
-WordPress 6.8 or later and PHP 7.4 or later. Version 2.6.48 was tested on WordPress 7.1 with PHP 8.5. On PHP 7.4 only the syntax and the functions used were checked.
+WordPress 6.9 or later and PHP 7.4 or later. The tests of version 2.7.0 ran on WordPress 6.9, 7.1 and 7.2 RC3, with PHP 7.4, 8.5 and 8.6 and with MariaDB 10.6 and 11.8 and MySQL 8.4, on a single site and on a multisite network.
 
 ## Installation
 
-Install it from the WordPress panel (Plugins > Add New > "Facilitated Routines") or from the [plugin directory](https://wordpress.org/plugins/facilitated-routines/). On a new installation every option starts turned off.
+Install it from the WordPress panel (Plugins > Add New > "Facilitated Routines") or from the [plugin directory](https://wordpress.org/plugins/facilitated-routines/). On a new installation every option starts turned off. If you come from 2.6, read [the migration guide](docs/migration.md).
 
-## What it does
+## How a routine works
 
-- Lists links that answer with a 404 error, broken images, posts without a featured image and pages without internal or external links.
-- Lists images with no reference found in content, custom fields, widgets or settings.
-- Renames the featured image file and fills its title, description and caption (optional).
-- Generates sitemaps and edits robots.txt, ads.txt and llms.txt.
-- Keeps a 404 log and a log of visits whose referrer or user agent mentions an AI service (both optional). New entries have no IP address; each log is kept for 90 days and stops at 5,000 rows.
-- Applies WordPress adjustments and .htaccess rules, one checkbox each.
+Every routine that changes content, media or the database has the same four steps:
+
+1. **Simulate.** The list of what would be done. Nothing changes.
+2. **Check.** The value before, the value after and the reason of each item. What is uncertain never starts selected.
+3. **Confirm.** You type the number of selected items. A list older than 30 minutes has to be made again.
+4. **Undo.** The history keeps who, when and the previous value for 30 days (from 7 to 365).
+
+![History of changes, with the user, the date and the button to undo each one](.wordpress-org/screenshot-2.png)
+
+## Features
+
+### Broken link and broken image checker
+
+- Links and images of the content checked in a queue, each address once and with a limit by domain.
+- An address is only listed as broken after failing on two different days. Answers that are not conclusive go to a separate list.
+- Removing a broken link keeps its text. Removing a broken image asks its address again first.
+- Broken featured images listed and removed from their posts.
+
+### Unused images and media library
+
+- Unused images, by an index of content, fields, options, tables of other plugins and theme files. Tested with WooCommerce, Elementor and Advanced Custom Fields.
+- Quarantine: the images you choose leave the uploads folder and come back identical. The plugin never deletes an attachment.
+- WebP files and sizes that the library does not know, listed with nothing selected.
+
+### Image names, text and GPS location
+
+- Featured images renamed in bulk, or once on new uploads, to the slug of the post. The content follows and the old addresses redirect (301).
+- Alternative text saved in the media library.
+- Empty title, description and caption filled from the published post.
+- GPS location erased from JPEG, WebP and PNG images without compressing them again, with a copy that can be restored.
+
+### Content audit
+
+- Posts without featured image, without internal links or without external links.
+- Orphan posts, that no other post links to.
+- Images without alternative text, and link titles missing or equal to the text.
+- CSV export, protected against formulas.
+
+### 404 log and AI bot log
+
+- 404 errors by day, without data about the visitor.
+- AI agents that open pages: 26 known by exact name, among them GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Applebot, Amazonbot, CCBot and meta-externalagent. They are checked against the addresses published by their operators, when there is a list.
+- People sent by ChatGPT, Gemini, Claude, Copilot, Perplexity and other AI sites, in a separate report.
+
+### Files of the site
+
+- Editors of robots.txt, ads.txt and llms.txt, with versions, comparison and restoration. The llms.txt editor suggests a draft made from your published content.
+- Option to deny PHP files in the uploads folder (Apache and LiteSpeed, with the lines for Nginx) and to remove the readme.html of WordPress.
+
+### Database and updates
+
+- Cleanup of old revisions, posts and comments in the trash and expired transients.
+- Status, redirect, title, noindex and canonical of up to 60 pages, compared before and after an update.
+
+### WordPress adjustments
+
+- Hide the WordPress version, and remove ver= from CSS and JS addresses.
+- Remove the emoji scripts, the global styles, the shortlink, the RSD link, the X-Pingback header and other links of the header.
+- Disable XML-RPC, embeds, and Heartbeat and Dashicons on the public pages.
+- Block RSS and Atom feeds (410), and the signup page of a multisite.
+- Hide login errors, and the admin bar on the public pages, except for the roles you choose.
+- Disable the sitemap cache of Rank Math.
+- Add noreferrer, noopener, external, nofollow or a new tab to external links when the page is shown.
+
+### Panel and automation
+
+- Overview, history with undo by item or by batch, quarantine, queue, schedule, and import and export of the settings in JSON.
+- Weekly summary by e-mail, off until each administrator turns it on.
+- Network panel for multisite.
+- Tests in Site Health, and detection of other SEO, cache and CDN tools, without requests.
+- Export and erasure of personal data of WordPress.
+- Migration from 2.6 in steps, with a report and a way back.
+- Sitemaps (posts, pages, terms, authors, images and news), only on sites that already used those of this plugin. They leave in version 4.0.
+
+### For developers
+
+- [REST API](docs/rest-api.md) for settings, plans, history, quarantine, queue, audit, links, traffic, files and updates.
+- [WP-CLI](docs/wp-cli.md), which only simulates unless you pass `--apply`.
+- Read-only abilities for assistants, through the Abilities API of WordPress.
+- [Hooks](docs/hooks.md) for operations, tasks, places where images may be in use, AI agents, summary and limits.
+- Three capabilities: `faciro_view`, `faciro_run` and `faciro_manage`.
+
+The interface is in English, Portuguese and Spanish, can be used by keyboard and works without JavaScript.
 
 ## What it does not do
 
-- It does not delete media, and it has no bulk removal of images or links.
-- It does not rename an image when it finds that image used anywhere besides the featured image of the post.
-- It does not send visitor data to third parties.
+- It does not delete attachments and does not apply a list that nobody confirmed.
+- It does not write titles, descriptions or schema, and does not promise positions in search engines.
+- It does not change files that it did not write unless you confirm.
+- It does not make requests to other sites unless you start or schedule the check of links and images.
+- It has no account, license key or usage tracking.
+
+The complete list is in [What the plugin never does](docs/never.md), which also says the little that has no undo.
+
+## Privacy
+
+- The logs have no IP address, browser, referring page or query string of visitors. Parts of a path that look like personal data are replaced by `[hidden]`. Retention of 90 days.
+- The history keeps the user who made each change and is part of the export and erasure of personal data of WordPress.
+- What old versions logged about visitors is deleted 30 days after a notice in the panel.
+- Nothing is sent to third parties.
+
+## Questions and answers
+
+### How do I find unused images in WordPress?
+
+Open Facilitated Routines > Media and start the simulation of unused media. You check the list, confirm the number of items, and the chosen images go to a quarantine. Nothing is deleted.
+
+### How do I check for broken links in WordPress?
+
+Open Facilitated Routines > Content > Links and images and start or schedule the check. A link is only listed as broken after failing on two different days.
+
+### How do I know which AI bots visit my WordPress site?
+
+Turn on the AI log in Settings and open Facilitated Routines > Traffic > AI agents. Pages served by a full page cache may not reach the plugin.
+
+### How do I edit llms.txt in WordPress?
+
+Open Facilitated Routines > Files. The editor has a suggested draft, previous versions and restoration.
+
+### Does it replace an SEO plugin?
+
+No. It does not write titles, meta descriptions or schema. It works next to your SEO plugin.
+
+## Documentation
+
+- [Updating from 2.6 and going back](docs/migration.md)
+- [What the plugin never does](docs/never.md)
+- [Hooks](docs/hooks.md)
+- [REST API](docs/rest-api.md)
+- [WP-CLI](docs/wp-cli.md)
 
 ## Repository and releases
 
 The plugin files in this repository are the same as those in the WordPress.org directory, which remains the installation channel. The changelog is in [readme.txt](readme.txt).
 
+Every change sent to the repository goes through automatic checks: PHP syntax from 7.4 to 8.5, tests, coding standards, static analysis, matching version numbers and [Plugin Check](https://wordpress.org/plugins/plugin-check/) on the package. The package is built from the committed files, without the development files.
+
 ## Security
 
-Please do not open a public issue to report a vulnerability. Get in touch through [lucasferraz.com](https://lucasferraz.com).
+Please do not open a public issue to report a vulnerability. Write in private through the [contact page](https://lucasferraz.com/contato/). Response times and supported versions are in [SECURITY.md](SECURITY.md).
 
 ## Learn more
 
@@ -69,7 +204,7 @@ Other open source repositories by the same author:
 
 ## Contributing
 
-Bug reports and suggestions are welcome through [GitHub Issues](https://github.com/LucasFerrazSEO/facilitated-routines-wordpress-plugin/issues).
+Bug reports and suggestions are welcome through [GitHub Issues](https://github.com/LucasFerrazSEO/facilitated-routines-wordpress-plugin/issues). To send code, read [CONTRIBUTING.md](CONTRIBUTING.md). Questions about using the plugin go to the [support forum](https://wordpress.org/support/plugin/facilitated-routines/).
 
 ## Author
 

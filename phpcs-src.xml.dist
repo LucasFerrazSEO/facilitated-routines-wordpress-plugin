@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<ruleset name="Facilitated Routines: src">
+	<description>The whole WordPress standard, for the code in src/.</description>
+
+	<file>src</file>
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg name="parallel" value="4"/>
+	<arg value="sp"/>
+
+	<exclude-pattern>/\.github/</exclude-pattern>
+	<exclude-pattern>/vendor/</exclude-pattern>
+	<exclude-pattern>/node_modules/</exclude-pattern>
+	<exclude-pattern>/dist/</exclude-pattern>
+	<exclude-pattern>/tests/</exclude-pattern>
+
+	<config name="minimum_wp_version" value="6.9"/>
+	<config name="testVersion" value="7.4-"/>
+
+	<!-- Class files follow PSR-4, so the rule of file names does not apply. -->
+	<rule ref="WordPress">
+		<exclude name="WordPress.Files.FileName"/>
+	</rule>
+</ruleset>
