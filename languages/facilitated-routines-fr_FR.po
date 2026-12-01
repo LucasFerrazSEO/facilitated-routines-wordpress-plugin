@@ -1,0 +1,4537 @@
+# Copyright (C) 2026 Lucas Ferraz SEO
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Facilitated Routines - Safe Site Maintenance 2.8.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/facilitated-routines\n"
+"PO-Revision-Date: 2026-12-01T12:00:00+00:00\n"
+"Last-Translator: Lucas Ferraz SEO\n"
+"Language-Team: French (France)\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: facilitated-routines\n"
+
+#. Plugin Name of the plugin
+#: facilitated-routines.php
+msgid "Facilitated Routines - Safe Site Maintenance"
+msgstr "Facilitated Routines - Maintenance sûre du site"
+
+#. Description of the plugin
+#: facilitated-routines.php
+msgid "Maintenance routines that show what they would do, wait for your confirmation and can be undone: links, images, unused media, files of the site, 404 and AI logs, database cleanup and WordPress adjustments."
+msgstr "Des routines de maintenance qui montrent ce qu’elles feraient, attendent votre confirmation et peuvent être annulées : liens, images, médias inutilisés, fichiers du site, journaux 404 et IA, nettoyage de la base de données et ajustements de WordPress."
+
+#. Author of the plugin
+#: facilitated-routines.php
+msgid "Lucas Ferraz SEO"
+msgstr "Lucas Ferraz SEO"
+
+#. Author URI of the plugin
+#: facilitated-routines.php
+msgid "https://lucasferrazseo.com"
+msgstr "https://lucasferrazseo.com"
+
+#: facilitated-routines.php:34 facilitated-routines.php:40
+msgid "Requirements not met"
+msgstr "Prérequis non remplis"
+
+#. translators: %1$s: WordPress version, %2$s: PHP version
+#: facilitated-routines.php:36
+#, php-format
+msgid "WordPress %1$s and PHP %2$s required."
+msgstr "WordPress %1$s et PHP %2$s requis."
+
+#: facilitated-routines.php:53 facilitated-routines.php:54
+msgid "Missing files"
+msgstr "Fichiers manquants"
+
+#: facilitated-routines.php:53
+msgid "The modules below were not found and activation was interrupted:"
+msgstr "Les modules ci-dessous sont introuvables et l’activation a été interrompue :"
+
+#: facilitated-routines.php:53
+msgid "Please resend the complete plugin."
+msgstr "Veuillez téléverser à nouveau l’extension complète."
+
+#: facilitated-routines.php:93 src/Admin/Menu.php:106 src/Migration/Screen.php:112 src/Modules/Abilities/ReadAbilities.php:43 src/Modules/Legacy/FeedBlock.php:121 src/Modules/Maintenance/Screen.php:58 src/Modules/Network/Screen.php:42 src/Security/Notice.php:61
+msgid "Facilitated Routines"
+msgstr "Facilitated Routines"
+
+#: facilitated-routines.php:93
+msgid "some items need attention. If a file is listed, it is missing from the plugin folder:"
+msgstr "certains éléments demandent votre attention. Si un fichier est indiqué, il manque dans le dossier de l’extension :"
+
+#: facilitated-routines.php:126 src/Admin/Labels.php:84 src/Admin/Labels.php:242 src/Admin/Menu.php:64 src/Admin/Menu.php:95
+msgid "Settings"
+msgstr "Réglages"
+
+#: src/Admin/Actions.php:54
+msgid "The change was undone."
+msgstr "La modification a été annulée."
+
+#: src/Admin/Actions.php:61
+msgid "The file is back in its place."
+msgstr "Le fichier est revenu à sa place."
+
+#: src/Admin/Actions.php:68
+msgid "The task was cancelled."
+msgstr "La tâche a été abandonnée."
+
+#: src/Admin/Actions.php:78
+msgid "The schedule was saved."
+msgstr "La planification a été enregistrée."
+
+#: src/Admin/Actions.php:86
+msgid "Saved."
+msgstr "Enregistré."
+
+#: src/Admin/Actions.php:89 src/Admin/PlanForm.php:133 src/Admin/PlanForm.php:147 src/Admin/PlanForm.php:158 src/Security/Plan.php:45 src/Security/Plan.php:190
+msgid "Unknown operation."
+msgstr "Opération inconnue."
+
+#: src/Admin/Actions.php:145 src/Admin/Actions.php:178 src/Admin/HeldPicture.php:263 src/Admin/PlanForm.php:130 src/Cli/Commands.php:550 src/Migration/Screen.php:138 src/Modules/Content/Screen.php:129 src/Modules/Digest/Digest.php:36 src/Modules/Files/FilesScreen.php:72 src/Modules/Files/UploadsHtaccess.php:369 src/Modules/Legacy/FeedBlock.php:94 src/Modules/Maintenance/Screen.php:69 src/Modules/Maintenance/Screen.php:74 src/Modules/Traffic/NotFoundScreen.php:46 src/Operations/AltOperation.php:159 src/Rest/Api.php:83 src/Rest/HistoryRoutes.php:236 src/Rest/MigrationRoutes.php:87 src/Rest/TrafficRoutes.php:252 src/Security/Journal.php:265 src/Security/Plan.php:498
+msgid "Unauthorized"
+msgstr "Non autorisé"
+
+#. translators: 1: name of the chart, 2: sum, 3: number of days.
+#: src/Admin/Charts.php:31
+#, php-format
+msgid "%1$s: %2$s in %3$d days."
+msgstr "%1$s : %2$s en %3$d jours."
+
+#. translators: 1: number, 2: day.
+#: src/Admin/Charts.php:34
+#, php-format
+msgid "The highest was %1$s, on %2$s."
+msgstr "Le maximum a été de %1$s, le %2$s."
+
+#: src/Admin/Charts.php:37
+msgid "The numbers are in the table below."
+msgstr "Les chiffres figurent dans le tableau ci-dessous."
+
+#: src/Admin/Charts.php:42
+msgid "The same numbers in a table"
+msgstr "Les mêmes chiffres dans un tableau"
+
+#: src/Admin/Charts.php:47
+msgid "Day"
+msgstr "Jour"
+
+#: src/Admin/Charts.php:47
+msgid "Number"
+msgstr "Nombre"
+
+#. translators: %s: number. The sign of percentage goes after it.
+#: src/Admin/Charts.php:67
+#, php-format
+msgid "%s%%"
+msgstr "%s %%"
+
+#: src/Admin/Diff.php:67
+msgid "Added:"
+msgstr "Ajouté :"
+
+#: src/Admin/Diff.php:67
+msgid "Removed:"
+msgstr "Retiré :"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:57
+#, php-format
+msgid "Start with a %1$ssimulation%2$s"
+msgstr "Commencez par une %1$ssimulation%2$s"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:57
+msgid "It only reads and lists. You decide after that, with time, what changes."
+msgstr "Elle se contente de lire et de lister. Vous décidez ensuite, en prenant votre temps, de ce qui change."
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:59
+#, php-format
+msgid "It shows before it changes. %1$sAnd it keeps the way back.%2$s"
+msgstr "Elle montre avant de modifier. %1$sEt elle garde le retour en arrière possible.%2$s"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:59
+msgid "Every routine shows what it would do and waits for your confirmation. What can be undone stays in the history; what cannot says so before."
+msgstr "Chaque routine montre ce qu’elle ferait et attend votre confirmation. Ce qui peut être annulé reste dans l’historique ; ce qui ne peut pas l’être est signalé à l’avance."
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:61
+#, php-format
+msgid "What is missing in your %1$scontent%2$s"
+msgstr "Ce qui manque à votre %1$scontenu%2$s"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:61
+msgid "Lists of what gets in the way of readers and search engines. Opening them changes no post."
+msgstr "Des listes de ce qui gêne les lecteurs et les moteurs de recherche. Les ouvrir ne modifie aucune publication."
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:63
+#, php-format
+msgid "Broken only after %1$stwo days%2$s"
+msgstr "Cassée seulement après %1$sdeux jours%2$s"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:63
+msgid "A failure of minutes does not become an alarm: an address is only listed as broken after failing on two different days."
+msgstr "Une panne de quelques minutes ne devient pas une alerte : une adresse n’est signalée comme cassée qu’après avoir échoué sur deux jours différents."
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:65
+#, php-format
+msgid "Addresses that do not exist, %1$swatching nobody%2$s"
+msgstr "Les adresses qui n’existent pas, %1$ssans surveiller personne%2$s"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:65
+msgid "Counts the path and how many times, by day. No IP address, browser, referring page or parameters."
+msgstr "Compte le chemin et le nombre de fois, par jour. Ni adresse IP, ni navigateur, ni page de provenance, ni paramètres."
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:67
+#, php-format
+msgid "Which %1$sAI agents%2$s read your site"
+msgstr "Quels %1$sagents d’IA%2$s lisent votre site"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:67
+msgid "Two separate reports: agents that open pages, and people sent by AI sites."
+msgstr "Deux rapports distincts : les agents qui ouvrent des pages et les personnes envoyées par des sites d’IA."
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:69
+#, php-format
+msgid "Edit %1$srobots, ads and llms%2$s with a net below"
+msgstr "Modifiez %1$srobots, ads et llms%2$s avec un filet de sécurité"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:69
+msgid "You see the difference before anything is written, and can restore a previous version."
+msgstr "Vous voyez la différence avant toute écriture et pouvez restaurer une version précédente."
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:71
+#, php-format
+msgid "Update with %1$sbefore and after%2$s"
+msgstr "Mettez à jour avec un %1$savant et un après%2$s"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:71
+msgid "Save how the pages are, update the site and see what changed in up to 60 addresses."
+msgstr "Enregistrez l’état des pages, mettez le site à jour et voyez ce qui a changé sur un maximum de 60 adresses."
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:73
+#, php-format
+msgid "Who changed what, and %1$show to go back%2$s"
+msgstr "Qui a modifié quoi, et %1$scomment revenir en arrière%2$s"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:73
+msgid "Everything the plugin changed, with the value before when it can be undone. A change made again by someone else after it is not undone."
+msgstr "Tout ce que l’extension a modifié, avec la valeur précédente lorsque l’annulation est possible. Une modification refaite ensuite par quelqu’un d’autre n’est pas annulée."
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:75
+#, php-format
+msgid "Kept, %1$snot deleted%2$s"
+msgstr "Conservés, %1$spas supprimés%2$s"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:75
+msgid "The files leave their place in the uploads folder and wait here. They come back identical, with their image in the library."
+msgstr "Les fichiers quittent leur place dans le dossier uploads et attendent ici. Ils reviennent à l’identique, avec leur image dans la médiathèque."
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:77
+#, php-format
+msgid "Long work %1$sgoes on from where it stopped%2$s"
+msgstr "Les longs travaux %1$sreprennent là où ils se sont arrêtés%2$s"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:77 src/Admin/Ui.php:470
+msgid "The routines run in parts, in WP-Cron, when someone opens the site."
+msgstr "Les routines s’exécutent par petites parties, dans WP-Cron, lorsque quelqu’un visite le site."
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:79
+#, php-format
+msgid "Turn on only %1$swhat makes sense%2$s"
+msgstr "N’activez que %1$sce qui a du sens%2$s"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:79
+msgid "A new installation starts with everything off."
+msgstr "Sur une nouvelle installation, tout est désactivé au départ."
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:81
+#, php-format
+msgid "Take the settings %1$sto another site%2$s"
+msgstr "Emportez les réglages %1$svers un autre site%2$s"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:81
+msgid "A JSON file with the options and the schedule. No history, no logs and no data of people."
+msgstr "Un fichier JSON avec les options et la planification. Ni historique, ni journaux, ni données de personnes."
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:83
+#, php-format
+msgid "From the previous version, %1$sstep by step%2$s"
+msgstr "Depuis la version précédente, %1$sétape par étape%2$s"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:83
+msgid "Each step is checked. If one fails, the plugin stays in read-only mode until it ends."
+msgstr "Chaque étape est vérifiée. Si l’une échoue, l’extension reste en mode lecture seule jusqu’à ce qu’elle se termine."
+
+#. translators: %d: number of days.
+#: src/Admin/Heads.php:100 src/Admin/Ui.php:125 src/Modules/Media/Screen.php:40
+#, php-format
+msgid "%d day to undo"
+msgid_plural "%d days to undo"
+msgstr[0] "%d jour pour annuler"
+msgstr[1] "%d jours pour annuler"
+
+#: src/Admin/Heads.php:106
+msgid "For the alternative texts saved here"
+msgstr "Pour les textes alternatifs enregistrés ici"
+
+#: src/Admin/Heads.php:108
+msgid "Each removal goes to the history"
+msgstr "Chaque retrait va dans l’historique"
+
+#: src/Admin/Heads.php:110
+msgid "Each file saved goes to the history"
+msgstr "Chaque fichier enregistré va dans l’historique"
+
+#: src/Admin/Heads.php:112
+msgid "For revisions and posts. Comments and transients have no way back"
+msgstr "Pour les révisions et les publications. Pour les commentaires et les transients, aucun retour en arrière"
+
+#: src/Admin/Heads.php:114
+msgid "Records have no way back"
+msgstr "Aucun retour en arrière pour les enregistrements"
+
+#: src/Admin/Heads.php:114
+msgid "Deleting here is final, and the screen asks before"
+msgstr "Ici, la suppression est définitive, et l’écran demande confirmation au préalable"
+
+#: src/Admin/Heads.php:116
+msgid "Each option imported goes to the history"
+msgstr "Chaque option importée va dans l’historique"
+
+#: src/Admin/Heads.php:118
+msgid "Each option changed goes to the history"
+msgstr "Chaque option modifiée va dans l’historique"
+
+#: src/Admin/Heads.php:120
+msgid "Version 2.6.48 can be put back"
+msgstr "La version 2.6.48 peut être réinstallée"
+
+#: src/Admin/Heads.php:120
+msgid "The options keep their names and values"
+msgstr "Les options gardent leurs noms et leurs valeurs"
+
+#. translators: %s: number of files.
+#: src/Admin/Heads.php:124 src/Modules/Media/Screen.php:37
+#, php-format
+msgid "%s file in quarantine"
+msgid_plural "%s files in quarantine"
+msgstr[0] "%s fichier en quarantaine"
+msgstr[1] "%s fichiers en quarantaine"
+
+#. translators: %s: number of files.
+#: src/Admin/Heads.php:124 src/Admin/Overview.php:77
+msgid "They come back identical"
+msgstr "Ils reviennent à l’identique"
+
+#: src/Admin/Heads.php:138
+msgid "Nothing to undo now"
+msgstr "Rien à annuler pour le moment"
+
+#: src/Admin/Heads.php:138
+msgid "What you change and can be undone shows up here"
+msgstr "Ce que vous modifiez et qui peut être annulé apparaît ici"
+
+#. translators: %s: number of changes.
+#: src/Admin/Heads.php:141
+#, php-format
+msgid "%s change can be undone"
+msgid_plural "%s changes can be undone"
+msgstr[0] "%s modification peut être annulée"
+msgstr[1] "%s modifications peuvent être annulées"
+
+#. translators: %d: number of days.
+#: src/Admin/Heads.php:143
+#, php-format
+msgid "The time of the first one ends in %d day"
+msgid_plural "The time of the first one ends in %d days"
+msgstr[0] "Le délai de la première expire dans %d jour"
+msgstr[1] "Le délai de la première expire dans %d jours"
+
+#: src/Admin/Heads.php:158
+msgid "Simulate a routine"
+msgstr "Simuler une routine"
+
+#: src/Admin/Heads.php:161
+msgid "See the history"
+msgstr "Voir l’historique"
+
+#: src/Admin/HeldPicture.php:176 src/Rest/HistoryRoutes.php:233 src/Security/Quarantine.php:157 src/Security/Quarantine.php:236
+msgid "This file is not in the quarantine."
+msgstr "Ce fichier n’est pas en quarantaine."
+
+#: src/Admin/HeldPicture.php:272
+msgid "This file has no picture to show."
+msgstr "Ce fichier n’a pas d’aperçu à afficher."
+
+#: src/Admin/HeldPicture.php:281
+msgid "This image is too large to be shown here."
+msgstr "Cette image est trop volumineuse pour être affichée ici."
+
+#: src/Admin/HistoryScreen.php:60 src/Admin/Menu.php:61
+msgid "Changes"
+msgstr "Modifications"
+
+#: src/Admin/HistoryScreen.php:69 src/Admin/Menu.php:61 src/Admin/Menu.php:94 src/Cli/Commands.php:71 src/Modules/Network/Screen.php:66
+msgid "History"
+msgstr "Historique"
+
+#: src/Admin/HistoryScreen.php:69 src/Admin/PlanForm.php:595 src/Admin/PlanForm.php:600 src/Security/Privacy.php:74 src/Security/Privacy.php:129 src/Security/Privacy.php:149
+msgid "Item"
+msgstr "Élément"
+
+#: src/Admin/HistoryScreen.php:69 src/Admin/Ui.php:150
+msgid "Way back"
+msgstr "Retour en arrière"
+
+#: src/Admin/HistoryScreen.php:69 src/Admin/QueueScreen.php:58 src/Admin/QueueScreen.php:141 src/Modules/Traffic/NotFoundScreen.php:191
+msgid "Actions"
+msgstr "Actions"
+
+#: src/Admin/HistoryScreen.php:107 src/Admin/HistoryScreen.php:266
+msgid "The queue, or a deleted user"
+msgstr "La file d’attente, ou un compte supprimé"
+
+#. translators: %s: date and hour.
+#: src/Admin/HistoryScreen.php:127 src/Admin/QuarantineScreen.php:80
+#, php-format
+msgid "Until %s"
+msgstr "Jusqu’au %s"
+
+#: src/Admin/HistoryScreen.php:130 src/Admin/HistoryScreen.php:133 src/Admin/PlanForm.php:560 src/Modules/Maintenance/Screen.php:200
+msgid "No undo"
+msgstr "Annulation impossible"
+
+#: src/Admin/HistoryScreen.php:130
+msgid "The time to undo is over"
+msgstr "Le délai d’annulation est écoulé"
+
+#. translators: %d: number of the item.
+#: src/Admin/HistoryScreen.php:155
+#, php-format
+msgid "Item %d"
+msgstr "Élément %d"
+
+#. translators: %d: number of days.
+#: src/Admin/HistoryScreen.php:176 src/Admin/Ui.php:193 src/Admin/Welcome.php:102
+msgid "Undo"
+msgstr "Annuler"
+
+#. translators: %s: name of the item.
+#: src/Admin/HistoryScreen.php:179
+#, php-format
+msgid "Put the previous value of \"%s\" back?"
+msgstr "Remettre la valeur précédente de « %s » ?"
+
+#: src/Admin/HistoryScreen.php:183
+msgid "See the batch"
+msgstr "Voir le lot"
+
+#: src/Admin/HistoryScreen.php:202
+msgid "One batch"
+msgstr "Un lot"
+
+#. translators: %d: number of changes.
+#: src/Admin/HistoryScreen.php:212
+#, php-format
+msgid "Undo %d change of this batch"
+msgid_plural "Undo the %d changes of this batch"
+msgstr[0] "Annuler %d modification de ce lot"
+msgstr[1] "Annuler les %d modifications de ce lot"
+
+#: src/Admin/HistoryScreen.php:214
+msgid "Undo every change of this batch?"
+msgstr "Annuler toutes les modifications de ce lot ?"
+
+#: src/Admin/HistoryScreen.php:229 src/Admin/HistoryScreen.php:263 src/Modules/Maintenance/Screen.php:183
+msgid "What"
+msgstr "Quoi"
+
+#: src/Admin/HistoryScreen.php:230 src/Admin/HistoryScreen.php:264 src/Admin/LinksScreen.php:141 src/Admin/MigrationScreen.php:63 src/Admin/QueueScreen.php:141 src/Modules/Content/Audit.php:83 src/Modules/Maintenance/Screen.php:291 src/Security/Privacy.php:75
+msgid "Status"
+msgstr "État"
+
+#: src/Admin/HistoryScreen.php:233 src/Admin/LinksScreen.php:118 src/Modules/Content/Screen.php:240
+msgid "All"
+msgstr "Tout"
+
+#: src/Admin/HistoryScreen.php:239
+msgid "Only what can be undone"
+msgstr "Seulement ce qui peut être annulé"
+
+#: src/Admin/HistoryScreen.php:240 src/Modules/Content/Screen.php:244
+msgid "Filter"
+msgstr "Filtrer"
+
+#: src/Admin/HistoryScreen.php:242
+msgid "Show everything"
+msgstr "Tout afficher"
+
+#: src/Admin/HistoryScreen.php:255
+msgid "Back to the history"
+msgstr "Retour à l’historique"
+
+#: src/Admin/HistoryScreen.php:265
+msgid "When"
+msgstr "Quand"
+
+#: src/Admin/HistoryScreen.php:266
+msgid "Who"
+msgstr "Qui"
+
+#: src/Admin/HistoryScreen.php:267
+msgid "Undo until"
+msgstr "Annulable jusqu’au"
+
+#: src/Admin/HistoryScreen.php:271 src/Admin/HistoryScreen.php:276
+msgid "Value before"
+msgstr "Valeur précédente"
+
+#: src/Admin/HistoryScreen.php:274
+msgid "Empty, or your account cannot see it."
+msgstr "Vide, ou votre compte ne peut pas la voir."
+
+#: src/Admin/HistoryScreen.php:279
+msgid "Only the beginning is shown. The undo uses the complete value."
+msgstr "Seul le début est affiché. L’annulation utilise la valeur complète."
+
+#: src/Admin/HistoryScreen.php:302
+msgid "The file did not exist."
+msgstr "Le fichier n’existait pas."
+
+#: src/Admin/Labels.php:28
+msgid "Give the featured image the name of the post"
+msgstr "Donner à l’image mise en avant le nom de la publication"
+
+#: src/Admin/Labels.php:28
+msgid "Renames the file of each new featured image to the slug of its post, once. Old addresses redirect."
+msgstr "Renomme une seule fois le fichier de chaque nouvelle image mise en avant d’après le slug de sa publication. Les anciennes adresses sont redirigées."
+
+#: src/Admin/Labels.php:29
+msgid "Fill the image title"
+msgstr "Remplir le titre de l’image"
+
+#: src/Admin/Labels.php:29 src/Admin/Labels.php:30
+msgid "Uses the post title. Only an empty field is filled."
+msgstr "Utilise le titre de la publication. Seul un champ vide est rempli."
+
+#: src/Admin/Labels.php:30
+msgid "Fill the image description"
+msgstr "Remplir la description de l’image"
+
+#: src/Admin/Labels.php:31
+msgid "Fill the image caption"
+msgstr "Remplir la légende de l’image"
+
+#: src/Admin/Labels.php:31
+msgid "Uses the excerpt, or the first words of the post. Only an empty field is filled."
+msgstr "Utilise l’extrait ou les premiers mots de la publication. Seul un champ vide est rempli."
+
+#: src/Admin/Labels.php:32
+msgid "Remove the location from images"
+msgstr "Retirer la localisation des images"
+
+#: src/Admin/Labels.php:32
+msgid "Erases the GPS location of JPEG, WebP and PNG files on upload and when the featured image is processed. The image is not compressed again and the other data stays."
+msgstr "Efface la localisation GPS des fichiers JPEG, WebP et PNG lors du téléversement et du traitement de l’image mise en avant. L’image n’est pas compressée à nouveau et les autres données restent."
+
+#: src/Admin/Labels.php:33
+msgid "Hide the WordPress version"
+msgstr "Masquer la version de WordPress"
+
+#: src/Admin/Labels.php:33
+msgid "Removes the WordPress version from the source code of the pages."
+msgstr "Retire la version de WordPress du code source des pages."
+
+#: src/Admin/Labels.php:34
+msgid "Disable Heartbeat on the public pages"
+msgstr "Désactiver Heartbeat sur les pages publiques"
+
+#: src/Admin/Labels.php:34
+msgid "The editor and the dashboard keep it."
+msgstr "L’éditeur et le tableau de bord le conservent."
+
+#: src/Admin/Labels.php:35
+msgid "Disable Dashicons on the public pages"
+msgstr "Désactiver Dashicons sur les pages publiques"
+
+#: src/Admin/Labels.php:35
+msgid "Visitors no longer load the icon font of the dashboard."
+msgstr "Les visiteurs ne chargent plus la police d’icônes du tableau de bord."
+
+#: src/Admin/Labels.php:36
+msgid "Remove the shortlink"
+msgstr "Retirer le lien court"
+
+#: src/Admin/Labels.php:36
+msgid "Removes the shortlink of WordPress from the pages."
+msgstr "Retire des pages le lien court de WordPress."
+
+#: src/Admin/Labels.php:37
+msgid "Disable embeds"
+msgstr "Désactiver les contenus embarqués"
+
+#: src/Admin/Labels.php:37
+msgid "URLs pasted in existing content (videos, posts) stop becoming players."
+msgstr "Les URL collées dans le contenu existant (vidéos, publications) ne sont plus transformées en lecteurs."
+
+#: src/Admin/Labels.php:38
+msgid "Disable XML-RPC"
+msgstr "Désactiver XML-RPC"
+
+#: src/Admin/Labels.php:38
+msgid "Applications and services that connect through XML-RPC stop working."
+msgstr "Les applications et les services qui se connectent par XML-RPC cessent de fonctionner."
+
+#: src/Admin/Labels.php:39
+msgid "Remove the RSD link"
+msgstr "Retirer le lien RSD"
+
+#: src/Admin/Labels.php:39
+msgid "Removes the Really Simple Discovery link from the pages."
+msgstr "Retire des pages le lien Really Simple Discovery."
+
+#: src/Admin/Labels.php:40
+msgid "Remove the global styles"
+msgstr "Retirer les styles globaux"
+
+#: src/Admin/Labels.php:40
+msgid "The active theme is a block theme and depends on these styles: keep this option off."
+msgstr "Le thème actif est un thème basé sur des blocs et dépend de ces styles : laissez cette option désactivée."
+
+#: src/Admin/Labels.php:40
+msgid "Removes the global styles of the site editor. Block themes depend on them."
+msgstr "Retire les styles globaux de l’éditeur de site. Les thèmes basés sur des blocs en dépendent."
+
+#: src/Admin/Labels.php:41
+msgid "Remove the emoji scripts"
+msgstr "Retirer les scripts d’emojis"
+
+#: src/Admin/Labels.php:41
+msgid "Removes the emoji scripts and styles of WordPress."
+msgstr "Retire les scripts et les styles d’emojis de WordPress."
+
+#: src/Admin/Labels.php:42
+msgid "Clean the header of the pages"
+msgstr "Nettoyer l’en-tête des pages"
+
+#: src/Admin/Labels.php:42
+msgid "Removes links that most sites do not use from the header."
+msgstr "Retire de l’en-tête des liens que la plupart des sites n’utilisent pas."
+
+#: src/Admin/Labels.php:43
+msgid "Remove the version from CSS and JS addresses"
+msgstr "Retirer la version des adresses CSS et JS"
+
+#: src/Admin/Labels.php:43
+msgid "Removes ver= from CSS and JS files of this site on the public pages. Browsers may keep old files after an update."
+msgstr "Retire ver= des fichiers CSS et JS de ce site sur les pages publiques. Les navigateurs peuvent garder d’anciens fichiers après une mise à jour."
+
+#: src/Admin/Labels.php:44
+msgid "Hide login errors"
+msgstr "Masquer les erreurs de connexion"
+
+#: src/Admin/Labels.php:44
+msgid "Uses the same message whether the account exists or not. Messages of other plugins stay."
+msgstr "Utilise le même message, que le compte existe ou non. Les messages des autres extensions restent."
+
+#: src/Admin/Labels.php:45
+msgid "Block RSS and Atom feeds"
+msgstr "Bloquer les flux RSS et Atom"
+
+#: src/Admin/Labels.php:45
+msgid "Answers 410 to the feeds of WordPress and removes their links. Feeds of other plugins stay."
+msgstr "Répond 410 aux flux de WordPress et retire leurs liens. Les flux des autres extensions restent."
+
+#: src/Admin/Labels.php:46
+msgid "Hide the admin bar on the public pages"
+msgstr "Masquer la barre d’administration sur les pages publiques"
+
+#: src/Admin/Labels.php:46
+msgid "Hides it for everyone, except for the roles checked below."
+msgstr "La masque pour tout le monde, sauf pour les rôles cochés ci-dessous."
+
+#: src/Admin/Labels.php:47
+msgid "Roles that keep the admin bar"
+msgstr "Rôles qui conservent la barre d’administration"
+
+#: src/Admin/Labels.php:48
+msgid "Block the multisite signup page"
+msgstr "Bloquer la page d’inscription du multisite"
+
+#: src/Admin/Labels.php:48
+msgid "Visitors can no longer open the signup page of the network."
+msgstr "Les visiteurs ne peuvent plus ouvrir la page d’inscription du réseau."
+
+#: src/Admin/Labels.php:49
+msgid "Remove the X-Pingback header"
+msgstr "Retirer l’en-tête X-Pingback"
+
+#: src/Admin/Labels.php:49
+msgid "Removes the header from the answers of the pages."
+msgstr "Retire l’en-tête des réponses des pages."
+
+#: src/Admin/Labels.php:50
+msgid "Disable the sitemap cache of Rank Math"
+msgstr "Désactiver le cache du plan de site de Rank Math"
+
+#: src/Admin/Labels.php:50
+msgid "Only for sites with Rank Math."
+msgstr "Seulement pour les sites avec Rank Math."
+
+#: src/Admin/Labels.php:51
+msgid "Block PHP files in the uploads folder"
+msgstr "Bloquer les fichiers PHP dans le dossier uploads"
+
+#: src/Admin/Labels.php:51
+msgid "Writes an .htaccess rule in the uploads folder. A file that this plugin did not write is never changed."
+msgstr "Écrit une règle .htaccess dans le dossier uploads. Un fichier que cette extension n’a pas écrit n’est jamais modifié."
+
+#: src/Admin/Labels.php:52
+msgid "Remove the WordPress readme.html file"
+msgstr "Retirer le fichier readme.html de WordPress"
+
+#: src/Admin/Labels.php:52
+msgid "The file shows the WordPress version."
+msgstr "Ce fichier montre la version de WordPress."
+
+#: src/Admin/Labels.php:53
+msgid "Alternative text of images"
+msgstr "Texte alternatif des images"
+
+#: src/Admin/Labels.php:53
+msgid "Uses the alternative text saved in the media library when an image in the content has no alt attribute. Images with an empty alt stay as they are. Once turned off, this option no longer appears."
+msgstr "Utilise le texte alternatif enregistré dans la médiathèque lorsqu’une image du contenu n’a pas d’attribut alt. Les images dont l’alt est vide restent telles quelles. Une fois désactivée, cette option n’apparaît plus."
+
+#: src/Admin/Labels.php:54
+msgid "Add noreferrer, noopener and external to external links"
+msgstr "Ajouter noreferrer, noopener et external aux liens externes"
+
+#: src/Admin/Labels.php:54
+msgid "Adds rel=\"noreferrer noopener external\" to the external links of the public pages."
+msgstr "Ajoute rel=\"noreferrer noopener external\" aux liens externes des pages publiques."
+
+#: src/Admin/Labels.php:55
+msgid "Add nofollow to external links"
+msgstr "Ajouter nofollow aux liens externes"
+
+#: src/Admin/Labels.php:55
+msgid "Adds rel=\"nofollow\" to the external links of the public pages."
+msgstr "Ajoute rel=\"nofollow\" aux liens externes des pages publiques."
+
+#: src/Admin/Labels.php:56
+msgid "Open external links in a new tab"
+msgstr "Ouvrir les liens externes dans un nouvel onglet"
+
+#: src/Admin/Labels.php:56
+msgid "Adds target=\"_blank\" to the external links of the public pages."
+msgstr "Ajoute target=\"_blank\" aux liens externes des pages publiques."
+
+#: src/Admin/Labels.php:57
+msgid "Count the addresses that do not exist (404)"
+msgstr "Compter les adresses qui n’existent pas (404)"
+
+#: src/Admin/Labels.php:58
+msgid "Count AI agents and people sent by AI sites"
+msgstr "Compter les agents d’IA et les personnes envoyées par des sites d’IA"
+
+#: src/Admin/Labels.php:59
+msgid "Sitemap of this plugin"
+msgstr "Plan de site de cette extension"
+
+#: src/Admin/Labels.php:60
+msgid "Days to undo a change"
+msgstr "Jours pour annuler une modification"
+
+#: src/Admin/Labels.php:60
+msgid "From 7 to 365. After that, the previous value is deleted."
+msgstr "De 7 à 365. Ensuite, la valeur précédente est supprimée."
+
+#: src/Admin/Labels.php:61
+msgid "Days of a file in quarantine that has a deadline"
+msgstr "Jours en quarantaine d’un fichier qui a une échéance"
+
+#: src/Admin/Labels.php:61
+msgid "From 7 to 365. After that, and 7 days after the notice in the panel, the file is deleted. Media and files you send to the quarantine have no deadline: they stay until you restore them. The copy made before the location is erased follows the days of the history."
+msgstr "De 7 à 365. Ensuite, et 7 jours après l’avis dans l’administration, le fichier est supprimé. Les médias et les fichiers que vous mettez en quarantaine n’ont pas d’échéance : ils restent jusqu’à ce que vous les restauriez. La copie faite avant d’effacer la localisation suit les jours de l’historique."
+
+#: src/Admin/Labels.php:62
+msgid "Schedule of the routines"
+msgstr "Planification des routines"
+
+#: src/Admin/Labels.php:85
+msgid "Content of a post"
+msgstr "Contenu d’une publication"
+
+#: src/Admin/Labels.php:86
+msgid "Broken featured images"
+msgstr "Images mises en avant cassées"
+
+#: src/Admin/Labels.php:87 src/Admin/Menu.php:59
+msgid "Files of the site"
+msgstr "Fichiers du site"
+
+#: src/Admin/Labels.php:88
+msgid "Database cleanup"
+msgstr "Nettoyage de la base de données"
+
+#: src/Admin/Labels.php:89
+msgid "Unused media"
+msgstr "Médias inutilisés"
+
+#: src/Admin/Labels.php:90
+msgid "Rename featured images"
+msgstr "Renommer les images mises en avant"
+
+#: src/Admin/Labels.php:91
+msgid "Files unknown to the library"
+msgstr "Fichiers inconnus de la médiathèque"
+
+#: src/Admin/Labels.php:92
+msgid "Image fields"
+msgstr "Champs des images"
+
+#: src/Admin/Labels.php:93
+msgid "Location of images"
+msgstr "Localisation des images"
+
+#: src/Admin/Labels.php:94 src/Modules/Content/Screen.php:310 src/Modules/Content/Screen.php:319
+msgid "Alternative text"
+msgstr "Texte alternatif"
+
+#: src/Admin/Labels.php:95
+msgid "Broken links"
+msgstr "Liens cassés"
+
+#: src/Admin/Labels.php:96
+msgid "Broken images"
+msgstr "Images cassées"
+
+#: src/Admin/Labels.php:97 src/Admin/Menu.php:66 src/Cli/Commands.php:565 src/Health/SiteHealth.php:154
+msgid "Migration"
+msgstr "Migration"
+
+#: src/Admin/Labels.php:98
+msgid "404 log"
+msgstr "Journal 404"
+
+#: src/Admin/Labels.php:111
+msgid "Waiting for an answer"
+msgstr "En attente de réponse"
+
+#: src/Admin/Labels.php:111
+msgid "On"
+msgstr "Activé"
+
+#: src/Admin/Labels.php:111 src/Admin/Labels.php:203
+msgid "Off"
+msgstr "Désactivé"
+
+#: src/Admin/Labels.php:133 src/Admin/Labels.php:165 src/Admin/Ui.php:205
+msgid "Done"
+msgstr "Terminé"
+
+#: src/Admin/Labels.php:134
+msgid "Undone"
+msgstr "Annulé"
+
+#: src/Admin/Labels.php:135
+msgid "Failed, nothing changed"
+msgstr "Échec, rien n’a changé"
+
+#: src/Admin/Labels.php:136
+msgid "Needs review"
+msgstr "À examiner"
+
+#: src/Admin/Labels.php:137
+msgid "Noted, without undo"
+msgstr "Consigné, sans annulation possible"
+
+#: src/Admin/Labels.php:138
+msgid "Started, not finished"
+msgstr "Commencé, non terminé"
+
+#: src/Admin/Labels.php:139
+msgid "Being undone"
+msgstr "Annulation en cours"
+
+#: src/Admin/Labels.php:162
+msgid "Waiting"
+msgstr "En attente"
+
+#: src/Admin/Labels.php:163
+msgid "Running"
+msgstr "En cours"
+
+#: src/Admin/Labels.php:164
+msgid "Waiting for confirmation"
+msgstr "En attente de confirmation"
+
+#: src/Admin/Labels.php:166
+msgid "Failed"
+msgstr "Échec"
+
+#: src/Admin/Labels.php:167
+msgid "Stopped by errors"
+msgstr "Arrêté par des erreurs"
+
+#: src/Admin/Labels.php:168
+msgid "Cancelled"
+msgstr "Abandonné"
+
+#: src/Admin/Labels.php:169
+msgid "Expired"
+msgstr "Expiré"
+
+#: src/Admin/Labels.php:184
+msgid "Plan"
+msgstr "Plan"
+
+#: src/Admin/Labels.php:185
+msgid "Cleanup"
+msgstr "Nettoyage"
+
+#. translators: %s: e-mail.
+#: src/Admin/Labels.php:186 src/Modules/Digest/Digest.php:125 src/Modules/Digest/Digest.php:134 src/Modules/Maintenance/Screen.php:221
+msgid "Summary by e-mail"
+msgstr "Récapitulatif par e-mail"
+
+#: src/Admin/Labels.php:187 src/Admin/LinksScreen.php:53 src/Jobs/Scheduler.php:49
+msgid "Index of links"
+msgstr "Index des liens"
+
+#: src/Admin/Labels.php:188
+msgid "Check of links and images"
+msgstr "Vérification des liens et des images"
+
+#: src/Admin/Labels.php:189
+msgid "Rename of a featured image"
+msgstr "Renommage d’une image mise en avant"
+
+#: src/Admin/Labels.php:190
+msgid "Reading of the pages"
+msgstr "Lecture des pages"
+
+#: src/Admin/Labels.php:204
+msgid "Every day"
+msgstr "Tous les jours"
+
+#: src/Admin/Labels.php:205
+msgid "Every week"
+msgstr "Toutes les semaines"
+
+#: src/Admin/Labels.php:218
+msgid "Certain"
+msgstr "Certain"
+
+#: src/Admin/Labels.php:219
+msgid "Likely"
+msgstr "Probable"
+
+#: src/Admin/Labels.php:220
+msgid "Uncertain: check it first"
+msgstr "Incertain : à vérifier d’abord"
+
+#: src/Admin/Labels.php:235
+msgid "Old revisions"
+msgstr "Anciennes révisions"
+
+#: src/Admin/Labels.php:236
+msgid "Content in the trash"
+msgstr "Contenu dans la corbeille"
+
+#: src/Admin/Labels.php:237
+msgid "Comments in the trash"
+msgstr "Commentaires dans la corbeille"
+
+#: src/Admin/Labels.php:238
+msgid "Expired transients"
+msgstr "Transients expirés"
+
+#: src/Admin/Labels.php:239
+msgid "Posts"
+msgstr "Publications"
+
+#: src/Admin/Labels.php:240 src/Admin/SettingsScreen.php:100 src/Admin/SettingsScreen.php:150
+msgid "Images"
+msgstr "Images"
+
+#: src/Admin/Labels.php:241 src/Admin/Menu.php:59 src/Admin/Menu.php:92
+msgid "Files"
+msgstr "Fichiers"
+
+#: src/Admin/Labels.php:243
+msgid "Records"
+msgstr "Enregistrements"
+
+#: src/Admin/Labels.php:258
+msgid "Internal link"
+msgstr "Lien interne"
+
+#: src/Admin/Labels.php:259
+msgid "External link"
+msgstr "Lien externe"
+
+#: src/Admin/Labels.php:260 src/Modules/Content/Screen.php:319
+msgid "Image"
+msgstr "Image"
+
+#: src/Admin/Labels.php:261
+msgid "Featured image"
+msgstr "Image mise en avant"
+
+#: src/Admin/Labels.php:262 src/Admin/Labels.php:282
+msgid "Invalid address"
+msgstr "Adresse non valide"
+
+#: src/Admin/Labels.php:277 src/Admin/LinksScreen.php:63 src/Admin/LinksScreen.php:116
+msgid "Not checked"
+msgstr "Non vérifiée"
+
+#: src/Admin/Labels.php:278 src/Admin/LinksScreen.php:62 src/Admin/LinksScreen.php:117
+msgid "Working"
+msgstr "Fonctionne"
+
+#: src/Admin/Labels.php:279 src/Admin/Menu.php:57
+msgid "Not found (404)"
+msgstr "Introuvable (404)"
+
+#: src/Admin/Labels.php:280
+msgid "Removed (410)"
+msgstr "Retirée (410)"
+
+#: src/Admin/Labels.php:281
+msgid "The domain does not exist"
+msgstr "Le domaine n’existe pas"
+
+#: src/Admin/Labels.php:283
+msgid "The domain could not be looked up"
+msgstr "Impossible d’interroger le domaine"
+
+#: src/Admin/Labels.php:284
+msgid "Connection refused or interrupted"
+msgstr "Connexion refusée ou interrompue"
+
+#: src/Admin/Labels.php:285
+msgid "Certificate or secure connection error"
+msgstr "Erreur de certificat ou de connexion sécurisée"
+
+#: src/Admin/Labels.php:286
+msgid "No answer in time"
+msgstr "Délai de réponse dépassé"
+
+#: src/Admin/Labels.php:287
+msgid "The site refuses automatic checks"
+msgstr "Le site refuse les vérifications automatiques"
+
+#: src/Admin/Labels.php:288
+msgid "Too many requests (429)"
+msgstr "Trop de requêtes (429)"
+
+#: src/Admin/Labels.php:289
+msgid "Server error (5xx)"
+msgstr "Erreur du serveur (5xx)"
+
+#: src/Admin/Labels.php:290
+msgid "Too many redirects"
+msgstr "Trop de redirections"
+
+#: src/Admin/Labels.php:291
+msgid "Internal network address, not requested"
+msgstr "Adresse de réseau interne, non interrogée"
+
+#: src/Admin/Labels.php:292
+msgid "This address cannot be checked from here"
+msgstr "Cette adresse ne peut pas être vérifiée d’ici"
+
+#: src/Admin/Labels.php:293
+msgid "Refused by the server"
+msgstr "Refus du serveur"
+
+#: src/Admin/Labels.php:294
+msgid "Post of this site that visitors do not see yet"
+msgstr "Publication de ce site que les visiteurs ne voient pas encore"
+
+#: src/Admin/Labels.php:309
+msgid "Create the tables"
+msgstr "Créer les tables"
+
+#: src/Admin/Labels.php:310
+msgid "Copy the settings"
+msgstr "Copier les réglages"
+
+#: src/Admin/Labels.php:311
+msgid "Remove old copies of translations"
+msgstr "Retirer les anciennes copies des traductions"
+
+#: src/Admin/Labels.php:312
+msgid "Add up the old 404 log"
+msgstr "Totaliser l’ancien journal 404"
+
+#: src/Admin/Labels.php:313
+msgid "Add up the old AI log"
+msgstr "Totaliser l’ancien journal IA"
+
+#: src/Admin/LinksScreen.php:39
+msgid "Remove broken links"
+msgstr "Retirer les liens cassés"
+
+#: src/Admin/LinksScreen.php:39
+msgid "Only addresses that failed on two different days. The link leaves and its text stays; the rest of the content keeps every byte."
+msgstr "Seulement les adresses qui ont échoué sur deux jours différents. Le lien disparaît et son texte reste ; le reste du contenu est conservé octet pour octet."
+
+#: src/Admin/LinksScreen.php:40
+msgid "Remove broken images"
+msgstr "Retirer les images cassées"
+
+#: src/Admin/LinksScreen.php:40
+msgid "Only images that answered 404 or 410 on two different days. Each address is asked again before leaving."
+msgstr "Seulement les images qui ont répondu 404 ou 410 sur deux jours différents. Chaque adresse est interrogée à nouveau avant le retrait."
+
+#: src/Admin/LinksScreen.php:41
+msgid "Remove broken featured images"
+msgstr "Retirer les images mises en avant cassées"
+
+#: src/Admin/LinksScreen.php:41
+msgid "Only featured images whose file answered 404 or 410 on two different days. The post stays without a featured image."
+msgstr "Seulement les images mises en avant dont le fichier a répondu 404 ou 410 sur deux jours différents. La publication reste sans image mise en avant."
+
+#: src/Admin/LinksScreen.php:55
+msgid "The index of links was not built yet: except for the featured image, the lists are empty or incomplete until it is."
+msgstr "L’index des liens n’a pas encore été construit : sauf pour l’image mise en avant, les listes sont vides ou incomplètes d’ici là."
+
+#. translators: 1: date, 2: number.
+#: src/Admin/LinksScreen.php:58
+#, php-format
+msgid "Index built on %1$s. Changes waiting to be read: %2$s."
+msgstr "Index construit le %1$s. Modifications en attente de lecture : %2$s."
+
+#: src/Admin/LinksScreen.php:60
+msgid "Situation of the addresses"
+msgstr "Situation des adresses"
+
+#: src/Admin/LinksScreen.php:64
+msgid "Waiting for the second day"
+msgstr "En attente du deuxième jour"
+
+#: src/Admin/LinksScreen.php:65 src/Admin/LinksScreen.php:115
+msgid "Not confirmed"
+msgstr "Non confirmées"
+
+#: src/Admin/LinksScreen.php:66
+msgid "Broken"
+msgstr "Cassées"
+
+#: src/Admin/LinksScreen.php:70
+msgid "The index does not see links in menus, widgets, templates, synced patterns and shortcodes. A link is only shown as broken after failing on two different days; checking makes requests to the sites of the links."
+msgstr "L’index ne voit pas les liens dans les menus, les widgets, les modèles, les compositions synchronisées et les codes courts. Un lien n’est signalé comme cassé qu’après avoir échoué sur deux jours différents ; la vérification envoie des requêtes aux sites des liens."
+
+#: src/Admin/LinksScreen.php:80
+msgid "Build the index again"
+msgstr "Reconstruire l’index"
+
+#: src/Admin/LinksScreen.php:80
+msgid "Check the links and images"
+msgstr "Vérifier les liens et les images"
+
+#: src/Admin/LinksScreen.php:84 src/Admin/PlanForm.php:363 src/Modules/Maintenance/Screen.php:256
+msgid "Continue"
+msgstr "Continuer"
+
+#: src/Admin/LinksScreen.php:113
+msgid "Broken (two days)"
+msgstr "Cassées (deux jours)"
+
+#: src/Admin/LinksScreen.php:114
+msgid "Failed once, waiting for the second day"
+msgstr "Un échec, en attente du deuxième jour"
+
+#: src/Admin/LinksScreen.php:139 src/Admin/LinksScreen.php:141
+msgid "Addresses found in the content"
+msgstr "Adresses trouvées dans le contenu"
+
+#: src/Admin/LinksScreen.php:140
+msgid "Situation"
+msgstr "Situation"
+
+#: src/Admin/LinksScreen.php:141 src/Modules/Content/Audit.php:83 src/Modules/Maintenance/Screen.php:183 src/Modules/Traffic/NotFoundScreen.php:191
+msgid "Address"
+msgstr "Adresse"
+
+#: src/Admin/LinksScreen.php:141 src/Modules/Content/Audit.php:83 src/Modules/Content/Screen.php:240 src/Modules/Content/Screen.php:262
+msgid "Type"
+msgstr "Type"
+
+#: src/Admin/LinksScreen.php:141
+msgid "Days of failure"
+msgstr "Jours d’échec"
+
+#: src/Admin/LinksScreen.php:141
+msgid "Post"
+msgstr "Publication"
+
+#: src/Admin/Menu.php:53 src/Admin/Menu.php:88
+msgid "Overview"
+msgstr "Vue d’ensemble"
+
+#: src/Admin/Menu.php:54
+msgid "Content audit"
+msgstr "Audit du contenu"
+
+#: src/Admin/Menu.php:54
+msgid "Audit"
+msgstr "Audit"
+
+#: src/Admin/Menu.php:55
+msgid "Links and images"
+msgstr "Liens et images"
+
+#: src/Admin/Menu.php:56 src/Admin/Menu.php:90
+msgid "Media"
+msgstr "Médias"
+
+#: src/Admin/Menu.php:57
+msgid "Addresses not found (404)"
+msgstr "Adresses introuvables (404)"
+
+#: src/Admin/Menu.php:58
+msgid "AI agents and sites"
+msgstr "Agents et sites d’IA"
+
+#: src/Admin/Menu.php:58 src/Modules/Bots/Screen.php:140 src/Modules/Bots/Screen.php:149
+msgid "AI agents"
+msgstr "Agents d’IA"
+
+#: src/Admin/Menu.php:60 src/Admin/Menu.php:93
+msgid "Maintenance"
+msgstr "Maintenance"
+
+#: src/Admin/Menu.php:62 src/Cli/Commands.php:72
+msgid "Quarantine"
+msgstr "Quarantaine"
+
+#: src/Admin/Menu.php:63
+msgid "Queue and schedule"
+msgstr "File d’attente et planification"
+
+#: src/Admin/Menu.php:64
+msgid "Options"
+msgstr "Options"
+
+#: src/Admin/Menu.php:65
+msgid "Import and export"
+msgstr "Importation et exportation"
+
+#: src/Admin/Menu.php:89 src/Modules/Files/FilesScreen.php:166
+msgid "Content"
+msgstr "Contenu"
+
+#: src/Admin/Menu.php:91
+msgid "Traffic"
+msgstr "Trafic"
+
+#: src/Admin/MigrationScreen.php:39
+msgid "Going back to the previous version"
+msgstr "Revenir à la version précédente"
+
+#: src/Admin/MigrationScreen.php:39
+msgid "The options keep the names and values of the previous versions, so version 2.6.48 can be installed over this one without losing settings. The history, the quarantine and the totals by day stay in the database until the plugin is deleted."
+msgstr "Les options gardent les noms et les valeurs des versions précédentes : la version 2.6.48 peut donc être installée par-dessus celle-ci sans perte de réglages. L’historique, la quarantaine et les totaux par jour restent dans la base de données jusqu’à la suppression de l’extension."
+
+#. translators: %s: version.
+#: src/Admin/MigrationScreen.php:51 src/Admin/MigrationScreen.php:63
+msgid "Steps"
+msgstr "Étapes"
+
+#. translators: %s: version.
+#: src/Admin/MigrationScreen.php:51
+msgid "New installation: there was nothing to bring."
+msgstr "Nouvelle installation : il n’y avait rien à reprendre."
+
+#. translators: %s: version.
+#: src/Admin/MigrationScreen.php:51
+#, php-format
+msgid "From version %s."
+msgstr "Depuis la version %s."
+
+#: src/Admin/MigrationScreen.php:63
+msgid "Step"
+msgstr "Étape"
+
+#: src/Admin/MigrationScreen.php:63
+msgid "Items"
+msgstr "Éléments"
+
+#: src/Admin/MigrationScreen.php:63
+msgid "Error"
+msgstr "Erreur"
+
+#: src/Admin/MigrationScreen.php:65 src/Migration/Screen.php:54 src/Migration/Screen.php:87
+msgid "Try again"
+msgstr "Réessayer"
+
+#: src/Admin/MigrationScreen.php:77
+msgid "Adjustments turned on by a previous version"
+msgstr "Ajustements activés par une version précédente"
+
+#: src/Admin/MigrationScreen.php:79
+msgid "None is waiting for an answer."
+msgstr "Aucun n’est en attente de réponse."
+
+#: src/Admin/MigrationScreen.php:83
+msgid "A previous version turned on the adjustments below without asking. Nothing changes until you answer; what you turn off can be undone in the history."
+msgstr "Une version précédente a activé les ajustements ci-dessous sans rien demander. Rien ne change avant votre réponse ; ce que vous désactivez peut être annulé dans l’historique."
+
+#: src/Admin/MigrationScreen.php:91
+msgid "Keep"
+msgstr "Conserver"
+
+#: src/Admin/MigrationScreen.php:92
+msgid "Turn off"
+msgstr "Désactiver"
+
+#: src/Admin/MigrationScreen.php:103
+msgid "Adjustments"
+msgstr "Ajustements"
+
+#: src/Admin/MigrationScreen.php:103
+msgid "Adjustment"
+msgstr "Ajustement"
+
+#: src/Admin/MigrationScreen.php:103
+msgid "What it does"
+msgstr "Ce qu’il fait"
+
+#. translators: %s: number of adjustments.
+#: src/Admin/MigrationScreen.php:103 src/Admin/Waiting.php:65
+msgid "Answer"
+msgstr "Répondre"
+
+#: src/Admin/MigrationScreen.php:114
+msgid "Logs of previous versions"
+msgstr "Journaux des versions précédentes"
+
+#: src/Admin/MigrationScreen.php:116
+msgid "There is nothing left of them."
+msgstr "Il n’en reste rien."
+
+#. translators: 1: number of rows, 2: date.
+#: src/Admin/MigrationScreen.php:121
+#, php-format
+msgid "%1$s row, already added up by day. It will be deleted on %2$s, with the IP addresses, countries and browsers that previous versions kept."
+msgid_plural "%1$s rows, already added up by day. They will be deleted on %2$s, with the IP addresses, countries and browsers that previous versions kept."
+msgstr[0] "%1$s ligne, déjà totalisée par jour. Elle sera supprimée le %2$s, avec les adresses IP, les pays et les navigateurs que les versions précédentes conservaient."
+msgstr[1] "%1$s lignes, déjà totalisées par jour. Elles seront supprimées le %2$s, avec les adresses IP, les pays et les navigateurs que les versions précédentes conservaient."
+
+#: src/Admin/MigrationScreen.php:122 src/Migration/Screen.php:63
+msgid "Delete now"
+msgstr "Supprimer maintenant"
+
+#: src/Admin/MigrationScreen.php:122
+msgid "Delete the old logs now? It cannot be undone."
+msgstr "Supprimer maintenant les anciens journaux ? Cette action est irréversible."
+
+#: src/Admin/Overview.php:58
+msgid "Broken links and images"
+msgstr "Liens et images cassés"
+
+#: src/Admin/Overview.php:58
+msgid "Failed on two different days"
+msgstr "En échec sur deux jours différents"
+
+#: src/Admin/Overview.php:58
+msgid "Index not built yet"
+msgstr "Index pas encore construit"
+
+#: src/Admin/Overview.php:72
+msgid "In 30 days"
+msgstr "En 30 jours"
+
+#: src/Admin/Overview.php:73
+msgid "The log is off"
+msgstr "Le journal est désactivé"
+
+#: src/Admin/Overview.php:74
+msgid "Requests not found (404)"
+msgstr "Requêtes vers des adresses introuvables (404)"
+
+#: src/Admin/Overview.php:75
+msgid "Pages opened by AI agents"
+msgstr "Pages ouvertes par des agents d’IA"
+
+#: src/Admin/Overview.php:77 src/Admin/QuarantineScreen.php:43 src/Health/SiteHealth.php:170
+msgid "Files in quarantine"
+msgstr "Fichiers en quarantaine"
+
+#: src/Admin/Overview.php:79
+msgid "Open tasks in the queue"
+msgstr "Tâches ouvertes dans la file d’attente"
+
+#: src/Admin/Overview.php:79
+msgid "They go on by themselves"
+msgstr "Elles se poursuivent toutes seules"
+
+#: src/Admin/Overview.php:79
+msgid "Nothing is running"
+msgstr "Rien n’est en cours"
+
+#: src/Admin/Overview.php:80
+msgid "Now"
+msgstr "Maintenant"
+
+#: src/Admin/Overview.php:95
+msgid "Posts without featured image, links or alternative text, with CSV."
+msgstr "Publications sans image mise en avant, sans liens ou sans texte alternatif, avec CSV."
+
+#: src/Admin/Overview.php:96
+msgid "Broken links and images of the content, checked in a queue."
+msgstr "Liens et images cassés du contenu, vérifiés dans une file d’attente."
+
+#: src/Admin/Overview.php:97
+msgid "Unused images to the quarantine, file names, unknown files and location of pictures."
+msgstr "Images inutilisées vers la quarantaine, noms de fichiers, fichiers inconnus et localisation des photos."
+
+#: src/Admin/Overview.php:98
+msgid "Addresses that visitors asked for and do not exist."
+msgstr "Adresses demandées par les visiteurs et qui n’existent pas."
+
+#: src/Admin/Overview.php:99
+msgid "AI agents that open pages, and people sent by AI sites."
+msgstr "Agents d’IA qui ouvrent des pages et personnes envoyées par des sites d’IA."
+
+#: src/Admin/Overview.php:100
+msgid "robots.txt, ads.txt and llms.txt, with versions."
+msgstr "robots.txt, ads.txt et llms.txt, avec versions."
+
+#: src/Admin/Overview.php:101
+msgid "Pages compared before and after an update, database cleanup and weekly summary."
+msgstr "Pages comparées avant et après une mise à jour, nettoyage de la base de données et récapitulatif hebdomadaire."
+
+#: src/Admin/Overview.php:102
+msgid "What was changed, by whom, and the undo."
+msgstr "Ce qui a été modifié, par qui, et l’annulation."
+
+#: src/Admin/Overview.php:103
+msgid "What starts turned off: adjustments of WordPress, images, links and logs."
+msgstr "Ce qui est désactivé au départ : ajustements de WordPress, images, liens et journaux."
+
+#: src/Admin/Overview.php:109
+msgid "All the areas"
+msgstr "Toutes les sections"
+
+#: src/Admin/PlanForm.php:110 src/Cli/Commands.php:489
+msgid "The plan could not be made."
+msgstr "Impossible d’établir le plan."
+
+#: src/Admin/PlanForm.php:160
+msgid "The list was discarded. Nothing was changed."
+msgstr "La liste a été écartée. Rien n’a été modifié."
+
+#. translators: 1: changes undone, 2: changes that could not be undone, 3: reason of the first one.
+#: src/Admin/PlanForm.php:182
+#, php-format
+msgid "Undone: %1$d. Not possible: %2$d. %3$s"
+msgstr "Annulées : %1$d. Impossibles : %2$d. %3$s"
+
+#. translators: %d: number of changes.
+#: src/Admin/PlanForm.php:186
+#, php-format
+msgid "%d change was not undone yet. Use the button again."
+msgid_plural "%d changes were not undone yet. Use the button again."
+msgstr[0] "%d modification n’a pas encore été annulée. Utilisez à nouveau le bouton."
+msgstr[1] "%d modifications n’ont pas encore été annulées. Utilisez à nouveau le bouton."
+
+#. translators: %d: number of changes.
+#: src/Admin/PlanForm.php:189 src/Cli/Commands.php:228
+#, php-format
+msgid "%d change undone."
+msgid_plural "%d changes undone."
+msgstr[0] "%d modification annulée."
+msgstr[1] "%d modifications annulées."
+
+#: src/Admin/PlanForm.php:212 src/Cli/Commands.php:567
+msgid "Read-only mode until the migration ends."
+msgstr "Mode lecture seule jusqu’à la fin de la migration."
+
+#: src/Admin/PlanForm.php:212
+msgid "Your account can see this screen, and cannot run this routine."
+msgstr "Votre compte peut voir cet écran, mais ne peut pas exécuter cette routine."
+
+#: src/Admin/PlanForm.php:229 src/Admin/TransferScreen.php:35
+msgid "Only lists. Nothing changes before you confirm."
+msgstr "Se contente de lister. Rien ne change avant votre confirmation."
+
+#: src/Admin/PlanForm.php:230 src/Admin/TransferScreen.php:35 src/Admin/Ui.php:188 src/Admin/Welcome.php:98 src/Modules/Files/FilesScreen.php:169
+msgid "Simulate"
+msgstr "Simuler"
+
+#. translators: %s: time, like "6 days".
+#: src/Admin/PlanForm.php:258
+#, php-format
+msgid "Last change: %s ago."
+msgstr "Dernière modification : il y a %s."
+
+#. translators: %s: time, like "6 days".
+#: src/Admin/PlanForm.php:258
+msgid "No change in the history."
+msgstr "Aucune modification dans l’historique."
+
+#: src/Admin/PlanForm.php:360
+msgid "Doing what was confirmed"
+msgstr "Exécution de ce qui a été confirmé"
+
+#: src/Admin/PlanForm.php:360
+msgid "Simulating"
+msgstr "Simulation en cours"
+
+#: src/Admin/PlanForm.php:364
+msgid "Stop here"
+msgstr "Arrêter ici"
+
+#: src/Admin/PlanForm.php:364 src/Admin/PlanForm.php:499
+msgid "Discard this list"
+msgstr "Écarter cette liste"
+
+#: src/Admin/PlanForm.php:373
+msgid "This list is no longer valid. Simulate again."
+msgstr "Cette liste n’est plus valide. Simulez à nouveau."
+
+#. translators: 1: items done, 2: items skipped, 3: items with error.
+#: src/Admin/PlanForm.php:394
+#, php-format
+msgid "Done: %1$d. Skipped because they changed: %2$d. Errors: %3$d."
+msgstr "Traités : %1$d. Ignorés parce qu’ils ont changé : %2$d. Erreurs : %3$d."
+
+#: src/Admin/PlanForm.php:406
+msgid "Everything is back in place"
+msgstr "Tout est revenu en place"
+
+#. translators: %d: number of items.
+#: src/Admin/PlanForm.php:409
+#, php-format
+msgid "%d item done"
+msgid_plural "%d items done"
+msgstr[0] "%d élément traité"
+msgstr[1] "%d éléments traités"
+
+#. translators: 1: number of changes, 2: date and hour.
+#: src/Admin/PlanForm.php:421
+#, php-format
+msgid "%1$d change is in the history, with the previous value. It can be undone until %2$s."
+msgid_plural "%1$d changes are in the history, with the previous value. They can be undone until %2$s."
+msgstr[0] "%1$d modification est dans l’historique, avec la valeur précédente. Elle peut être annulée jusqu’au %2$s."
+msgstr[1] "%1$d modifications sont dans l’historique, avec la valeur précédente. Elles peuvent être annulées jusqu’au %2$s."
+
+#. translators: %d: number of changes.
+#: src/Admin/PlanForm.php:425
+#, php-format
+msgid "%d change of this batch was undone."
+msgid_plural "%d changes of this batch were undone."
+msgstr[0] "%d modification de ce lot a été annulée."
+msgstr[1] "%d modifications de ce lot ont été annulées."
+
+#: src/Admin/PlanForm.php:429
+msgid "Undo this batch"
+msgstr "Annuler ce lot"
+
+#: src/Admin/PlanForm.php:432
+msgid "See it in the history"
+msgstr "Voir dans l’historique"
+
+#: src/Admin/PlanForm.php:435
+msgid "See the quarantine"
+msgstr "Voir la quarantaine"
+
+#: src/Admin/PlanForm.php:437
+msgid "Back to the routines"
+msgstr "Retour aux routines"
+
+#. translators: %d: number of items.
+#: src/Admin/PlanForm.php:486
+#, php-format
+msgid "Simulation: %d item"
+msgid_plural "Simulation: %d items"
+msgstr[0] "Simulation : %d élément"
+msgstr[1] "Simulation : %d éléments"
+
+#: src/Admin/PlanForm.php:488
+msgid "Nothing to change."
+msgstr "Rien à modifier."
+
+#: src/Admin/PlanForm.php:489
+msgid "Close"
+msgstr "Fermer"
+
+#. translators: %s: hour.
+#: src/Admin/PlanForm.php:497
+#, php-format
+msgid "Nothing was changed yet. Check the list, choose, and confirm until %s."
+msgstr "Rien n’a encore été modifié. Vérifiez la liste, choisissez et confirmez avant %s."
+
+#: src/Admin/PlanForm.php:498
+msgid "What is uncertain is never selected for you."
+msgstr "Ce qui est incertain n’est jamais sélectionné à votre place."
+
+#. translators: %d: number of items.
+#: src/Admin/PlanForm.php:504
+#, php-format
+msgid "There are more: one simulation has at most %d items."
+msgstr "Il y en a d’autres : une simulation contient %d éléments au maximum."
+
+#: src/Admin/PlanForm.php:518
+msgid "Whole groups, with the items of every page"
+msgstr "Groupes entiers, avec les éléments de toutes les pages"
+
+#. translators: 1: kind of item, 2: number of items.
+#: src/Admin/PlanForm.php:522
+#, php-format
+msgid "%1$s: %2$s"
+msgstr "%1$s : %2$s"
+
+#. translators: 1: kind of item, 2: number of items.
+#: src/Admin/PlanForm.php:522
+msgid "uncertain"
+msgstr "cas incertains"
+
+#. translators: 1: page, 2: number of pages.
+#: src/Admin/PlanForm.php:526
+#, php-format
+msgid "Page %1$d of %2$d. In the list below, only the items of this page are chosen one by one, and the choice is lost when the page changes: confirm first."
+msgstr "Page %1$d sur %2$d. Dans la liste ci-dessous, seuls les éléments de cette page se choisissent un par un, et le choix est perdu lorsque vous changez de page : confirmez d’abord."
+
+#: src/Admin/PlanForm.php:532
+msgid "Type the number of selected items to confirm"
+msgstr "Saisissez le nombre d’éléments sélectionnés pour confirmer"
+
+#: src/Admin/PlanForm.php:534 src/Admin/Ui.php:190 src/Admin/Welcome.php:100 assets/screens.js:218
+msgid "Confirm"
+msgstr "Confirmer"
+
+#. translators: %d: number of items.
+#: src/Admin/PlanForm.php:546 src/Cli/Commands.php:495
+#, php-format
+msgid "Left out, because the history has no room to keep them: %d."
+msgstr "Laissés de côté, car l’historique n’a plus de place pour les conserver : %d."
+
+#: src/Admin/PlanForm.php:595
+msgid "Items of the simulation"
+msgstr "Éléments de la simulation"
+
+#: src/Admin/PlanForm.php:595 src/Admin/PlanForm.php:599
+msgid "Select"
+msgstr "Sélectionner"
+
+#: src/Admin/PlanForm.php:595 src/Admin/PlanForm.php:606 src/Modules/Maintenance/Screen.php:183 src/Modules/Maintenance/Screen.php:186
+msgid "Before"
+msgstr "Avant"
+
+#: src/Admin/PlanForm.php:595 src/Admin/PlanForm.php:607 src/Modules/Maintenance/Screen.php:183 src/Modules/Maintenance/Screen.php:186
+msgid "After"
+msgstr "Après"
+
+#: src/Admin/PlanForm.php:595 src/Admin/PlanForm.php:613
+msgid "Reason"
+msgstr "Raison"
+
+#: src/Admin/PlanForm.php:603
+msgid "Difference"
+msgstr "Différence"
+
+#: src/Admin/PlanForm.php:603 src/Modules/Files/FilesScreen.php:253
+msgid "Only line breaks or bytes that are not text are different."
+msgstr "Seuls des retours à la ligne ou des octets qui ne sont pas du texte diffèrent."
+
+#: src/Admin/PlanForm.php:631 src/Admin/Ui.php:320
+msgid "Pages of the list"
+msgstr "Pages de la liste"
+
+#. translators: %d: number of the page.
+#: src/Admin/PlanForm.php:634
+#, php-format
+msgid "Page %d"
+msgstr "Page %d"
+
+#: src/Admin/QuarantineScreen.php:45
+msgid "The quarantine is empty."
+msgstr "La quarantaine est vide."
+
+#: src/Admin/QuarantineScreen.php:55
+msgid "What leaves the library stays here until you restore it. A file with a date is only deleted after it, and 7 days after a notice in the panel."
+msgstr "Ce qui quitte la médiathèque reste ici jusqu’à ce que vous le restauriez. Un fichier avec une date n’est supprimé qu’après celle-ci, et 7 jours après un avis dans l’administration."
+
+#. translators: %d: number of the file.
+#: src/Admin/QuarantineScreen.php:68
+#, php-format
+msgid "File %d"
+msgstr "Fichier %d"
+
+#. translators: 1: size, 2: date and hour.
+#: src/Admin/QuarantineScreen.php:78
+#, php-format
+msgid "%1$s, kept since %2$s"
+msgstr "%1$s, conservé depuis le %2$s"
+
+#. translators: %s: date and hour.
+#: src/Admin/QuarantineScreen.php:80
+msgid "Until you restore it"
+msgstr "Jusqu’à ce que vous le restauriez"
+
+#: src/Admin/QuarantineScreen.php:89 src/Cli/Commands.php:262
+msgid "Restore"
+msgstr "Restaurer"
+
+#: src/Admin/QueueScreen.php:53
+msgid "Not yet"
+msgstr "Pas encore"
+
+#: src/Admin/QueueScreen.php:57 src/Admin/QueueScreen.php:58
+msgid "Routines"
+msgstr "Routines"
+
+#: src/Admin/QueueScreen.php:57
+msgid "Routines run in WP-Cron, when someone opens the site. A routine that stopped in the middle goes on from where it was."
+msgstr "Les routines s’exécutent dans WP-Cron, lorsque quelqu’un visite le site. Une routine arrêtée en cours de route reprend là où elle en était."
+
+#: src/Admin/QueueScreen.php:58 src/Cli/Commands.php:316
+msgid "Routine"
+msgstr "Routine"
+
+#: src/Admin/QueueScreen.php:58
+msgid "How often"
+msgstr "Fréquence"
+
+#: src/Admin/QueueScreen.php:58
+msgid "Last time in the queue"
+msgstr "Dernier passage dans la file d’attente"
+
+#: src/Admin/QueueScreen.php:87 src/Admin/SettingsScreen.php:237 src/Modules/Bots/Screen.php:62 src/Modules/Content/Screen.php:310 src/Modules/Legacy/Sitemap/Screen.php:46 src/Modules/Traffic/NotFoundScreen.php:112
+msgid "Save"
+msgstr "Enregistrer"
+
+#: src/Admin/QueueScreen.php:110
+msgid "Run now"
+msgstr "Exécuter maintenant"
+
+#: src/Admin/QueueScreen.php:140 src/Admin/QueueScreen.php:141
+msgid "Queue"
+msgstr "File d’attente"
+
+#: src/Admin/QueueScreen.php:141
+msgid "Task"
+msgstr "Tâche"
+
+#: src/Admin/QueueScreen.php:141 src/Admin/Ui.php:470
+msgid "Progress"
+msgstr "Progression"
+
+#: src/Admin/QueueScreen.php:141
+msgid "Errors"
+msgstr "Erreurs"
+
+#: src/Admin/QueueScreen.php:141
+msgid "Updated"
+msgstr "Dernière mise à jour"
+
+#: src/Admin/QueueScreen.php:186
+msgid "Open"
+msgstr "Ouvrir"
+
+#: src/Admin/QueueScreen.php:189
+msgid "Continue now"
+msgstr "Continuer maintenant"
+
+#: src/Admin/QueueScreen.php:190 src/Modules/Maintenance/Screen.php:264 assets/screens.js:217
+msgid "Cancel"
+msgstr "Abandonner"
+
+#: src/Admin/SettingsScreen.php:99 src/Admin/SettingsScreen.php:127
+msgid "WordPress adjustments"
+msgstr "Ajustements de WordPress"
+
+#: src/Admin/SettingsScreen.php:101 src/Admin/SettingsScreen.php:166 src/Modules/Content/Audit.php:83 src/Modules/Content/Screen.php:262
+msgid "External links"
+msgstr "Liens externes"
+
+#: src/Admin/SettingsScreen.php:102 src/Admin/SettingsScreen.php:178
+msgid "File rules"
+msgstr "Règles de fichiers"
+
+#: src/Admin/SettingsScreen.php:103 src/Modules/Legacy/Sitemap/Screen.php:40
+msgid "Sitemap"
+msgstr "Plan de site"
+
+#: src/Admin/SettingsScreen.php:104
+msgid "History and quarantine"
+msgstr "Historique et quarantaine"
+
+#: src/Admin/SettingsScreen.php:107
+msgid "Groups of options"
+msgstr "Groupes d’options"
+
+#: src/Admin/SettingsScreen.php:160
+msgid "Adds attributes to external links in the content shown on the site. The saved content is not changed."
+msgstr "Ajoute des attributs aux liens externes du contenu affiché sur le site. Le contenu enregistré n’est pas modifié."
+
+#: src/Admin/SettingsScreen.php:176
+msgid "These options change files of the site."
+msgstr "Ces options modifient des fichiers du site."
+
+#: src/Admin/SettingsScreen.php:237 src/Modules/Legacy/Sitemap/Screen.php:46
+msgid "Nothing changes before you save."
+msgstr "Rien ne change avant l’enregistrement."
+
+#: src/Admin/TransferScreen.php:28
+msgid "Export"
+msgstr "Exporter"
+
+#: src/Admin/TransferScreen.php:28
+msgid "A JSON file with the options of the plugin and the schedule of the routines. It has no history, no logs and no data of people."
+msgstr "Un fichier JSON avec les options de l’extension et la planification des routines. Il ne contient ni historique, ni journaux, ni données de personnes."
+
+#: src/Admin/TransferScreen.php:29
+msgid "Download the settings"
+msgstr "Télécharger les réglages"
+
+#: src/Admin/TransferScreen.php:32
+msgid "Import"
+msgstr "Importer"
+
+#: src/Admin/TransferScreen.php:32
+msgid "Choose a file exported by this plugin. A file with something unknown is refused whole. Before anything changes, you see what would change."
+msgstr "Choisissez un fichier exporté par cette extension. Un fichier contenant quoi que ce soit d’inconnu est refusé en entier. Avant toute modification, vous voyez ce qui changerait."
+
+#: src/Admin/TransferScreen.php:35
+msgid "Settings file (.json)"
+msgstr "Fichier de réglages (.json)"
+
+#: src/Admin/Ui.php:170
+msgid "Pages of this section"
+msgstr "Pages de cette section"
+
+#: src/Admin/Ui.php:189 src/Admin/Welcome.php:99
+msgid "Check"
+msgstr "Vérifier"
+
+#: src/Admin/Ui.php:255
+msgid "Nothing here."
+msgstr "Rien ici."
+
+#. translators: %s: number.
+#: src/Admin/Ui.php:307
+#, php-format
+msgid "Items: %s"
+msgstr "Éléments : %s"
+
+#: src/Admin/Ui.php:314
+msgid "Previous"
+msgstr "Précédent"
+
+#: src/Admin/Ui.php:315
+msgid "Next"
+msgstr "Suivant"
+
+#. translators: 1: done, 2: total.
+#: src/Admin/Ui.php:469 assets/screens.js:173
+#, php-format, js-format
+msgid "%1$s of %2$s done"
+msgstr "%1$s sur %2$s traités"
+
+#. translators: 1: done, 2: total.
+#: src/Admin/Ui.php:469
+msgid "Looking for items"
+msgstr "Recherche d’éléments"
+
+#: src/Admin/Waiting.php:41
+msgid "The migration stopped"
+msgstr "La migration s’est arrêtée"
+
+#: src/Admin/Waiting.php:41
+msgid "Until it ends, the routines stay in read-only mode."
+msgstr "Jusqu’à ce qu’elle se termine, les routines restent en mode lecture seule."
+
+#: src/Admin/Waiting.php:41
+msgid "See the steps"
+msgstr "Voir les étapes"
+
+#. translators: %s: number of changes.
+#: src/Admin/Waiting.php:54
+#, php-format
+msgid "%s change needs review"
+msgid_plural "%s changes need review"
+msgstr[0] "%s modification à examiner"
+msgstr[1] "%s modifications à examiner"
+
+#. translators: %s: number of changes.
+#: src/Admin/Waiting.php:54
+msgid "It was interrupted, or the item changed in the meantime. Look at it before deciding."
+msgstr "Une interruption a eu lieu, ou l’élément a changé entre-temps. Regardez-le avant de décider."
+
+#. translators: %s: number of changes.
+#: src/Admin/Waiting.php:54
+msgid "Review"
+msgstr "Examiner"
+
+#. translators: %s: number of addresses.
+#: src/Admin/Waiting.php:60
+#, php-format
+msgid "%s broken address to solve"
+msgid_plural "%s broken addresses to solve"
+msgstr[0] "%s adresse cassée à corriger"
+msgstr[1] "%s adresses cassées à corriger"
+
+#. translators: %s: number of addresses.
+#: src/Admin/Waiting.php:60
+msgid "Failed on two different days."
+msgstr "En échec sur deux jours différents."
+
+#. translators: %s: number of addresses.
+#: src/Admin/Waiting.php:60
+msgid "See the addresses"
+msgstr "Voir les adresses"
+
+#. translators: %s: number of adjustments.
+#: src/Admin/Waiting.php:65
+#, php-format
+msgid "%s adjustment turned on by a previous version"
+msgid_plural "%s adjustments turned on by a previous version"
+msgstr[0] "%s ajustement activé par une version précédente"
+msgstr[1] "%s ajustements activés par une version précédente"
+
+#. translators: %s: number of adjustments.
+#: src/Admin/Waiting.php:65
+msgid "Keep or turn off: nothing changes until you answer."
+msgstr "Conserver ou désactiver : rien ne change avant votre réponse."
+
+#. translators: %s: number of files.
+#: src/Admin/Waiting.php:70
+#, php-format
+msgid "%s file of the quarantine near the end of its time"
+msgid_plural "%s files of the quarantine near the end of their time"
+msgstr[0] "%s fichier de la quarantaine proche de la fin de son délai"
+msgstr[1] "%s fichiers de la quarantaine proches de la fin de leur délai"
+
+#. translators: %s: number of files.
+#: src/Admin/Waiting.php:70
+msgid "After it, the file can be deleted. Restore what you want to keep."
+msgstr "Ensuite, le fichier peut être supprimé. Restaurez ce que vous souhaitez garder."
+
+#. translators: %s: number of files.
+#: src/Admin/Waiting.php:70
+msgid "See the files"
+msgstr "Voir les fichiers"
+
+#: src/Admin/Waiting.php:105
+msgid "Waiting for you"
+msgstr "En attente de votre décision"
+
+#: src/Admin/Waiting.php:107
+msgid "Nothing is waiting for you."
+msgstr "Rien n’attend votre intervention."
+
+#: src/Admin/Waiting.php:110
+msgid "What needs a decision, in the order worth solving."
+msgstr "Ce qui demande une décision, dans l’ordre de traitement conseillé."
+
+#: src/Admin/Welcome.php:98
+msgid "The routine lists what it would do. Nothing changes."
+msgstr "La routine liste ce qu’elle ferait. Rien ne change."
+
+#: src/Admin/Welcome.php:99
+msgid "Before, after and the reason of each item. What is uncertain is never selected for you."
+msgstr "L’avant, l’après et la raison de chaque élément. Ce qui est incertain n’est jamais sélectionné à votre place."
+
+#: src/Admin/Welcome.php:100
+msgid "You choose the items and type how many they are."
+msgstr "Vous choisissez les éléments et saisissez leur nombre."
+
+#. translators: %d: number of days.
+#: src/Admin/Welcome.php:102
+#, php-format
+msgid "%d day to undo, item by item or the whole batch. What has no way back says so before you confirm."
+msgid_plural "%d days to undo, item by item or the whole batch. What has no way back says so before you confirm."
+msgstr[0] "%d jour pour annuler, élément par élément ou le lot entier. Ce qui n’a pas de retour en arrière est signalé avant votre confirmation."
+msgstr[1] "%d jours pour annuler, élément par élément ou le lot entier. Ce qui n’a pas de retour en arrière est signalé avant votre confirmation."
+
+#: src/Admin/Welcome.php:104
+msgid "How every routine works"
+msgstr "Comment fonctionne chaque routine"
+
+#: src/Admin/Welcome.php:109
+msgid "What do you want to solve first?"
+msgstr "Que voulez-vous régler en premier ?"
+
+#: src/Admin/Welcome.php:112
+msgid "Too many images in the library"
+msgstr "Trop d’images dans la médiathèque"
+
+#: src/Admin/Welcome.php:112
+msgid "Find the ones that nothing uses."
+msgstr "Trouvez celles que rien n’utilise."
+
+#: src/Admin/Welcome.php:113
+msgid "There are broken links"
+msgstr "Il y a des liens cassés"
+
+#: src/Admin/Welcome.php:113
+msgid "Check them in a queue, little by little."
+msgstr "Vérifiez-les dans une file d’attente, petit à petit."
+
+#: src/Admin/Welcome.php:114
+msgid "Posts lack images and links"
+msgstr "Des publications manquent d’images et de liens"
+
+#: src/Admin/Welcome.php:114
+msgid "See the lists of the audit."
+msgstr "Consultez les listes de l’audit."
+
+#: src/Admin/Welcome.php:115
+msgid "I want to know which AI agents come"
+msgstr "Je veux savoir quels agents d’IA viennent sur mon site"
+
+#: src/Admin/Welcome.php:115
+msgid "Turn on the log, with no personal data."
+msgstr "Activez le journal, sans données personnelles."
+
+#: src/Admin/Welcome.php:126
+msgid "Skip and go to the overview"
+msgstr "Passer et aller à la vue d’ensemble"
+
+#: src/Cli/Commands.php:70 src/Health/SiteHealth.php:146
+msgid "Version"
+msgstr "Version"
+
+#: src/Cli/Commands.php:73 src/Modules/Network/Screen.php:66 src/Modules/Network/Screen.php:94
+msgid "Open tasks"
+msgstr "Tâches ouvertes"
+
+#: src/Cli/Commands.php:112
+msgid "Unknown setting."
+msgstr "Réglage inconnu."
+
+#: src/Cli/Commands.php:132
+msgid "Use list, get, set, export or import."
+msgstr "Utilisez list, get, set, export ou import."
+
+#: src/Cli/Commands.php:160
+msgid "The arguments are not valid JSON."
+msgstr "Les arguments ne sont pas du JSON valide."
+
+#: src/Cli/Commands.php:163
+msgid "Use --count with the number of items shown without --apply."
+msgstr "Utilisez --count avec le nombre d’éléments affiché sans --apply."
+
+#: src/Cli/Commands.php:196
+msgid "Use list, undo <entry> or undo-batch <batch>."
+msgstr "Utilisez list, undo <entry> ou undo-batch <batch>."
+
+#: src/Cli/Commands.php:208
+msgid "Nothing was changed. Use --apply to undo."
+msgstr "Rien n’a été modifié. Utilisez --apply pour annuler."
+
+#: src/Cli/Commands.php:216
+msgid "Undone."
+msgstr "Annulé."
+
+#: src/Cli/Commands.php:260
+msgid "Use list or restore <file>."
+msgstr "Utilisez list ou restore <file>."
+
+#: src/Cli/Commands.php:264
+msgid "Nothing was changed. Use --apply to restore."
+msgstr "Rien n’a été modifié. Utilisez --apply pour restaurer."
+
+#: src/Cli/Commands.php:271
+msgid "Restored."
+msgstr "Restauré."
+
+#: src/Cli/Commands.php:313
+msgid "Use list, schedule, run [<task>] or start <routine>."
+msgstr "Utilisez list, schedule, run [<task>] ou start <routine>."
+
+#: src/Cli/Commands.php:316
+msgid "Tasks"
+msgstr "Tâches"
+
+#: src/Cli/Commands.php:316
+msgid "Nothing was run. Use --apply."
+msgstr "Rien n’a été exécuté. Utilisez --apply."
+
+#: src/Cli/Commands.php:329 src/Rest/JobRoutes.php:176 src/Security/Plan.php:81
+msgid "This plan belongs to another user."
+msgstr "Ce plan appartient à un autre compte."
+
+#: src/Cli/Commands.php:393
+msgid "Unauthorized."
+msgstr "Non autorisé."
+
+#: src/Cli/Commands.php:401
+msgid "saved here"
+msgstr "enregistré ici"
+
+#: src/Cli/Commands.php:401
+msgid "other origin"
+msgstr "autre origine"
+
+#: src/Cli/Commands.php:401
+msgid "none"
+msgstr "aucun"
+
+#: src/Cli/Commands.php:406
+msgid "Use list, versions <file>, show <file> [<version>] or restore <file> <version>."
+msgstr "Utilisez list, versions <file>, show <file> [<version>] ou restore <file> <version>."
+
+#: src/Cli/Commands.php:430 src/Operations/FileOperation.php:154
+msgid "The file cannot be read."
+msgstr "Impossible de lire le fichier."
+
+#. translators: %s: capability.
+#: src/Cli/Commands.php:444 src/Cli/ContentCommands.php:112
+#, php-format
+msgid "Unauthorized. Use --user with a user that has the capability %s."
+msgstr "Non autorisé. Utilisez --user avec un compte qui possède la capacité %s."
+
+#. translators: %d: number of items.
+#: src/Cli/Commands.php:503
+#, php-format
+msgid "%d selected. Nothing was changed."
+msgstr "%d sélectionné(s). Rien n’a été modifié."
+
+#. translators: %d: number of items.
+#: src/Cli/Commands.php:503
+msgid "Use --apply."
+msgstr "Utilisez --apply."
+
+#. translators: 1: status, 2: applied, 3: skipped, 4: errors, 5: batch.
+#: src/Cli/Commands.php:513
+#, php-format
+msgid "%1$s: %2$d applied, %3$d skipped, %4$d errors. Batch %5$s."
+msgstr "%1$s : %2$d appliqué(s), %3$d ignoré(s), %4$d erreur(s). Lot %5$s."
+
+#: src/Cli/Commands.php:553
+msgid "Unknown action."
+msgstr "Action inconnue."
+
+#: src/Cli/Commands.php:556
+msgid "Nothing was changed. Use --apply."
+msgstr "Rien n’a été modifié. Utilisez --apply."
+
+#: src/Cli/Commands.php:579 src/Modules/Content/Screen.php:170
+msgid "Done."
+msgstr "Terminé."
+
+#. translators: %s: list of words.
+#: src/Cli/ContentCommands.php:90
+#, php-format
+msgid "Use one of: %s."
+msgstr "Utilisez l’une de ces valeurs : %s."
+
+#: src/Cli/UpdatesCommand.php:42
+msgid "Unauthorized. Use --user."
+msgstr "Non autorisé. Utilisez --user."
+
+#. translators: %d: number of pages.
+#: src/Cli/UpdatesCommand.php:47
+#, php-format
+msgid "%d page would be opened."
+msgid_plural "%d pages would be opened."
+msgstr[0] "%d page serait ouverte."
+msgstr[1] "%d pages seraient ouvertes."
+
+#. translators: %d: number of pages.
+#: src/Cli/UpdatesCommand.php:47
+msgid "Nothing was opened. Use --apply."
+msgstr "Rien n’a été ouvert. Utilisez --apply."
+
+#: src/Cli/UpdatesCommand.php:63
+msgid "The pages could not be read."
+msgstr "Impossible de lire les pages."
+
+#. translators: %d: number of pages.
+#: src/Cli/UpdatesCommand.php:67
+#, php-format
+msgid "%d page saved."
+msgid_plural "%d pages saved."
+msgstr[0] "%d page enregistrée."
+msgstr[1] "%d pages enregistrées."
+
+#: src/Cli/UpdatesCommand.php:71
+msgid "Use before, after or show."
+msgstr "Utilisez before, after ou show."
+
+#. translators: %d: number of differences.
+#: src/Cli/UpdatesCommand.php:87
+#, php-format
+msgid "%d difference."
+msgid_plural "%d differences."
+msgstr[0] "%d différence."
+msgstr[1] "%d différences."
+
+#. translators: %d: number of pages.
+#: src/Cli/UpdatesCommand.php:91
+#, php-format
+msgid "%d page could not be read."
+msgid_plural "%d pages could not be read."
+msgstr[0] "%d page n’a pas pu être lue."
+msgstr[1] "%d pages n’ont pas pu être lues."
+
+#: src/Cli/UpdatesCommand.php:93
+msgid "Not compared yet."
+msgstr "Pas encore comparé."
+
+#: src/Cli/UpdatesCommand.php:93
+msgid "No differences."
+msgstr "Aucune différence."
+
+#. translators: %s: names of plugins.
+#: src/Health/Conflicts.php:109
+#, php-format
+msgid "%s may also publish a sitemap. Keep only one of them."
+msgstr "%s peut aussi publier un plan de site. N’en gardez qu’un seul."
+
+#. translators: %s: names of plugins.
+#: src/Health/Conflicts.php:116
+#, php-format
+msgid "%s can also change external links. Keep the option in only one of them."
+msgstr "%s peut aussi modifier les liens externes. Ne gardez l’option qu’à un seul endroit."
+
+#. translators: %s: names of services or plugins.
+#: src/Health/Conflicts.php:123
+#, php-format
+msgid "There is a page cache in front of WordPress (%s). The logs only see what reaches WordPress."
+msgstr "Un cache de pages se trouve devant WordPress (%s). Les journaux ne voient que ce qui arrive jusqu’à WordPress."
+
+#. translators: %s: name of a plugin.
+#: src/Health/Conflicts.php:139
+#, php-format
+msgid "%s does part of what this plugin does. Keep each feature in only one of them."
+msgstr "%s fait une partie de ce que fait cette extension. Ne gardez chaque fonctionnalité qu’à un seul endroit."
+
+#: src/Health/SiteHealth.php:36
+msgid "Facilitated Routines: data"
+msgstr "Facilitated Routines : données"
+
+#: src/Health/SiteHealth.php:37
+msgid "Facilitated Routines: other plugins"
+msgstr "Facilitated Routines : autres extensions"
+
+#: src/Health/SiteHealth.php:38
+msgid "Facilitated Routines: queue"
+msgstr "Facilitated Routines : file d’attente"
+
+#: src/Health/SiteHealth.php:39
+msgid "Facilitated Routines: quarantine"
+msgstr "Facilitated Routines : quarantaine"
+
+#. translators: %s: names of tables.
+#: src/Health/SiteHealth.php:59
+msgid "Tables of Facilitated Routines are missing"
+msgstr "Il manque des tables de Facilitated Routines"
+
+#. translators: %s: names of tables.
+#: src/Health/SiteHealth.php:59
+#, php-format
+msgid "Missing: %s. Until they exist, the history does not work and the removals of links and images refuse to run. Deactivate and activate the plugin to create them."
+msgstr "Manquantes : %s. Tant qu’elles n’existent pas, l’historique ne fonctionne pas et les retraits de liens et d’images refusent de s’exécuter. Désactivez puis réactivez l’extension pour les créer."
+
+#: src/Health/SiteHealth.php:62
+msgid "The migration of Facilitated Routines did not end"
+msgstr "La migration de Facilitated Routines ne s’est pas terminée"
+
+#: src/Health/SiteHealth.php:62
+msgid "The plugin is in read-only mode. The report is on its screens and in \"wp faciro migration status\"."
+msgstr "L’extension est en mode lecture seule. Le rapport se trouve sur ses écrans et dans « wp faciro migration status »."
+
+#: src/Health/SiteHealth.php:64
+msgid "The data of Facilitated Routines is in order"
+msgstr "Les données de Facilitated Routines sont en ordre"
+
+#: src/Health/SiteHealth.php:64
+msgid "The tables of the history, the quarantine and the queue exist."
+msgstr "Les tables de l’historique, de la quarantaine et de la file d’attente existent."
+
+#: src/Health/SiteHealth.php:75
+msgid "Facilitated Routines shares features with other plugins"
+msgstr "Facilitated Routines a des fonctionnalités en commun avec d’autres extensions"
+
+#: src/Health/SiteHealth.php:77
+msgid "No conflict with Facilitated Routines was found"
+msgstr "Aucun conflit avec Facilitated Routines n’a été trouvé"
+
+#: src/Health/SiteHealth.php:77
+msgid "No active plugin repeats a feature that is on."
+msgstr "Aucune extension active ne reprend une fonctionnalité activée."
+
+#. translators: %d: number of tasks.
+#: src/Health/SiteHealth.php:100
+msgid "Tasks of Facilitated Routines are stopped"
+msgstr "Des tâches de Facilitated Routines sont arrêtées"
+
+#. translators: %d: number of tasks.
+#: src/Health/SiteHealth.php:100
+#, php-format
+msgid "%d task has been waiting for more than one hour. Check whether WP-Cron runs on this site, or run \"wp faciro jobs run\"."
+msgid_plural "%d tasks have been waiting for more than one hour. Check whether WP-Cron runs on this site, or run \"wp faciro jobs run\"."
+msgstr[0] "%d tâche attend depuis plus d’une heure. Vérifiez que WP-Cron fonctionne sur ce site, ou exécutez « wp faciro jobs run »."
+msgstr[1] "%d tâches attendent depuis plus d’une heure. Vérifiez que WP-Cron fonctionne sur ce site, ou exécutez « wp faciro jobs run »."
+
+#: src/Health/SiteHealth.php:102
+msgid "The queue of Facilitated Routines is up to date"
+msgstr "La file d’attente de Facilitated Routines est à jour"
+
+#: src/Health/SiteHealth.php:102
+msgid "No task is stopped."
+msgstr "Aucune tâche n’est arrêtée."
+
+#: src/Health/SiteHealth.php:115
+msgid "The quarantine of Facilitated Routines lost its protection"
+msgstr "La quarantaine de Facilitated Routines a perdu sa protection"
+
+#: src/Health/SiteHealth.php:115
+msgid "The folder, or one of the files that stop the server from showing it, is missing or was altered. The names there are still unpredictable."
+msgstr "Le dossier, ou l’un des fichiers qui empêchent le serveur de l’afficher, est absent ou a été altéré. Les noms qui s’y trouvent restent imprévisibles."
+
+#. translators: %d: number of files.
+#: src/Health/SiteHealth.php:120
+msgid "Files leave the quarantine soon"
+msgstr "Des fichiers quittent bientôt la quarantaine"
+
+#. translators: %d: number of files.
+#: src/Health/SiteHealth.php:120
+#, php-format
+msgid "%d file will be deleted in the next 7 days if nobody restores it."
+msgid_plural "%d files will be deleted in the next 7 days if nobody restores them."
+msgstr[0] "%d fichier sera supprimé dans les 7 prochains jours si personne ne le restaure."
+msgstr[1] "%d fichiers seront supprimés dans les 7 prochains jours si personne ne les restaure."
+
+#: src/Health/SiteHealth.php:122
+msgid "The quarantine of Facilitated Routines is in order"
+msgstr "La quarantaine de Facilitated Routines est en ordre"
+
+#: src/Health/SiteHealth.php:122
+msgid "No file is about to be deleted."
+msgstr "Aucun fichier n’est sur le point d’être supprimé."
+
+#: src/Health/SiteHealth.php:150
+msgid "Missing tables"
+msgstr "Tables manquantes"
+
+#: src/Health/SiteHealth.php:151 src/Health/SiteHealth.php:159 src/Health/SiteHealth.php:163
+msgid "None"
+msgstr "Aucune"
+
+#: src/Health/SiteHealth.php:158
+msgid "Options that are on"
+msgstr "Options activées"
+
+#: src/Health/SiteHealth.php:162
+msgid "Other plugins and services found"
+msgstr "Autres extensions et services détectés"
+
+#: src/Health/SiteHealth.php:166
+msgid "Entries in the history"
+msgstr "Entrées dans l’historique"
+
+#: src/Jobs/Runner.php:65
+msgid "Unknown task."
+msgstr "Tâche inconnue."
+
+#: src/Jobs/Runner.php:118 src/Jobs/Runner.php:178 src/Modules/Maintenance/Screen.php:280 src/Rest/JobRoutes.php:173
+msgid "This task does not exist."
+msgstr "Cette tâche n’existe pas."
+
+#: src/Jobs/Runner.php:124 src/Migration/Guard.php:90 src/Migration/Screen.php:146
+msgid "Facilitated Routines is in read-only mode until the migration ends. Nothing was changed."
+msgstr "Facilitated Routines est en mode lecture seule jusqu’à la fin de la migration. Rien n’a été modifié."
+
+#: src/Jobs/Runner.php:128
+msgid "This task is already running."
+msgstr "Cette tâche est déjà en cours."
+
+#: src/Jobs/Runner.php:134
+msgid "The task was interrupted three times."
+msgstr "La tâche a été interrompue trois fois."
+
+#: src/Jobs/Runner.php:166
+msgid "The task was interrupted by an error."
+msgstr "La tâche a été interrompue par une erreur."
+
+#: src/Jobs/Runner.php:237
+msgid "The task stopped advancing."
+msgstr "La tâche n’avance plus."
+
+#: src/Jobs/Scheduler.php:32
+msgid "Cleanup of the history, the quarantine and the queue"
+msgstr "Nettoyage de l’historique, de la quarantaine et de la file d’attente"
+
+#: src/Jobs/Scheduler.php:39
+msgid "Summary by e-mail, for who turned it on"
+msgstr "Récapitulatif par e-mail, pour les comptes qui l’ont activé"
+
+#: src/Jobs/Scheduler.php:50
+msgid "Check of links and images (makes requests to other sites)"
+msgstr "Vérification des liens et des images (envoie des requêtes à d’autres sites)"
+
+#: src/Jobs/Store.php:54
+msgid "The queue could not be written."
+msgstr "Impossible d’écrire dans la file d’attente."
+
+#: src/Migration/Choices.php:71
+msgid "There is nothing to answer about this adjustment."
+msgstr "Il n’y a rien à répondre au sujet de cet ajustement."
+
+#. translators: %s: error.
+#: src/Migration/Migrator.php:120
+#, php-format
+msgid "Migration: %s"
+msgstr "Migration : %s"
+
+#: src/Migration/OldData.php:126
+msgid "The migration did not end."
+msgstr "La migration ne s’est pas terminée."
+
+#: src/Migration/OldData.php:138
+msgid "The old logs are still being added up. Try again in a moment."
+msgstr "Les anciens journaux sont encore en cours de totalisation. Réessayez dans un instant."
+
+#: src/Migration/OldData.php:142
+msgid "An old log could not be deleted."
+msgstr "Un ancien journal n’a pas pu être supprimé."
+
+#. translators: %d: number of tables.
+#: src/Migration/OldData.php:150
+#, php-format
+msgid "Old logs deleted: %d"
+msgstr "Anciens journaux supprimés : %d"
+
+#. translators: 1: number of rows, 2: date.
+#: src/Migration/Screen.php:62
+#, php-format
+msgid "The old 404 and AI logs (%1$s rows) were added up by day. They will be deleted on %2$s, with what previous versions kept about visitors (IP address, country and browser)."
+msgstr "Les anciens journaux 404 et IA (%1$s lignes) ont été totalisés par jour. Ils seront supprimés le %2$s, avec ce que les versions précédentes conservaient sur les visiteurs (adresse IP, pays et navigateur)."
+
+#: src/Migration/Screen.php:77
+msgid "The migration to this version did not end. Until it does, the plugin is in read-only mode: it shows what it has and changes nothing. Your settings are intact, and the old logs are kept for at least 7 days."
+msgstr "La migration vers cette version ne s’est pas terminée. D’ici là, l’extension est en mode lecture seule : elle affiche ce qu’elle a et ne modifie rien. Vos réglages sont intacts et les anciens journaux sont conservés au moins 7 jours."
+
+#: src/Migration/Screen.php:100
+msgid "A previous version turned on adjustments without asking. Nothing changes until you answer."
+msgstr "Une version précédente a activé des ajustements sans rien demander. Rien ne change avant votre réponse."
+
+#: src/Migration/Screen.php:101
+msgid "Keep or turn off each one"
+msgstr "Conserver ou désactiver chacun d’eux"
+
+#. translators: %s: names of tables.
+#: src/Migration/Steps.php:44
+#, php-format
+msgid "Tables missing: %s."
+msgstr "Tables manquantes : %s."
+
+#. translators: %s: names of settings.
+#: src/Migration/Steps.php:61
+#, php-format
+msgid "The copy of these settings is different: %s."
+msgstr "La copie de ces réglages est différente : %s."
+
+#. translators: %s: file names.
+#: src/Migration/Steps.php:94
+#, php-format
+msgid "Old translation files that could not be deleted: %s."
+msgstr "Anciens fichiers de traduction qui n’ont pas pu être supprimés : %s."
+
+#: src/Modules/Abilities/ReadAbilities.php:44
+msgid "Reports of Facilitated Routines. Only reading."
+msgstr "Rapports de Facilitated Routines. Lecture uniquement."
+
+#: src/Modules/Abilities/ReadAbilities.php:77
+msgid "List the history"
+msgstr "Lister l’historique"
+
+#: src/Modules/Abilities/ReadAbilities.php:77
+msgid "Changes made by the plugin, newest first, with what may be undone."
+msgstr "Modifications faites par l’extension, des plus récentes aux plus anciennes, avec ce qui peut être annulé."
+
+#: src/Modules/Abilities/ReadAbilities.php:78
+msgid "List the tasks"
+msgstr "Lister les tâches"
+
+#: src/Modules/Abilities/ReadAbilities.php:78
+msgid "Tasks of the queue, newest first."
+msgstr "Tâches de la file d’attente, des plus récentes aux plus anciennes."
+
+#: src/Modules/Abilities/ReadAbilities.php:79
+msgid "Read the state of the plugin"
+msgstr "Lire l’état de l’extension"
+
+#: src/Modules/Abilities/ReadAbilities.php:79
+msgid "Version, number of entries in the history, files in quarantine, open tasks and notices about other plugins."
+msgstr "Version, nombre d’entrées dans l’historique, fichiers en quarantaine, tâches ouvertes et avis sur d’autres extensions."
+
+#: src/Modules/Abilities/ReadAbilities.php:80
+msgid "Read the settings"
+msgstr "Lire les réglages"
+
+#: src/Modules/Abilities/ReadAbilities.php:80
+msgid "Settings of the plugin."
+msgstr "Réglages de l’extension."
+
+#: src/Modules/Abilities/ReadAbilities.php:81
+msgid "Read the AI report"
+msgstr "Lire le rapport IA"
+
+#: src/Modules/Abilities/ReadAbilities.php:81
+msgid "Pages opened by AI agents and visits from AI sites, by agent or site, in the last 30 days."
+msgstr "Pages ouvertes par des agents d’IA et visites depuis des sites d’IA, par agent ou par site, sur les 30 derniers jours."
+
+#: src/Modules/Abilities/ReadAbilities.php:82
+msgid "Read the 404 report"
+msgstr "Lire le rapport 404"
+
+#: src/Modules/Abilities/ReadAbilities.php:82
+msgid "Addresses not found, the most asked for first, without their query strings."
+msgstr "Adresses introuvables, les plus demandées d’abord, sans leur chaîne de requête."
+
+#: src/Modules/Abilities/ReadAbilities.php:83
+msgid "Read the comparison before and after an update"
+msgstr "Lire la comparaison avant et après une mise à jour"
+
+#: src/Modules/Abilities/ReadAbilities.php:83
+msgid "Differences of status, type of content, redirect, title, noindex and canonical in the pages of the sample."
+msgstr "Différences de code d’état, de type de contenu, de redirection, de titre, de noindex et de canonical sur les pages de l’échantillon."
+
+#: src/Modules/Abilities/ReadAbilities.php:84
+msgid "Read the totals of the database"
+msgstr "Lire les totaux de la base de données"
+
+#: src/Modules/Abilities/ReadAbilities.php:84
+msgid "Number of revisions, items in the trash and expired transients."
+msgstr "Nombre de révisions, d’éléments dans la corbeille et de transients expirés."
+
+#: src/Modules/Bots/Screen.php:41 src/Modules/Traffic/NotFoundScreen.php:124
+msgid "The table of this log could not be read or updated. Deactivate and activate the plugin; if it continues, ask the hosting whether the database user can alter tables."
+msgstr "La table de ce journal n’a pas pu être lue ou mise à jour. Désactivez puis réactivez l’extension ; si le problème persiste, demandez à l’hébergeur si l’utilisateur de la base de données peut modifier les tables."
+
+#: src/Modules/Bots/Screen.php:58 src/Modules/Traffic/NotFoundScreen.php:108
+msgid "Log"
+msgstr "Journal"
+
+#: src/Modules/Bots/Screen.php:58
+msgid "Counts pages opened by AI agents and by people that arrive from AI sites. Stores the page, the agent or site and how many times per day: no IP address, no query string and no user agent text. Records are deleted after 90 days. Above the limits of pages, the count goes on without the page."
+msgstr "Compte les pages ouvertes par des agents d’IA et par des personnes venues de sites d’IA. Enregistre la page, l’agent ou le site et le nombre de fois par jour : ni adresse IP, ni chaîne de requête, ni texte d’agent utilisateur. Les enregistrements sont supprimés après 90 jours. Au-delà des limites de pages, le comptage continue sans la page."
+
+#. translators: %s: names of the caches found.
+#: src/Modules/Bots/Screen.php:77
+#, php-format
+msgid "Found in front of WordPress: %s. Pages delivered from cache never reach the plugin, so the numbers below can be lower than the real ones."
+msgstr "Détecté devant WordPress : %s. Les pages servies depuis le cache n’atteignent jamais l’extension : les chiffres ci-dessous peuvent donc être inférieurs à la réalité."
+
+#: src/Modules/Bots/Screen.php:82
+msgid "Only pages generated by WordPress are counted. A page cache, a CDN or a static copy of the site answers without WordPress, and those visits are not here. Use the server log for a complete count."
+msgstr "Seules les pages générées par WordPress sont comptées. Un cache de pages, un CDN ou une copie statique du site répond sans WordPress, et ces visites ne figurent pas ici. Pour un comptage complet, utilisez le journal du serveur."
+
+#: src/Modules/Bots/Screen.php:141
+msgid "Any program can use the name of an agent. Confirmed means that the request came from an address published by the operator. Out of the list can be an imitation or an address newer than the list packaged with this version. Not visible means that a proxy or CDN hides the address of the visitor."
+msgstr "N’importe quel programme peut utiliser le nom d’un agent. « Confirmé » signifie que la requête venait d’une adresse publiée par l’opérateur. « Hors de la liste » peut désigner une imitation ou une adresse plus récente que la liste fournie avec cette version. « Adresse non visible » signifie qu’un proxy ou un CDN masque l’adresse du visiteur."
+
+#: src/Modules/Bots/Screen.php:143
+msgid "No agent recorded yet."
+msgstr "Aucun agent enregistré pour le moment."
+
+#: src/Modules/Bots/Screen.php:149
+msgid "Agent"
+msgstr "Agent"
+
+#: src/Modules/Bots/Screen.php:149
+msgid "Operator"
+msgstr "Opérateur"
+
+#: src/Modules/Bots/Screen.php:149
+msgid "Confirmed"
+msgstr "Confirmé"
+
+#: src/Modules/Bots/Screen.php:149
+msgid "Out of the list"
+msgstr "Hors de la liste"
+
+#: src/Modules/Bots/Screen.php:149
+msgid "Address not visible"
+msgstr "Adresse non visible"
+
+#: src/Modules/Bots/Screen.php:149
+msgid "No list to check"
+msgstr "Aucune liste pour vérifier"
+
+#: src/Modules/Bots/Screen.php:149 src/Modules/Bots/Screen.php:191 src/Modules/Traffic/NotFoundScreen.php:141
+msgid "30 days"
+msgstr "30 jours"
+
+#: src/Modules/Bots/Screen.php:149 src/Modules/Bots/Screen.php:191 src/Modules/Traffic/NotFoundScreen.php:142
+msgid "Total"
+msgstr "Total"
+
+#: src/Modules/Bots/Screen.php:149 src/Modules/Bots/Screen.php:191 src/Modules/Traffic/NotFoundScreen.php:191
+msgid "Last"
+msgstr "Dernière fois"
+
+#: src/Modules/Bots/Screen.php:151
+msgid "Agents recognized and source of each list of addresses"
+msgstr "Agents reconnus et source de chaque liste d’adresses"
+
+#: src/Modules/Bots/Screen.php:156
+msgid "list given by code of this site"
+msgstr "liste fournie par du code de ce site"
+
+#: src/Modules/Bots/Screen.php:158
+msgid "No published list: cannot be verified"
+msgstr "Aucune liste publiée : vérification impossible"
+
+#: src/Modules/Bots/Screen.php:174 src/Modules/Bots/Screen.php:191
+msgid "People sent by AI sites"
+msgstr "Personnes envoyées par des sites d’IA"
+
+#: src/Modules/Bots/Screen.php:175
+msgid "Counted by the exact address of the referring site, or by utm_source when there is no referrer. Browsers and applications that send neither are not counted, and a referrer can be forged."
+msgstr "Comptées d’après l’adresse exacte du site de provenance, ou d’après utm_source en l’absence de référent. Les navigateurs et les applications qui n’envoient ni l’un ni l’autre ne sont pas comptés, et un référent peut être falsifié."
+
+#: src/Modules/Bots/Screen.php:183
+msgid "No visit recorded yet."
+msgstr "Aucune visite enregistrée pour le moment."
+
+#: src/Modules/Bots/Screen.php:191 src/Modules/Network/Screen.php:66
+msgid "Site"
+msgstr "Site"
+
+#: src/Modules/Bots/Screen.php:191 src/Modules/Traffic/NotFoundScreen.php:139
+msgid "Today"
+msgstr "Aujourd’hui"
+
+#: src/Modules/Bots/Screen.php:191 src/Modules/Traffic/NotFoundScreen.php:140
+msgid "7 days"
+msgstr "7 jours"
+
+#: src/Modules/Bots/Screen.php:209
+msgid "Records of previous versions"
+msgstr "Enregistrements des versions précédentes"
+
+#. translators: %s: number of records.
+#: src/Modules/Bots/Screen.php:212
+#, php-format
+msgid "Records made up to version 2.6.48: %s. They mixed agents and people and are not in the reports. Each one is deleted 90 days after being recorded."
+msgstr "Enregistrements faits jusqu’à la version 2.6.48 : %s. Ils mélangeaient agents et personnes et ne figurent pas dans les rapports. Chacun est supprimé 90 jours après sa création."
+
+#: src/Modules/Content/Audit.php:83 src/Modules/Content/Screen.php:262 src/Modules/Content/Screen.php:319 src/Modules/Maintenance/Screen.php:294
+msgid "Title"
+msgstr "Titre"
+
+#: src/Modules/Content/Audit.php:83 src/Modules/Content/Screen.php:262
+msgid "Internal links"
+msgstr "Liens internes"
+
+#: src/Modules/Content/Audit.php:83 src/Modules/Content/Screen.php:262
+msgid "Posts that link to it"
+msgstr "Publications qui pointent vers elle"
+
+#: src/Modules/Content/Audit.php:83
+msgid "In a menu"
+msgstr "Dans un menu"
+
+#: src/Modules/Content/Audit.php:83 src/Modules/Content/Screen.php:262
+msgid "Images without alt"
+msgstr "Images sans alt"
+
+#: src/Modules/Content/Audit.php:83 src/Modules/Content/Screen.php:189 src/Modules/Content/Screen.php:262
+msgid "Links without title"
+msgstr "Liens sans titre"
+
+#: src/Modules/Content/Audit.php:83 src/Modules/Content/Screen.php:262
+msgid "Titles equal to the text"
+msgstr "Titres identiques au texte"
+
+#: src/Modules/Content/Audit.php:159 src/Modules/Content/Screen.php:53
+msgid "Unknown filter."
+msgstr "Filtre inconnu."
+
+#: src/Modules/Content/Screen.php:75 src/Rest/JobRoutes.php:119
+msgid "This routine does not exist."
+msgstr "Cette routine n’existe pas."
+
+#: src/Modules/Content/Screen.php:183
+msgid "Without featured image"
+msgstr "Sans image mise en avant"
+
+#: src/Modules/Content/Screen.php:184
+msgid "Without internal links"
+msgstr "Sans liens internes"
+
+#: src/Modules/Content/Screen.php:185
+msgid "Without external links"
+msgstr "Sans liens externes"
+
+#: src/Modules/Content/Screen.php:186
+msgid "Orphans"
+msgstr "Orphelines"
+
+#: src/Modules/Content/Screen.php:187
+msgid "Images without alt in the text"
+msgstr "Images sans alt dans le texte"
+
+#: src/Modules/Content/Screen.php:188
+msgid "Images of the library without alt"
+msgstr "Images de la médiathèque sans alt"
+
+#: src/Modules/Content/Screen.php:190
+msgid "Link titles equal to the text"
+msgstr "Titres de liens identiques au texte"
+
+#: src/Modules/Content/Screen.php:206
+msgid "Lists of the audit"
+msgstr "Listes de l’audit"
+
+#: src/Modules/Content/Screen.php:244
+msgid "Also what is not published"
+msgstr "Aussi ce qui n’est pas publié"
+
+#: src/Modules/Content/Screen.php:245
+msgid "Download CSV"
+msgstr "Télécharger le CSV"
+
+#: src/Modules/Content/Screen.php:256
+msgid "(in a menu)"
+msgstr "(dans un menu)"
+
+#: src/Modules/Content/Screen.php:298
+msgid "The text is saved in the library. The content of the posts is not changed, and an image already inserted keeps the text it has there."
+msgstr "Le texte est enregistré dans la médiathèque. Le contenu des publications n’est pas modifié, et une image déjà insérée garde le texte qu’elle y possède."
+
+#: src/Modules/Digest/Digest.php:124
+msgid "Stop receiving the weekly summary of Facilitated Routines from this site?"
+msgstr "Ne plus recevoir le récapitulatif hebdomadaire de Facilitated Routines de ce site ?"
+
+#: src/Modules/Digest/Digest.php:124
+msgid "Stop receiving"
+msgstr "Ne plus recevoir"
+
+#: src/Modules/Digest/Digest.php:133
+msgid "Done. You will no longer receive the summary of Facilitated Routines from this site."
+msgstr "C’est fait. Vous ne recevrez plus le récapitulatif de Facilitated Routines de ce site."
+
+#: src/Modules/Digest/Digest.php:133
+msgid "This link is no longer valid. The summary may already be off; if you still receive it, turn it off in the Maintenance screen of the plugin."
+msgstr "Ce lien n’est plus valide. Le récapitulatif est peut-être déjà désactivé ; si vous le recevez encore, désactivez-le sur l’écran Maintenance de l’extension."
+
+#. translators: %s: name of the site.
+#: src/Modules/Digest/Digest.php:206
+#, php-format
+msgid "[%s] Weekly summary of Facilitated Routines"
+msgstr "[%s] Récapitulatif hebdomadaire de Facilitated Routines"
+
+#. translators: 1: number of days, 2: address of the site.
+#: src/Modules/Digest/Digest.php:208
+#, php-format
+msgid "Last %1$d days of %2$s:"
+msgstr "Les %1$d derniers jours sur %2$s :"
+
+#: src/Modules/Digest/Digest.php:209
+msgid "You receive this because you turned it on. To stop, open this link:"
+msgstr "Vous recevez ce message parce que vous l’avez activé. Pour ne plus le recevoir, ouvrez ce lien :"
+
+#: src/Modules/Digest/Digest.php:227 src/Modules/Digest/Digest.php:242
+msgid "Facilitated Routines: summary by e-mail"
+msgstr "Facilitated Routines : récapitulatif par e-mail"
+
+#: src/Modules/Digest/Digest.php:261
+msgid "Summary by e-mail of Facilitated Routines"
+msgstr "Récapitulatif par e-mail de Facilitated Routines"
+
+#: src/Modules/Digest/Digest.php:265
+msgid "Turned on at (UTC)"
+msgstr "Activé le (UTC)"
+
+#: src/Modules/Digest/Digest.php:269
+msgid "Last one sent at (UTC)"
+msgstr "Dernier envoi le (UTC)"
+
+#: src/Modules/Digest/Digest.php:313
+msgid "Facilitated Routines: maintenance"
+msgstr "Facilitated Routines : maintenance"
+
+#: src/Modules/Digest/Digest.php:314
+msgid "When an administrator turns on the summary by e-mail, the site keeps that choice, its date and the date of the last message until it is turned off. When the database cleanup deletes posts of the trash or old revisions, their text and custom fields stay in the history for the days set in the plugin, so that the deletion can be undone. Comments are not copied."
+msgstr "Lorsqu’un administrateur active le récapitulatif par e-mail, le site conserve ce choix, sa date et la date du dernier message jusqu’à sa désactivation. Lorsque le nettoyage de la base de données supprime des publications de la corbeille ou d’anciennes révisions, leur texte et leurs champs personnalisés restent dans l’historique pendant le nombre de jours défini dans l’extension, afin que la suppression puisse être annulée. Les commentaires ne sont pas copiés."
+
+#. translators: %d: number of addresses.
+#: src/Modules/Digest/Summary.php:69
+#, php-format
+msgid "%d address not found (404)."
+msgid_plural "%d addresses not found (404)."
+msgstr[0] "%d adresse introuvable (404)."
+msgstr[1] "%d adresses introuvables (404)."
+
+#. translators: %d: number of pages.
+#: src/Modules/Digest/Summary.php:91
+#, php-format
+msgid "%d page opened by AI agents."
+msgid_plural "%d pages opened by AI agents."
+msgstr[0] "%d page ouverte par des agents d’IA."
+msgstr[1] "%d pages ouvertes par des agents d’IA."
+
+#. translators: %d: number of visits.
+#: src/Modules/Digest/Summary.php:95
+#, php-format
+msgid "%d visit that came from an AI site."
+msgid_plural "%d visits that came from AI sites."
+msgstr[0] "%d visite venue d’un site d’IA."
+msgstr[1] "%d visites venues de sites d’IA."
+
+#. translators: %d: number of changes.
+#: src/Modules/Digest/Summary.php:119
+#, php-format
+msgid "%d change made by the plugin, that can be undone."
+msgid_plural "%d changes made by the plugin, that can be undone."
+msgstr[0] "%d modification faite par l’extension, qui peut être annulée."
+msgstr[1] "%d modifications faites par l’extension, qui peuvent être annulées."
+
+#. translators: %d: number of changes.
+#: src/Modules/Digest/Summary.php:123
+#, php-format
+msgid "%d change was interrupted and waits for review."
+msgid_plural "%d changes were interrupted and wait for review."
+msgstr[0] "%d modification a été interrompue et reste à examiner."
+msgstr[1] "%d modifications ont été interrompues et restent à examiner."
+
+#. translators: %d: number of tasks.
+#: src/Modules/Digest/Summary.php:127
+#, php-format
+msgid "%d task of the queue failed."
+msgid_plural "%d tasks of the queue failed."
+msgstr[0] "%d tâche de la file d’attente a échoué."
+msgstr[1] "%d tâches de la file d’attente ont échoué."
+
+#. translators: %d: number of changes.
+#: src/Modules/Digest/Summary.php:132 src/Security/Notice.php:50
+#, php-format
+msgid "%d change will no longer be possible to undo in the next 7 days."
+msgid_plural "%d changes will no longer be possible to undo in the next 7 days."
+msgstr[0] "%d modification ne pourra plus être annulée d’ici 7 jours."
+msgstr[1] "%d modifications ne pourront plus être annulées d’ici 7 jours."
+
+#. translators: %d: number of files.
+#: src/Modules/Digest/Summary.php:137 src/Security/Notice.php:45
+#, php-format
+msgid "%d file in quarantine will be deleted in the next 7 days. Restore it if it is still needed."
+msgid_plural "%d files in quarantine will be deleted in the next 7 days. Restore the ones still needed."
+msgstr[0] "%d fichier en quarantaine sera supprimé dans les 7 prochains jours. Restaurez-le s’il est encore utile."
+msgstr[1] "%d fichiers en quarantaine seront supprimés dans les 7 prochains jours. Restaurez ceux qui sont encore utiles."
+
+#. translators: %d: number of differences.
+#: src/Modules/Digest/Summary.php:143
+#, php-format
+msgid "%d difference in the pages after the update."
+msgid_plural "%d differences in the pages after the update."
+msgstr[0] "%d différence sur les pages après la mise à jour."
+msgstr[1] "%d différences sur les pages après la mise à jour."
+
+#: src/Modules/Digest/Summary.php:146
+msgid "An update ended and the pages were not compared yet."
+msgstr "Une mise à jour s’est terminée et les pages n’ont pas encore été comparées."
+
+#. translators: %d: number of notices.
+#: src/Modules/Digest/Summary.php:151
+#, php-format
+msgid "%d notice about another plugin or the hosting."
+msgid_plural "%d notices about other plugins or the hosting."
+msgstr[0] "%d avis sur une autre extension ou sur l’hébergement."
+msgstr[1] "%d avis sur d’autres extensions ou sur l’hébergement."
+
+#: src/Modules/Files/FilesScreen.php:68 src/Operations/FileOperation.php:168 src/Operations/FileOperation.php:188
+msgid "Unknown file."
+msgstr "Fichier inconnu."
+
+#: src/Modules/Files/FilesScreen.php:107
+msgid "Change being checked"
+msgstr "Modification en cours de vérification"
+
+#: src/Modules/Files/FilesScreen.php:124
+msgid "On the server"
+msgstr "Sur le serveur"
+
+#: src/Modules/Files/FilesScreen.php:124
+msgid "No file yet"
+msgstr "Pas encore de fichier"
+
+#: src/Modules/Files/FilesScreen.php:129 src/Modules/Files/UploadsHtaccess.php:270
+msgid "This file belongs to the whole installation. Only the network administrator can change it, on the main site."
+msgstr "Ce fichier appartient à toute l’installation. Seul l’administrateur du réseau peut le modifier, sur le site principal."
+
+#: src/Modules/Files/FilesScreen.php:160
+msgid "Suggested content, not saved yet. Review it and save."
+msgstr "Contenu suggéré, pas encore enregistré. Relisez-le et enregistrez."
+
+#: src/Modules/Files/FilesScreen.php:163
+msgid "This is the text you typed. It was not saved."
+msgstr "Voici le texte que vous avez saisi. Il n’a pas été enregistré."
+
+#: src/Modules/Files/FilesScreen.php:170
+msgid "Suggest content"
+msgstr "Suggérer un contenu"
+
+#: src/Modules/Files/FilesScreen.php:172
+msgid "Simulate the removal"
+msgstr "Simuler le retrait"
+
+#: src/Modules/Files/FilesScreen.php:191
+msgid "Previous versions"
+msgstr "Versions précédentes"
+
+#: src/Modules/Files/FilesScreen.php:196
+msgid "Simulate the restoration"
+msgstr "Simuler la restauration"
+
+#: src/Modules/Files/FilesScreen.php:198
+msgid "Compare with the current content:"
+msgstr "Comparer avec le contenu actuel :"
+
+#: src/Modules/Files/FilesScreen.php:238
+msgid "Comparison"
+msgstr "Comparaison"
+
+#: src/Modules/Files/FilesScreen.php:245
+msgid "The contents are too large to be compared here."
+msgstr "Les contenus sont trop volumineux pour être comparés ici."
+
+#: src/Modules/Files/FilesScreen.php:249
+msgid "What would change in the current content, if this version were restored."
+msgstr "Ce qui changerait dans le contenu actuel si cette version était restaurée."
+
+#: src/Modules/Files/FilesScreen.php:251
+msgid "The version is equal to the current content."
+msgstr "Cette version est identique au contenu actuel."
+
+#: src/Modules/Files/FilesScreen.php:270
+msgid "Check the content on the server:"
+msgstr "Vérifiez le contenu sur le serveur :"
+
+#: src/Modules/Files/FilesScreen.php:300
+msgid "There is no robots.txt file: WordPress answers with its own version."
+msgstr "Il n’y a pas de fichier robots.txt : WordPress répond avec sa propre version."
+
+#: src/Modules/Files/FilesScreen.php:300
+msgid "The file does not exist yet."
+msgstr "Le fichier n’existe pas encore."
+
+#: src/Modules/Files/FilesScreen.php:303
+msgid "This site is in a subfolder. Robots and ad systems only read these files in the root of the domain."
+msgstr "Ce site se trouve dans un sous-dossier. Les robots et les systèmes publicitaires ne lisent ces fichiers qu’à la racine du domaine."
+
+#. translators: %s: plugin names
+#: src/Modules/Files/FilesScreen.php:308
+#, php-format
+msgid "Another component may also answer for this file: %s. A file saved here usually takes precedence over it."
+msgstr "Un autre composant peut aussi répondre pour ce fichier : %s. Un fichier enregistré ici est généralement prioritaire."
+
+#: src/Modules/Files/FilesScreen.php:394
+msgid "the whole site is blocked for every robot that has no group of its own."
+msgstr "tout le site est bloqué pour chaque robot qui n’a pas son propre groupe."
+
+#. translators: %d: line number
+#: src/Modules/Files/FilesScreen.php:405
+#, php-format
+msgid "line %d does not have the fields of an ads.txt record."
+msgstr "la ligne %d n’a pas les champs d’un enregistrement ads.txt."
+
+#: src/Modules/Files/FilesScreen.php:412
+msgid "the first line should be a title that starts with \"# \"."
+msgstr "la première ligne devrait être un titre commençant par « # » suivi d’une espace."
+
+#. translators: %d: line number
+#: src/Modules/Files/FilesScreen.php:437
+#, php-format
+msgid "line %d has no \":\" and is ignored."
+msgstr "la ligne %d n’a pas de « : » et est ignorée."
+
+#. translators: %d: line number
+#: src/Modules/Files/FilesScreen.php:440
+#, php-format
+msgid "line %d is a rule before any User-agent and is ignored."
+msgstr "la ligne %d est une règle placée avant tout User-agent et est ignorée."
+
+#. translators: %d: line number
+#: src/Modules/Files/FilesScreen.php:443
+#, php-format
+msgid "line %d needs the complete address of the sitemap."
+msgstr "la ligne %d doit contenir l’adresse complète du plan de site."
+
+#: src/Modules/Files/FilesScreen.php:460
+msgid "Create or edit the ads.txt file for your website. This file helps advertisers verify authorized digital sellers for your website."
+msgstr "Créez ou modifiez le fichier ads.txt de votre site. Ce fichier aide les annonceurs à vérifier les vendeurs numériques autorisés pour votre site."
+
+#: src/Modules/Files/FilesScreen.php:463
+msgid "Create or edit the robots.txt file for your website. This file tells search engines how to crawl your site."
+msgstr "Créez ou modifiez le fichier robots.txt de votre site. Ce fichier indique aux moteurs de recherche comment explorer votre site."
+
+#: src/Modules/Files/FilesScreen.php:465
+msgid "Create or edit the llms.txt file for your website. This file provides information about your site for AI tools and language models."
+msgstr "Créez ou modifiez le fichier llms.txt de votre site. Ce fichier fournit des informations sur votre site aux outils d’IA et aux modèles de langage."
+
+#: src/Modules/Files/RootFile.php:121 src/Operations/FileOperation.php:112
+msgid "The file exists but cannot be read."
+msgstr "Le fichier existe, mais ne peut pas être lu."
+
+#: src/Modules/Files/RootFile.php:177
+msgid "Empty content was not saved and the file was not changed."
+msgstr "Le contenu vide n’a pas été enregistré et le fichier n’a pas été modifié."
+
+#: src/Modules/Files/RootFile.php:219 src/Operations/FileOperation.php:175
+msgid "This version cannot be read."
+msgstr "Impossible de lire cette version."
+
+#: src/Modules/Files/RootFile.php:222
+msgid "This version no longer exists."
+msgstr "Cette version n’existe plus."
+
+#: src/Modules/Files/RootFile.php:314 src/Operations/FileOperation.php:117
+msgid "Only a file saved here can be removed here."
+msgstr "Seul un fichier enregistré ici peut être retiré ici."
+
+#: src/Modules/Files/RootFile.php:324 src/Modules/Files/RootFile.php:374
+msgid "The server did not allow changing the file."
+msgstr "Le serveur n’a pas permis de modifier le fichier."
+
+#: src/Modules/Files/RootFile.php:365
+msgid "The file on the server was not saved here. Mark the confirmation to replace it."
+msgstr "Le fichier présent sur le serveur n’a pas été enregistré ici. Cochez la confirmation pour le remplacer."
+
+#: src/Modules/Files/RootFile.php:462
+msgid "Another change of this file is in progress. Try again."
+msgstr "Une autre modification de ce fichier est en cours. Réessayez."
+
+#. translators: %s: size
+#: src/Modules/Files/RootFile.php:580
+#, php-format
+msgid "The content is larger than %s and cannot be edited here."
+msgstr "Le contenu dépasse %s et ne peut pas être modifié ici."
+
+#: src/Modules/Files/RootFile.php:583
+msgid "The content is not valid UTF-8 text and cannot be edited here."
+msgstr "Le contenu n’est pas un texte UTF-8 valide et ne peut pas être modifié ici."
+
+#: src/Modules/Files/RootFile.php:604
+msgid "The file changed on the server after this page was opened. Check the current content and try again."
+msgstr "Le fichier a changé sur le serveur après l’ouverture de cette page. Vérifiez le contenu actuel et réessayez."
+
+#: src/Modules/Files/RootFile.php:613
+msgid "The copy of the current content could not be stored, so the file was not changed."
+msgstr "La copie du contenu actuel n’a pas pu être conservée : le fichier n’a donc pas été modifié."
+
+#: src/Modules/Files/UploadsHtaccess.php:243
+msgid "The .htaccess of the uploads folder could not be changed. Check the folder permissions."
+msgstr "Impossible de modifier le .htaccess du dossier uploads. Vérifiez les droits du dossier."
+
+#: src/Modules/Files/UploadsHtaccess.php:249
+msgid "The uploads folder already has an .htaccess file that was not written by this plugin. It was kept as it is and the option was turned off."
+msgstr "Le dossier uploads contient déjà un fichier .htaccess qui n’a pas été écrit par cette extension. Il a été gardé tel quel et l’option a été désactivée."
+
+#: src/Modules/Files/UploadsHtaccess.php:251
+msgid "The .htaccess of the uploads folder could not be written. Check the folder permissions. The option was turned off."
+msgstr "Impossible d’écrire le .htaccess du dossier uploads. Vérifiez les droits du dossier. L’option a été désactivée."
+
+#: src/Modules/Files/UploadsHtaccess.php:297
+msgid "readme.html could not be removed. Check the folder permissions."
+msgstr "Impossible de retirer readme.html. Vérifiez les droits du dossier."
+
+#: src/Modules/Files/UploadsHtaccess.php:372
+msgid "The rules were removed."
+msgstr "Les règles ont été retirées."
+
+#: src/Modules/Files/UploadsHtaccess.php:374
+msgid "The rules could not be removed. Check the folder permissions."
+msgstr "Impossible de retirer les règles. Vérifiez les droits du dossier."
+
+#: src/Modules/Files/UploadsHtaccess.php:396
+msgid "This server does not read .htaccess. On Nginx, put these lines in the site configuration, before the PHP location:"
+msgstr "Ce serveur ne lit pas .htaccess. Sur Nginx, placez ces lignes dans la configuration du site, avant le bloc location de PHP :"
+
+#: src/Modules/Files/UploadsHtaccess.php:401
+msgid "The option is on, but the rule is not in the folder. Save to write it."
+msgstr "L’option est activée, mais la règle n’est pas dans le dossier. Enregistrez pour l’écrire."
+
+#. translators: %s: folder names
+#: src/Modules/Files/UploadsHtaccess.php:420
+#, php-format
+msgid "A previous version wrote .htaccess rules that deny PHP in: %s. They can break plugins and themes and are no longer offered."
+msgstr "Une version précédente a écrit des règles .htaccess qui interdisent PHP dans : %s. Elles peuvent casser des extensions et des thèmes et ne sont plus proposées."
+
+#: src/Modules/Files/UploadsHtaccess.php:421
+msgid "Remove these rules"
+msgstr "Retirer ces règles"
+
+#: src/Modules/Legacy/Adjustments.php:97
+msgid "Global styles were kept: the active theme is a block theme and depends on them."
+msgstr "Les styles globaux ont été conservés : le thème actif est un thème basé sur des blocs et en dépend."
+
+#: src/Modules/Legacy/Adjustments.php:331
+msgid "Error:"
+msgstr "Erreur :"
+
+#: src/Modules/Legacy/Adjustments.php:331
+msgid "The login details are not valid."
+msgstr "Les identifiants de connexion ne sont pas valides."
+
+#: src/Modules/Legacy/FeedBlock.php:121
+msgid "This site has the option that disables feeds turned on. In previous versions it was on by default and did not block the main feed. The feeds are on the air. What should be done?"
+msgstr "L’option qui désactive les flux est activée sur ce site. Dans les versions précédentes, elle l’était par défaut et ne bloquait pas le flux principal. Les flux sont en ligne. Que faut-il faire ?"
+
+#: src/Modules/Legacy/FeedBlock.php:122
+msgid "Keep the feeds"
+msgstr "Conserver les flux"
+
+#: src/Modules/Legacy/FeedBlock.php:123
+msgid "Block the feeds"
+msgstr "Bloquer les flux"
+
+#. translators: %s is the homepage URL.
+#: src/Modules/Legacy/FeedBlock.php:180
+#, php-format
+msgid "No feed available, please visit our <a href=\"%s\">homepage</a>!"
+msgstr "Aucun flux disponible, veuillez consulter notre <a href=\"%s\">page d’accueil</a> !"
+
+#: src/Modules/Legacy/Sitemap/Screen.php:30
+msgid "Use the sitemap of WordPress or of your SEO plugin. The sitemap of this plugin is kept only on sites that already used it."
+msgstr "Utilisez le plan de site de WordPress ou de votre extension SEO. Le plan de site de cette extension n’est conservé que sur les sites qui l’utilisaient déjà."
+
+#: src/Modules/Legacy/Sitemap/Screen.php:34
+msgid "This sitemap is kept for sites that already use it, with the same addresses, and will be removed in version 4.0. Before that, send the sitemap of WordPress (wp-sitemap.xml) or of your SEO plugin to Search Console."
+msgstr "Ce plan de site est conservé pour les sites qui l’utilisent déjà, aux mêmes adresses, et sera retiré dans la version 4.0. Avant cela, envoyez à la Search Console le plan de site de WordPress (wp-sitemap.xml) ou celui de votre extension SEO."
+
+#: src/Modules/Legacy/Sitemap/Screen.php:38
+msgid "Content with a password and content marked as noindex in Yoast SEO or Rank Math are left out. Of All in One SEO only the mark of each post is read; of SEOPress and The SEO Framework, the mark of each post and term."
+msgstr "Le contenu protégé par mot de passe et le contenu marqué noindex dans Yoast SEO ou Rank Math sont exclus. Pour All in One SEO, seule la marque de chaque publication est lue ; pour SEOPress et The SEO Framework, la marque de chaque publication et de chaque terme."
+
+#: src/Modules/Legacy/Sitemap/Screen.php:41
+msgid "Enable sitemaps"
+msgstr "Activer les plans de site"
+
+#: src/Modules/Legacy/Sitemap/Screen.php:41
+msgid "Enables the generation of XML sitemaps."
+msgstr "Active la génération de plans de site XML."
+
+#. translators: %s: SEO plugins.
+#: src/Modules/Legacy/Sitemap/Screen.php:63
+#, php-format
+msgid "%s is active and may have its own sitemap. Keep only one of them in Search Console."
+msgstr "%s est actif et peut avoir son propre plan de site. N’en gardez qu’un seul dans la Search Console."
+
+#: src/Modules/Legacy/Sitemap/Screen.php:68
+msgid "The sitemap of WordPress (wp-sitemap.xml) is also on the air. Keep only one of them in Search Console."
+msgstr "Le plan de site de WordPress (wp-sitemap.xml) est aussi en ligne. N’en gardez qu’un seul dans la Search Console."
+
+#: src/Modules/Legacy/Sitemap/Screen.php:71
+msgid "This site asks search engines not to index it, so the sitemap answers 404."
+msgstr "Ce site demande aux moteurs de recherche de ne pas l’indexer : le plan de site répond donc 404."
+
+#: src/Modules/Legacy/Sitemap/Screen.php:85
+msgid "Include posts"
+msgstr "Inclure les articles"
+
+#: src/Modules/Legacy/Sitemap/Screen.php:85
+msgid "Generate sitemap for blog posts."
+msgstr "Générer le plan de site des articles du blog."
+
+#: src/Modules/Legacy/Sitemap/Screen.php:87
+msgid "Include pages"
+msgstr "Inclure les pages"
+
+#: src/Modules/Legacy/Sitemap/Screen.php:87
+msgid "Generate sitemap for static pages."
+msgstr "Générer le plan de site des pages statiques."
+
+#: src/Modules/Legacy/Sitemap/Screen.php:89
+msgid "Include authors"
+msgstr "Inclure les auteurs"
+
+#: src/Modules/Legacy/Sitemap/Screen.php:89
+msgid "Generate sitemap for author pages."
+msgstr "Générer le plan de site des pages d’auteurs."
+
+#: src/Modules/Legacy/Sitemap/Screen.php:91
+msgid "Include news sitemap"
+msgstr "Inclure le plan de site d’actualités"
+
+#: src/Modules/Legacy/Sitemap/Screen.php:91
+msgid "Google News format, with posts of the last 2 days."
+msgstr "Format Google Actualités, avec les articles des 2 derniers jours."
+
+#. translators: %s: Custom post type or taxonomy name
+#: src/Modules/Legacy/Sitemap/Screen.php:94
+#, php-format
+msgid "Include %s"
+msgstr "Inclure %s"
+
+#. translators: %s: Custom post type or taxonomy name
+#: src/Modules/Legacy/Sitemap/Screen.php:94
+#, php-format
+msgid "Generate sitemap for %s."
+msgstr "Générer le plan de site pour %s."
+
+#: src/Modules/Links/ContentEditor.php:333
+msgid "Saving with your user would change other parts of this content. Nothing was changed; edit the post by hand."
+msgstr "Un enregistrement avec votre compte modifierait d’autres parties de ce contenu. Rien n’a été modifié ; modifiez la publication à la main."
+
+#: src/Modules/Links/ContentEditor.php:344
+msgid "The post was edited during the check. Nothing was changed; check it again."
+msgstr "La publication a été modifiée pendant la vérification. L’extension n’a rien modifié ; vérifiez-la à nouveau."
+
+#: src/Modules/Links/ContentEditor.php:414
+msgid "The post was saved, but another plugin changed its content while saving. Check the post and its revisions."
+msgstr "La publication a été enregistrée, mais une autre extension a modifié son contenu pendant l’enregistrement. Vérifiez la publication et ses révisions."
+
+#: src/Modules/Maintenance/Screen.php:58
+msgid "An update ended after you saved the state of the pages."
+msgstr "Une mise à jour s’est terminée après l’enregistrement de l’état des pages."
+
+#: src/Modules/Maintenance/Screen.php:58
+msgid "Compare now"
+msgstr "Comparer maintenant"
+
+#. translators: %d: number of days.
+#: src/Modules/Maintenance/Screen.php:127
+#, php-format
+msgid "Looks for old revisions, what is in the trash and expired transients. Revisions and posts stay in the history for %d day to be undone, so their space is only free after that. Comments and transients have no undo. Make a backup before."
+msgid_plural "Looks for old revisions, what is in the trash and expired transients. Revisions and posts stay in the history for %d days to be undone, so their space is only free after that. Comments and transients have no undo. Make a backup before."
+msgstr[0] "Recherche les anciennes révisions, le contenu de la corbeille et les transients expirés. Les révisions et les publications restent dans l’historique %d jour pour pouvoir être annulées : leur espace n’est donc libéré qu’ensuite. Les commentaires et les transients ne peuvent pas être annulés. Faites une sauvegarde au préalable."
+msgstr[1] "Recherche les anciennes révisions, le contenu de la corbeille et les transients expirés. Les révisions et les publications restent dans l’historique %d jours pour pouvoir être annulées : leur espace n’est donc libéré qu’ensuite. Les commentaires et les transients ne peuvent pas être annulés. Faites une sauvegarde au préalable."
+
+#: src/Modules/Maintenance/Screen.php:140
+msgid "Before and after an update"
+msgstr "Avant et après une mise à jour"
+
+#: src/Modules/Maintenance/Screen.php:141
+msgid "Opens up to 60 pages of this site as a visitor would, and keeps status, redirect, title, noindex and canonical. After the update, opens the same pages and shows what changed. Nothing is opened without this button, and no other site is contacted."
+msgstr "Ouvre jusqu’à 60 pages de ce site comme le ferait un visiteur, et conserve le code d’état, la redirection, le titre, le noindex et le canonical. Après la mise à jour, ouvre les mêmes pages et montre ce qui a changé. Rien n’est ouvert sans ce bouton, et aucun autre site n’est contacté."
+
+#: src/Modules/Maintenance/Screen.php:146
+msgid "Addresses that cannot be missing, one per line (optional)"
+msgstr "Adresses à ne pas oublier, une par ligne (facultatif)"
+
+#: src/Modules/Maintenance/Screen.php:147
+msgid "Save the state before the update"
+msgstr "Enregistrer l’état avant la mise à jour"
+
+#. translators: 1: number of pages, 2: date.
+#: src/Modules/Maintenance/Screen.php:163
+#, php-format
+msgid "%1$d page saved on %2$s."
+msgid_plural "%1$d pages saved on %2$s."
+msgstr[0] "%1$d page enregistrée le %2$s."
+msgstr[1] "%1$d pages enregistrées le %2$s."
+
+#: src/Modules/Maintenance/Screen.php:165
+msgid "Compare with now"
+msgstr "Comparer avec l’état actuel"
+
+#. translators: %d: number of pages.
+#: src/Modules/Maintenance/Screen.php:168
+#, php-format
+msgid "%d page came from a cache and may be older than the update. Clear the cache and compare again."
+msgid_plural "%d pages came from a cache and may be older than the update. Clear the cache and compare again."
+msgstr[0] "%d page vient d’un cache et peut être antérieure à la mise à jour. Videz le cache et comparez à nouveau."
+msgstr[1] "%d pages viennent d’un cache et peuvent être antérieures à la mise à jour. Videz le cache et comparez à nouveau."
+
+#: src/Modules/Maintenance/Screen.php:171
+msgid "Refused, with an error or without an answer. Of these, only the status is compared:"
+msgstr "Refusées, en erreur ou sans réponse. Pour celles-ci, seul le code d’état est comparé :"
+
+#. translators: 1: date, 2: number of differences.
+#: src/Modules/Maintenance/Screen.php:177
+#, php-format
+msgid "Comparison of %1$s: %2$d difference"
+msgid_plural "Comparison of %1$s: %2$d differences"
+msgstr[0] "Comparaison du %1$s : %2$d différence"
+msgstr[1] "Comparaison du %1$s : %2$d différences"
+
+#: src/Modules/Maintenance/Screen.php:183
+msgid "Differences"
+msgstr "Différences"
+
+#: src/Modules/Maintenance/Screen.php:186
+msgid "Versions"
+msgstr "Versions"
+
+#: src/Modules/Maintenance/Screen.php:186
+msgid "What was updated"
+msgstr "Ce qui a été mis à jour"
+
+#: src/Modules/Maintenance/Screen.php:196
+msgid "What to look for"
+msgstr "Que rechercher"
+
+#: src/Modules/Maintenance/Screen.php:200
+msgid "Can be undone"
+msgstr "Peut être annulé"
+
+#: src/Modules/Maintenance/Screen.php:204
+msgid "Revisions kept by content"
+msgstr "Révisions conservées par contenu"
+
+#: src/Modules/Maintenance/Screen.php:205
+msgid "Only revisions older than (days)"
+msgstr "Seulement les révisions de plus de (jours)"
+
+#: src/Modules/Maintenance/Screen.php:206
+msgid "Only what has been in the trash for (days)"
+msgstr "Seulement ce qui est dans la corbeille depuis (jours)"
+
+#. translators: %s: e-mail.
+#: src/Modules/Maintenance/Screen.php:221
+#, php-format
+msgid "Once a week, only with counts, to the address of your account (%s). A week with nothing to tell has no message. One click in the message turns it off; some e-mail protections open the links of the messages and may turn it off too."
+msgstr "Une fois par semaine, uniquement des décomptes, à l’adresse de votre compte (%s). Aucun message les semaines où il n’y a rien à signaler. Un clic dans le message désactive le récapitulatif ; certaines protections d’e-mail ouvrent les liens des messages et peuvent aussi le désactiver."
+
+#: src/Modules/Maintenance/Screen.php:222
+msgid "It is on for you."
+msgstr "Il est activé pour vous."
+
+#: src/Modules/Maintenance/Screen.php:222
+msgid "It is off for you."
+msgstr "Il est désactivé pour vous."
+
+#: src/Modules/Maintenance/Screen.php:228
+msgid "Turn off the summary"
+msgstr "Désactiver le récapitulatif"
+
+#: src/Modules/Maintenance/Screen.php:228
+msgid "Turn on the summary"
+msgstr "Activer le récapitulatif"
+
+#: src/Modules/Maintenance/Screen.php:241
+msgid "The task stopped."
+msgstr "La tâche s’est arrêtée."
+
+#: src/Modules/Maintenance/Screen.php:247
+msgid "It continues by itself here, in WP-Cron, or with the button."
+msgstr "Elle continue toute seule ici, dans WP-Cron, ou avec le bouton."
+
+#: src/Modules/Maintenance/Screen.php:292
+msgid "Type of content"
+msgstr "Type de contenu"
+
+#: src/Modules/Maintenance/Screen.php:293
+msgid "Redirect"
+msgstr "Redirection"
+
+#: src/Modules/Maintenance/Screen.php:295
+msgid "Index"
+msgstr "Indexation"
+
+#: src/Modules/Maintenance/Screen.php:296
+msgid "Canonical"
+msgstr "Canonical"
+
+#: src/Modules/Media/Files.php:104 src/Security/Quarantine.php:81 src/Security/Quarantine.php:182 src/Security/Quarantine.php:258
+msgid "The file could not be moved. Nothing was changed."
+msgstr "Impossible de déplacer le fichier. Rien n’a été modifié."
+
+#: src/Modules/Media/Index.php:51
+msgid "The table of the media index does not exist. Deactivate and activate the plugin."
+msgstr "La table de l’index des médias n’existe pas. Désactivez puis réactivez l’extension."
+
+#: src/Modules/Media/Index.php:122
+msgid "The site changed a lot since the list was made. Make it again."
+msgstr "Le site a beaucoup changé depuis que la liste a été établie. Refaites-la."
+
+#: src/Modules/Media/Index.php:147
+msgid "The media index is not ready."
+msgstr "L’index des médias n’est pas prêt."
+
+#. translators: 1: name of a source of data, 2: number of the item.
+#: src/Modules/Media/Index.php:153
+#, php-format
+msgid "There is content in a format that cannot be read (%1$s, item %2$d)."
+msgstr "Il y a du contenu dans un format qui ne peut pas être lu (%1$s, élément %2$d)."
+
+#: src/Modules/Media/Index.php:299 src/Modules/Media/Sources.php:112
+msgid "A table could not be read."
+msgstr "Une table n’a pas pu être lue."
+
+#: src/Modules/Media/Index.php:333
+msgid "A file of the themes or of uploads cannot be read."
+msgstr "Un fichier des thèmes ou du dossier uploads ne peut pas être lu."
+
+#: src/Modules/Media/Index.php:364
+msgid "A source of media of another plugin failed."
+msgstr "Une source de médias d’une autre extension a échoué."
+
+#. translators: %s: name of a source of data.
+#: src/Modules/Media/Index.php:418
+#, php-format
+msgid "The media source \"%s\" of another plugin is not valid."
+msgstr "La source de médias « %s » d’une autre extension n’est pas valide."
+
+#: src/Modules/Media/Index.php:533
+msgid "The media index could not be written."
+msgstr "Impossible d’écrire l’index des médias."
+
+#: src/Modules/Media/Renamer.php:37
+msgid "There is no image to rename."
+msgstr "Il n’y a aucune image à renommer."
+
+#: src/Modules/Media/Renamer.php:41
+msgid "The title does not give a name of file."
+msgstr "Le titre ne donne pas de nom de fichier."
+
+#: src/Modules/Media/Renamer.php:45
+msgid "The file is not on this server."
+msgstr "Le fichier n’est pas sur ce serveur."
+
+#: src/Modules/Media/Renamer.php:50
+msgid "The file already has this name."
+msgstr "Le fichier porte déjà ce nom."
+
+#: src/Modules/Media/Renamer.php:54 src/Modules/Media/Usage.php:144
+msgid "The name of the file has characters that cannot be looked for with certainty."
+msgstr "Le nom du fichier contient des caractères qui ne peuvent pas être recherchés avec certitude."
+
+#: src/Modules/Media/Renamer.php:68
+msgid "There is no free name."
+msgstr "Aucun nom n’est disponible."
+
+#. translators: %d: number of a post.
+#: src/Modules/Media/Renamer.php:86
+#, php-format
+msgid "The image is also the featured image of post %d."
+msgstr "L’image est aussi l’image mise en avant de la publication %d."
+
+#: src/Modules/Media/Renamer.php:90
+msgid "Another attachment uses the same file."
+msgstr "Un autre fichier joint utilise le même fichier."
+
+#: src/Modules/Media/Renamer.php:99 src/Modules/Media/Renamer.php:182
+msgid "The file is mentioned in too many places."
+msgstr "Le fichier est mentionné à trop d’endroits."
+
+#. translators: %s: where the image is in use.
+#: src/Modules/Media/Renamer.php:107
+#, php-format
+msgid "The address of the file is in a place that cannot follow the change: %s."
+msgstr "L’adresse du fichier se trouve à un endroit qui ne peut pas suivre la modification : %s."
+
+#: src/Modules/Media/Renamer.php:167 src/Operations/DatabaseOperation.php:254 src/Operations/FeaturedOperation.php:92 src/Operations/ImageFieldsOperation.php:53 src/Operations/ImageFieldsOperation.php:61 src/Operations/MediaCleanOperation.php:215 src/Operations/MediaRenameOperation.php:187 src/Operations/MediaRenameOperation.php:193 src/Security/Journal.php:421
+msgid "The change could not be undone."
+msgstr "La modification n’a pas pu être annulée."
+
+#: src/Modules/Media/Renamer.php:222
+msgid "The map of old addresses could not be written. Nothing was changed."
+msgstr "Impossible d’écrire la table de correspondance des anciennes adresses. Rien n’a été modifié."
+
+#: src/Modules/Media/Renamer.php:249
+msgid "A post was edited at the same time. Nothing was changed."
+msgstr "Une publication a été modifiée au même moment. L’extension n’a rien modifié."
+
+#. translators: %d: number of a post.
+#: src/Modules/Media/Renamer.php:314 src/Modules/Media/Renamer.php:325
+#, php-format
+msgid "Post %d mentions the file in a way that cannot follow the change."
+msgstr "La publication %d mentionne le fichier d’une façon qui ne peut pas suivre la modification."
+
+#. translators: %d: number of a post.
+#: src/Modules/Media/Renamer.php:321
+#, php-format
+msgid "The user cannot edit post %d, that mentions the file."
+msgstr "Ce compte ne peut pas modifier la publication %d, qui mentionne le fichier."
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Modules/Media/Screen.php:32
+#, php-format
+msgid "Clean the media, %1$sone list at a time%2$s"
+msgstr "Nettoyez les médias, %1$sune liste à la fois%2$s"
+
+#. translators: %s: number of files.
+#: src/Modules/Media/Screen.php:37
+msgid "They stay there until you restore them"
+msgstr "Ils y restent jusqu’à ce que vous les restauriez"
+
+#. translators: %d: number of days.
+#: src/Modules/Media/Screen.php:40
+msgid "Each batch goes to the history"
+msgstr "Chaque lot va dans l’historique"
+
+#: src/Modules/Media/Screen.php:42
+msgid "The images you take out go to the quarantine and come back identical. Names, location and files change too, and each routine says what it keeps. The plugin never deletes an attachment."
+msgstr "Les images que vous retirez vont en quarantaine et reviennent à l’identique. Les noms, la localisation et les fichiers changent aussi, et chaque routine indique ce qu’elle conserve. L’extension ne supprime jamais un fichier joint."
+
+#: src/Modules/Media/Screen.php:52 src/Operations/MediaCleanOperation.php:87 src/Operations/MediaRenameOperation.php:131
+msgid "Only listed."
+msgstr "Seulement listé."
+
+#: src/Modules/Media/Screen.php:55
+msgid "Lists images with no reference found in content, fields, options, tables of other plugins and theme files. The ones you choose go to the quarantine and come back identical. The plugin never deletes an attachment."
+msgstr "Liste les images dont aucune référence n’a été trouvée dans le contenu, les champs, les options, les tables d’autres extensions et les fichiers des thèmes. Celles que vous choisissez vont en quarantaine et reviennent à l’identique. L’extension ne supprime jamais un fichier joint."
+
+#: src/Modules/Media/Screen.php:56
+msgid "Shows the old and the new name of each file before changing anything. The content of the posts follows, the old addresses redirect, and each change goes to the history to be undone."
+msgstr "Montre l’ancien et le nouveau nom de chaque fichier avant toute modification. Le contenu des publications suit, les anciennes adresses sont redirigées et chaque modification va dans l’historique pour pouvoir être annulée."
+
+#: src/Modules/Media/Screen.php:57
+msgid "Lists WebP files and sizes that the library does not know. None starts selected."
+msgstr "Liste les fichiers WebP et les tailles que la médiathèque ne connaît pas. Rien n’est sélectionné au départ."
+
+#. translators: %d: number of days.
+#: src/Modules/Media/Screen.php:59
+#, php-format
+msgid "Erases the place recorded in the pictures, and only it. A copy of each file is kept for %d day to be restored, and then deleted."
+msgid_plural "Erases the place recorded in the pictures, and only it. A copy of each file is kept for %d days to be restored, and then deleted."
+msgstr[0] "Efface le lieu enregistré dans les photos, et rien d’autre. Une copie de chaque fichier est conservée %d jour pour être restaurée, puis supprimée."
+msgstr[1] "Efface le lieu enregistré dans les photos, et rien d’autre. Une copie de chaque fichier est conservée %d jours pour être restaurée, puis supprimée."
+
+#: src/Modules/Media/Sources.php:189
+msgid "There are too many files in the themes or in the uploads folder to check all of them."
+msgstr "Il y a trop de fichiers dans les thèmes ou dans le dossier uploads pour tous les vérifier."
+
+#: src/Modules/Media/Sources.php:210
+msgid "A folder of the themes or of uploads cannot be read."
+msgstr "Un dossier des thèmes ou du dossier uploads ne peut pas être lu."
+
+#: src/Modules/Media/Sources.php:232
+msgid "A file of the themes or of uploads is too large to check."
+msgstr "Un fichier des thèmes ou du dossier uploads est trop volumineux pour être vérifié."
+
+#. translators: %s: name of a table.
+#: src/Modules/Media/Sources.php:298
+#, php-format
+msgid "The table %s cannot be checked by parts."
+msgstr "La table %s ne peut pas être vérifiée par parties."
+
+#: src/Modules/Media/Support.php:60
+msgid "WordPress cannot write files in the uploads folder of this server."
+msgstr "WordPress ne peut pas écrire de fichiers dans le dossier uploads de ce serveur."
+
+#. translators: %s: folder of a plugin.
+#: src/Modules/Media/Support.php:65
+#, php-format
+msgid "The plugin %s keeps media in another server."
+msgstr "L’extension %s conserve des médias sur un autre serveur."
+
+#. translators: %s: folder of a plugin or theme.
+#: src/Modules/Media/Support.php:90
+#, php-format
+msgid "The index does not know how %s stores images."
+msgstr "L’index ne sait pas comment %s stocke les images."
+
+#: src/Modules/Media/Usage.php:45
+msgid "It has no file on this server, or it is too recent."
+msgstr "Elle n’a pas de fichier sur ce serveur, ou elle est trop récente."
+
+#: src/Modules/Media/Usage.php:91
+msgid "another attachment with the same file"
+msgstr "un autre fichier joint avec le même fichier"
+
+#. translators: %s: where the image is in use.
+#: src/Modules/Media/Usage.php:105
+#, php-format
+msgid "In use: %s."
+msgstr "Utilisée : %s."
+
+#: src/Modules/Media/Usage.php:107
+msgid "The name of the file is too common to be sure."
+msgstr "Le nom du fichier est trop courant pour conclure avec certitude."
+
+#. translators: %s: title of a post.
+#: src/Modules/Media/Usage.php:110
+#, php-format
+msgid "Nothing points to it, but it was uploaded to \"%s\" and the theme may list the images of a post."
+msgstr "Rien ne pointe vers elle, mais elle a été téléversée dans « %s » et le thème peut lister les images d’une publication."
+
+#: src/Modules/Media/Usage.php:112
+msgid "Nothing in this site points to it. Other sites, e-mails and feeds cannot be checked."
+msgstr "Rien sur ce site ne pointe vers elle. Les autres sites, les e-mails et les flux ne peuvent pas être vérifiés."
+
+#: src/Modules/Media/Usage.php:137
+msgid "It is in the trash or in the quarantine."
+msgstr "Elle est dans la corbeille ou en quarantaine."
+
+#: src/Modules/Media/Usage.php:140
+msgid "It was uploaded less than a day ago."
+msgstr "Elle a été téléversée il y a moins d’un jour."
+
+#: src/Modules/Media/Usage.php:149
+msgid "It was made for the theme or is kept in another server."
+msgstr "Elle a été créée pour le thème ou est conservée sur un autre serveur."
+
+#: src/Modules/Media/Usage.php:153
+msgid "It is the icon or the logo of the site."
+msgstr "C’est l’icône ou le logo du site."
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Modules/Network/Screen.php:59
+#, php-format
+msgid "All the sites %1$sin one screen%2$s"
+msgstr "Tous les sites %1$ssur un seul écran%2$s"
+
+#. translators: %d: number of sites.
+#: src/Modules/Network/Screen.php:61
+msgid "Active in the whole network."
+msgstr "Active sur tout le réseau."
+
+#. translators: %d: number of sites.
+#: src/Modules/Network/Screen.php:61
+msgid "Active site by site."
+msgstr "Active site par site."
+
+#. translators: %d: number of sites.
+#: src/Modules/Network/Screen.php:61
+#, php-format
+msgid "%d site."
+msgid_plural "%d sites."
+msgstr[0] "%d site."
+msgstr[1] "%d sites."
+
+#. translators: %d: number of sites.
+#: src/Modules/Network/Screen.php:61
+msgid "Nothing is changed here: each site has its own panel."
+msgstr "Rien n’est modifié ici : chaque site a sa propre administration."
+
+#: src/Modules/Network/Screen.php:65 src/Modules/Network/Screen.php:80
+msgid "Sites of the network"
+msgstr "Sites du réseau"
+
+#: src/Modules/Network/Screen.php:66
+msgid "Active"
+msgstr "Active"
+
+#: src/Modules/Network/Screen.php:66
+msgid "Version of the data"
+msgstr "Version des données"
+
+#: src/Modules/Network/Screen.php:66 src/Modules/Network/Screen.php:95
+msgid "Failed tasks"
+msgstr "Tâches en échec"
+
+#: src/Modules/Network/Screen.php:66 src/Modules/Network/Screen.php:96
+msgid "For review"
+msgstr "À examiner"
+
+#: src/Modules/Network/Screen.php:66 src/Modules/Network/Screen.php:97 src/Plugin.php:151
+msgid "In quarantine"
+msgstr "En quarantaine"
+
+#: src/Modules/Network/Screen.php:69
+msgid "archived, spam or deleted"
+msgstr "archivé, indésirable ou supprimé"
+
+#: src/Modules/Network/Screen.php:72
+msgid "Yes"
+msgstr "Oui"
+
+#: src/Modules/Network/Screen.php:72
+msgid "No"
+msgstr "Non"
+
+#: src/Modules/Network/Screen.php:73
+msgid "No data"
+msgstr "Aucune donnée"
+
+#: src/Modules/Network/Screen.php:73
+msgid "without the tables of the history"
+msgstr "sans les tables de l’historique"
+
+#: src/Modules/Network/Screen.php:99
+msgid "Sums"
+msgstr "Totaux"
+
+#: src/Modules/Network/Screen.php:113
+msgid "In the sites of this page"
+msgstr "Sur les sites de cette page"
+
+#: src/Modules/Traffic/Converter.php:36
+msgid "Unknown source."
+msgstr "Source inconnue."
+
+#: src/Modules/Traffic/Converter.php:47 src/Modules/Traffic/Converter.php:187
+msgid "The conversion is already running."
+msgstr "La conversion est déjà en cours."
+
+#: src/Modules/Traffic/Converter.php:161
+msgid "The records of the previous versions could not be read."
+msgstr "Impossible de lire les enregistrements des versions précédentes."
+
+#: src/Modules/Traffic/Converter.php:190
+msgid "The daily totals could not be written. Nothing was converted in this step."
+msgstr "Impossible d’écrire les totaux par jour. Rien n’a été converti à cette étape."
+
+#: src/Modules/Traffic/NotFoundScreen.php:52
+msgid "Mark the confirmation to delete every record."
+msgstr "Cochez la confirmation pour supprimer tous les enregistrements."
+
+#: src/Modules/Traffic/NotFoundScreen.php:55 src/Rest/TrafficRoutes.php:157
+msgid "The records could not be deleted."
+msgstr "Impossible de supprimer les enregistrements."
+
+#: src/Modules/Traffic/NotFoundScreen.php:55
+msgid "Records deleted."
+msgstr "Enregistrements supprimés."
+
+#: src/Modules/Traffic/NotFoundScreen.php:57
+msgid "Choose an address."
+msgstr "Choisissez une adresse."
+
+#. translators: %d: number of rows.
+#: src/Modules/Traffic/NotFoundScreen.php:78
+#, php-format
+msgid "%d row deleted"
+msgid_plural "%d rows deleted"
+msgstr[0] "%d ligne supprimée"
+msgstr[1] "%d lignes supprimées"
+
+#: src/Modules/Traffic/NotFoundScreen.php:90
+msgid "Requests per day"
+msgstr "Requêtes par jour"
+
+#: src/Modules/Traffic/NotFoundScreen.php:90
+msgid "The last 14 days, today at the end."
+msgstr "Les 14 derniers jours, aujourd’hui à la fin."
+
+#: src/Modules/Traffic/NotFoundScreen.php:91
+msgid "Requests not found"
+msgstr "Requêtes vers des adresses introuvables"
+
+#: src/Modules/Traffic/NotFoundScreen.php:108
+msgid "Counts the addresses that do not exist, by day. Stores only the path and the number of times: no IP address, browser, referring page or query string, and parts that look like an e-mail, a phone or document number or a key are hidden. Records are deleted after 90 days. Above the limits of addresses, the count goes to \"Other addresses\"."
+msgstr "Compte les adresses qui n’existent pas, par jour. N’enregistre que le chemin et le nombre de fois : ni adresse IP, ni navigateur, ni page de provenance, ni chaîne de requête, et les parties qui ressemblent à un e-mail, à un numéro de téléphone ou de document, ou à une clé sont masquées. Les enregistrements sont supprimés après 90 jours. Au-delà des limites d’adresses, le comptage va dans « Autres adresses »."
+
+#: src/Modules/Traffic/NotFoundScreen.php:144
+msgid "Requests"
+msgstr "Requêtes"
+
+#. translators: %s: number of records.
+#: src/Modules/Traffic/NotFoundScreen.php:153
+#, php-format
+msgid "Records of previous versions not added to these totals yet: %s."
+msgstr "Enregistrements des versions précédentes pas encore ajoutés à ces totaux : %s."
+
+#: src/Modules/Traffic/NotFoundScreen.php:171
+msgid "Addresses"
+msgstr "Adresses"
+
+#: src/Modules/Traffic/NotFoundScreen.php:171
+msgid "Deleting a record has no way back."
+msgstr "Aucun retour en arrière après la suppression d’un enregistrement."
+
+#. translators: %d: number of days.
+#: src/Modules/Traffic/NotFoundScreen.php:177
+#, php-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d jour"
+msgstr[1] "%d jours"
+
+#: src/Modules/Traffic/NotFoundScreen.php:181
+msgid "Period"
+msgstr "Période"
+
+#: src/Modules/Traffic/NotFoundScreen.php:184
+msgid "Other addresses"
+msgstr "Autres adresses"
+
+#. translators: %s: address.
+#: src/Modules/Traffic/NotFoundScreen.php:187
+#, php-format
+msgid "Delete the records of %s? It cannot be undone."
+msgstr "Supprimer les enregistrements de %s ? Cette action est irréversible."
+
+#: src/Modules/Traffic/NotFoundScreen.php:188
+msgid "Delete"
+msgstr "Supprimer"
+
+#: src/Modules/Traffic/NotFoundScreen.php:191
+msgid "Addresses not found"
+msgstr "Adresses introuvables"
+
+#: src/Modules/Traffic/NotFoundScreen.php:191
+msgid "Times"
+msgstr "Nombre de fois"
+
+#: src/Modules/Traffic/NotFoundScreen.php:191
+msgid "Days"
+msgstr "Jours"
+
+#: src/Modules/Traffic/NotFoundScreen.php:191
+msgid "First"
+msgstr "Première fois"
+
+#: src/Modules/Traffic/NotFoundScreen.php:202 src/Modules/Traffic/NotFoundScreen.php:205
+msgid "Clear all logs"
+msgstr "Vider tous les journaux"
+
+#: src/Modules/Traffic/NotFoundScreen.php:204
+msgid "Delete every 404 record, also the ones of previous versions. It cannot be undone."
+msgstr "Supprimer tous les enregistrements 404, y compris ceux des versions précédentes. Cette action est irréversible."
+
+#: src/Modules/Updates/Check.php:51
+msgid "There is no state saved before the update. Save it first."
+msgstr "Aucun état n’a été enregistré avant la mise à jour. Enregistrez-le d’abord."
+
+#: src/Modules/Updates/Check.php:98
+msgid "The site could not open its own pages. Nothing was saved."
+msgstr "Le site n’a pas pu ouvrir ses propres pages. Rien n’a été enregistré."
+
+#: src/Modules/Updates/Check.php:254
+msgid "The state before the update was saved again in the meantime. Compare again."
+msgstr "L’état avant la mise à jour a été réenregistré entre-temps. Comparez à nouveau."
+
+#. translators: %d: number of addresses.
+#: src/Modules/Updates/Pages.php:32
+#, php-format
+msgid "At most %d addresses."
+msgstr "%d adresses au maximum."
+
+#: src/Modules/Updates/Pages.php:37
+msgid "Only addresses of pages of this site, outside the panel, are accepted."
+msgstr "Seules les adresses de pages de ce site, hors administration, sont acceptées."
+
+#: src/Operations/AltOperation.php:51
+msgid "Send the attachments and their texts."
+msgstr "Envoyez les fichiers joints et leurs textes."
+
+#: src/Operations/AltOperation.php:106
+msgid "This image does not exist."
+msgstr "Cette image n’existe pas."
+
+#: src/Operations/AltOperation.php:162
+msgid "Write the text."
+msgstr "Saisissez le texte."
+
+#: src/Operations/AltOperation.php:216
+msgid "The text could not be saved."
+msgstr "Impossible d’enregistrer le texte."
+
+#: src/Operations/BrokenLinksOperation.php:47 src/Operations/MediaRenameOperation.php:73 src/Operations/Operation.php:83
+msgid "Unknown arguments."
+msgstr "Arguments inconnus."
+
+#: src/Operations/BrokenLinksOperation.php:111
+msgid "These addresses are no longer confirmed as broken. Nothing was changed."
+msgstr "Ces adresses ne sont plus confirmées comme cassées. Rien n’a été modifié."
+
+#: src/Operations/BrokenLinksOperation.php:115
+msgid "It is part of a block that needs it, or its HTML is incomplete. Nothing was changed; edit the post by hand."
+msgstr "L’élément fait partie d’un bloc qui en a besoin, ou son HTML est incomplet. Rien n’a été modifié ; modifiez la publication à la main."
+
+#: src/Operations/ContentOperation.php:50
+msgid "This operation has no plan."
+msgstr "Cette opération n’a pas de plan."
+
+#: src/Operations/ContentOperation.php:63 src/Operations/ContentOperation.php:87 src/Operations/FeaturedOperation.php:77 src/Rest/ContentRoutes.php:100
+msgid "The post no longer exists."
+msgstr "La publication n’existe plus."
+
+#: src/Operations/DatabaseOperation.php:100
+msgid "The arguments of the cleanup are not valid."
+msgstr "Les arguments du nettoyage ne sont pas valides."
+
+#: src/Operations/DatabaseOperation.php:183
+msgid "It has text that the history cannot keep."
+msgstr "Contient du texte que l’historique ne peut pas conserver."
+
+#: src/Operations/DatabaseOperation.php:233
+msgid "It was not deleted: it changed, or another plugin refused."
+msgstr "Non supprimé : l’élément a changé, ou une autre extension a refusé."
+
+#: src/Operations/DatabaseOperation.php:247 src/Security/Journal.php:262 src/Security/Journal.php:268 src/Security/Journal.php:276
+msgid "This entry cannot be undone."
+msgstr "Cette entrée ne peut pas être annulée."
+
+#. translators: 1: title, 2: date.
+#: src/Operations/DatabaseOperation.php:326
+#, php-format
+msgid "Revision of \"%1$s\", %2$s"
+msgstr "Révision de « %1$s », %2$s"
+
+#. translators: %d: number of revisions.
+#: src/Operations/DatabaseOperation.php:328
+#, php-format
+msgid "The %d newest revision of the same content stays."
+msgid_plural "The %d newest revisions of the same content stay."
+msgstr[0] "La %d révision la plus récente du même contenu reste."
+msgstr[1] "Les %d révisions les plus récentes du même contenu restent."
+
+#: src/Operations/DatabaseOperation.php:331
+msgid "Deleted. It can be undone while it is in the history."
+msgstr "Supprimé. Peut être annulé tant que l’entrée est dans l’historique."
+
+#. translators: %s: date.
+#: src/Operations/DatabaseOperation.php:360 src/Operations/DatabaseOperation.php:416
+#, php-format
+msgid "In the trash since %s."
+msgstr "Dans la corbeille depuis le %s."
+
+#. translators: %s: date.
+#: src/Operations/DatabaseOperation.php:360 src/Operations/DatabaseOperation.php:416
+msgid "In the trash, without a date."
+msgstr "Dans la corbeille, sans date."
+
+#. translators: %d: number of comments.
+#: src/Operations/DatabaseOperation.php:365
+#, php-format
+msgid "%d comment leaves with it and does not return on undo."
+msgid_plural "%d comments leave with it and do not return on undo."
+msgstr[0] "%d commentaire est supprimé en même temps et ne revient pas lors de l’annulation."
+msgstr[1] "%d commentaires sont supprimés en même temps et ne reviennent pas lors de l’annulation."
+
+#: src/Operations/DatabaseOperation.php:369
+msgid "It is in a menu: the item of the menu leaves with it and does not return on undo."
+msgstr "Présent dans un menu : l’élément du menu est supprimé en même temps et ne revient pas lors de l’annulation."
+
+#. translators: %s: type of content.
+#: src/Operations/DatabaseOperation.php:374
+#, php-format
+msgid "Type \"%s\": data that its plugin keeps elsewhere may not return on undo."
+msgstr "Type « %s » : les données que son extension conserve ailleurs peuvent ne pas revenir lors de l’annulation."
+
+#: src/Operations/DatabaseOperation.php:384
+msgid "Deleted. Undo brings back the text, the custom fields and the terms, not its revisions."
+msgstr "Supprimé. L’annulation rétablit le texte, les champs personnalisés et les termes, pas les révisions."
+
+#. translators: 1: id, 2: title.
+#: src/Operations/DatabaseOperation.php:414
+#, php-format
+msgid "Comment %1$d on \"%2$s\""
+msgstr "Commentaire %1$d sur « %2$s »"
+
+#: src/Operations/DatabaseOperation.php:419
+msgid "Deleted for good. Personal data is not copied to the history, so there is no undo."
+msgstr "Supprimé définitivement. Les données personnelles ne sont pas copiées dans l’historique : l’annulation est donc impossible."
+
+#. translators: %s: date.
+#: src/Operations/DatabaseOperation.php:452
+#, php-format
+msgid "Expired at %s (UTC)."
+msgstr "Expiré le %s (UTC)."
+
+#: src/Operations/DatabaseOperation.php:455
+msgid "Deleted. It had already expired, so there is nothing to undo."
+msgstr "Supprimé. Il avait déjà expiré : il n’y a donc rien à annuler."
+
+#: src/Operations/DatabaseOperation.php:646
+msgid "It is no longer what the plan found."
+msgstr "Ce n’est plus ce que le plan avait trouvé."
+
+#: src/Operations/FeaturedOperation.php:43
+msgid "The featured image could not be confirmed as missing. Nothing was changed."
+msgstr "L’absence de l’image mise en avant n’a pas pu être confirmée. Rien n’a été modifié."
+
+#: src/Operations/FileOperation.php:82
+msgid "Send \"file\" (robots, ads or llms) and \"do\" (save with \"text\", restore with \"version\", or remove)."
+msgstr "Envoyez « file » (robots, ads ou llms) et « do » (save avec « text », restore avec « version », ou remove)."
+
+#: src/Operations/FileOperation.php:85
+msgid "The content is too large."
+msgstr "Le contenu est trop volumineux."
+
+#: src/Operations/FileOperation.php:125
+msgid "The file on the server was not saved here. Select it to replace it; its content stays in the versions."
+msgstr "Le fichier présent sur le serveur n’a pas été enregistré ici. Sélectionnez-le pour le remplacer ; son contenu reste dans les versions."
+
+#: src/Operations/FileOperation.php:125
+msgid "The content is different."
+msgstr "Le contenu est différent."
+
+#: src/Operations/FileOperation.php:195 src/Operations/SettingsOperation.php:160
+msgid "The previous value cannot be read."
+msgstr "Impossible de lire la valeur précédente."
+
+#: src/Operations/ImageFieldsOperation.php:40 src/Operations/MediaCleanOperation.php:109 src/Operations/MediaRenameOperation.php:151
+msgid "The attachment no longer exists."
+msgstr "Le fichier joint n’existe plus."
+
+#: src/Operations/ImageLocationOperation.php:70
+msgid "The file has the place where the picture was taken."
+msgstr "Le fichier contient le lieu où la photo a été prise."
+
+#: src/Operations/ImageLocationOperation.php:72
+msgid "with location"
+msgstr "avec localisation"
+
+#: src/Operations/ImageLocationOperation.php:73
+msgid "without location"
+msgstr "sans localisation"
+
+#: src/Operations/ImageLocationOperation.php:122
+msgid "The location could not be erased. Nothing was changed."
+msgstr "Impossible d’effacer la localisation. Rien n’a été modifié."
+
+#: src/Operations/MediaCleanOperation.php:90 src/Operations/OrphanFilesOperation.php:240
+msgid "quarantine"
+msgstr "quarantaine"
+
+#: src/Operations/MediaCleanOperation.php:155 src/Security/UploadsPath.php:46
+msgid "The file does not exist."
+msgstr "Le fichier n’existe pas."
+
+#: src/Operations/MediaCleanOperation.php:161
+msgid "The attachment could not leave the library. Nothing was changed."
+msgstr "Le fichier joint n’a pas pu quitter la médiathèque. Rien n’a été modifié."
+
+#: src/Operations/MediaCleanOperation.php:204
+msgid "A file of this image is not in the quarantine. Nothing was changed."
+msgstr "Un fichier de cette image n’est pas en quarantaine. Rien n’a été modifié."
+
+#. translators: 1: number of files, 2: number of posts.
+#: src/Operations/MediaRenameOperation.php:125
+#, php-format
+msgid "%1$d files change; the content of %2$d posts follows; the old addresses answer with a redirect."
+msgstr "%1$d fichier(s) modifié(s) ; le contenu de %2$d publication(s) suit ; les anciennes adresses répondent par une redirection."
+
+#: src/Operations/MediaRenameOperation.php:157
+msgid "The metadata of the image cannot be stored in the history."
+msgstr "Les métadonnées de l’image ne peuvent pas être conservées dans l’historique."
+
+#: src/Operations/MediaRenameOperation.php:172
+msgid "The name would not be the one that was shown. Make the list again."
+msgstr "Le nom ne serait pas celui qui a été affiché. Refaites la liste."
+
+#: src/Operations/OrphanFilesOperation.php:116
+msgid "Another plugin or a rule of the server may be serving the WebP files."
+msgstr "Une autre extension ou une règle du serveur sert peut-être les fichiers WebP."
+
+#: src/Operations/OrphanFilesOperation.php:127
+msgid "The file is in use, or it belongs to an attachment."
+msgstr "Le fichier est utilisé, ou il appartient à un fichier joint."
+
+#: src/Operations/OrphanFilesOperation.php:208
+msgid "WebP next to a file of the library, unknown to it. A rule of the server or a CDN may serve it: check before."
+msgstr "WebP à côté d’un fichier de la médiathèque, inconnu de celle-ci. Une règle du serveur ou un CDN peut le servir : vérifiez d’abord."
+
+#: src/Operations/OrphanFilesOperation.php:216
+msgid "Size that the image no longer has. A theme that makes sizes when the page opens may use it: check before."
+msgstr "Taille que l’image n’a plus. Un thème qui crée des tailles à l’ouverture de la page peut l’utiliser : vérifiez d’abord."
+
+#: src/Operations/SettingsOperation.php:78
+msgid "Send the settings in \"values\"."
+msgstr "Envoyez les réglages dans « values »."
+
+#: src/Operations/SettingsOperation.php:112
+msgid "The value is different."
+msgstr "La valeur est différente."
+
+#: src/Operations/SettingsOperation.php:134
+msgid "This setting does not exist here."
+msgstr "Ce réglage n’existe pas ici."
+
+#: src/Rest/Api.php:138
+msgid "It must be an object."
+msgstr "Il doit s’agir d’un objet."
+
+#: src/Rest/ContentRoutes.php:30 src/Rest/HistoryRoutes.php:31 src/Rest/JobRoutes.php:56 src/Rest/TrafficRoutes.php:65
+msgid "Total."
+msgstr "Total."
+
+#: src/Rest/ContentRoutes.php:31 src/Rest/JobRoutes.php:34
+msgid "Items."
+msgstr "Éléments."
+
+#: src/Rest/ContentRoutes.php:34
+msgid "Posts no other links to."
+msgstr "Publications vers lesquelles aucune autre ne pointe."
+
+#: src/Rest/ContentRoutes.php:36
+msgid "Links of the post."
+msgstr "Liens de la publication."
+
+#: src/Rest/ContentRoutes.php:48
+msgid "Whether the index was built."
+msgstr "Indique si l’index a été construit."
+
+#: src/Rest/HistoryRoutes.php:32 src/Rest/PlanRoutes.php:42
+msgid "Items of the page asked for."
+msgstr "Éléments de la page demandée."
+
+#: src/Rest/HistoryRoutes.php:35
+msgid "Entry."
+msgstr "Entrée."
+
+#: src/Rest/HistoryRoutes.php:36 src/Rest/JobRoutes.php:33 src/Rest/PlanRoutes.php:34
+msgid "Status."
+msgstr "État."
+
+#: src/Rest/HistoryRoutes.php:37
+msgid "Value before, for who may edit the item."
+msgstr "Valeur précédente, pour les comptes qui peuvent modifier l’élément."
+
+#: src/Rest/HistoryRoutes.php:38
+msgid "Who did it."
+msgstr "Auteur de la modification."
+
+#: src/Rest/HistoryRoutes.php:39
+msgid "When, in UTC."
+msgstr "Date et heure, en UTC."
+
+#: src/Rest/HistoryRoutes.php:54
+msgid "Only the entries that can be undone."
+msgstr "Seulement les entrées qui peuvent être annulées."
+
+#: src/Rest/HistoryRoutes.php:104
+msgid "Entries undone."
+msgstr "Entrées annulées."
+
+#: src/Rest/HistoryRoutes.php:105
+msgid "Entries that could not be undone, and why."
+msgstr "Entrées qui n’ont pas pu être annulées, et pourquoi."
+
+#: src/Rest/HistoryRoutes.php:106
+msgid "Entries for the next call."
+msgstr "Entrées pour le prochain appel."
+
+#: src/Rest/HistoryRoutes.php:131
+msgid "Whether the file is back."
+msgstr "Indique si le fichier est revenu."
+
+#: src/Rest/HistoryRoutes.php:165 src/Security/Journal.php:257
+msgid "This entry does not exist."
+msgstr "Cette entrée n’existe pas."
+
+#: src/Rest/JobRoutes.php:31 src/Rest/MaintenanceRoutes.php:64
+msgid "Task."
+msgstr "Tâche."
+
+#: src/Rest/JobRoutes.php:32
+msgid "Type."
+msgstr "Type."
+
+#: src/Rest/JobRoutes.php:35
+msgid "Items done."
+msgstr "Éléments traités."
+
+#: src/Rest/JobRoutes.php:36
+msgid "Errors."
+msgstr "Erreurs."
+
+#: src/Rest/JobRoutes.php:57
+msgid "Tasks."
+msgstr "Tâches."
+
+#: src/Rest/MaintenanceRoutes.php:56
+msgid "When the state before was saved."
+msgstr "Date d’enregistrement de l’état avant la mise à jour."
+
+#: src/Rest/MaintenanceRoutes.php:57
+msgid "When it was compared."
+msgstr "Date de la comparaison."
+
+#: src/Rest/MaintenanceRoutes.php:58
+msgid "Pages of the sample."
+msgstr "Pages de l’échantillon."
+
+#: src/Rest/MaintenanceRoutes.php:59
+msgid "Differences."
+msgstr "Différences."
+
+#: src/Rest/MaintenanceRoutes.php:60
+msgid "Pages that could not be read."
+msgstr "Pages qui n’ont pas pu être lues."
+
+#: src/Rest/MaintenanceRoutes.php:61
+msgid "Pages answered by a cache."
+msgstr "Pages servies par un cache."
+
+#: src/Rest/MaintenanceRoutes.php:62
+msgid "Versions that changed."
+msgstr "Versions qui ont changé."
+
+#: src/Rest/MaintenanceRoutes.php:63
+msgid "Whether an update ended and nobody compared."
+msgstr "Indique si une mise à jour s’est terminée sans que personne ne compare."
+
+#: src/Rest/MaintenanceRoutes.php:74
+msgid "Whether the current user receives the summary."
+msgstr "Indique si le compte actuel reçoit le récapitulatif."
+
+#: src/Rest/MigrationRoutes.php:39
+msgid "State: pending, done or failed."
+msgstr "État : pending, done ou failed."
+
+#: src/Rest/MigrationRoutes.php:40
+msgid "Whether the plugin only shows."
+msgstr "Indique si l’extension se contente d’afficher."
+
+#: src/Rest/MigrationRoutes.php:41
+msgid "Steps, with what each one did."
+msgstr "Étapes, avec ce que chacune a fait."
+
+#: src/Rest/MigrationRoutes.php:42
+msgid "Adjustments waiting for an answer."
+msgstr "Ajustements en attente de réponse."
+
+#: src/Rest/MigrationRoutes.php:43
+msgid "Old logs and when they will be deleted."
+msgstr "Anciens journaux et date de leur suppression."
+
+#: src/Rest/MigrationRoutes.php:65
+msgid "Adjustments still waiting."
+msgstr "Ajustements encore en attente."
+
+#: src/Rest/PlanRoutes.php:32
+msgid "Plan."
+msgstr "Plan."
+
+#: src/Rest/PlanRoutes.php:33
+msgid "Operation."
+msgstr "Opération."
+
+#: src/Rest/PlanRoutes.php:35
+msgid "Checksum, asked in the confirmation."
+msgstr "Somme de contrôle, demandée lors de la confirmation."
+
+#: src/Rest/PlanRoutes.php:36
+msgid "End of the time to confirm, in UTC."
+msgstr "Fin du délai de confirmation, en UTC."
+
+#: src/Rest/PlanRoutes.php:37
+msgid "Whether there were more items than a plan holds."
+msgstr "Indique s’il y avait plus d’éléments qu’un plan n’en contient."
+
+#: src/Rest/PlanRoutes.php:38
+msgid "Items left out because the history has no room for them."
+msgstr "Éléments laissés de côté parce que l’historique n’a pas de place pour eux."
+
+#: src/Rest/PlanRoutes.php:39
+msgid "Items: total, selected, done, applied, skipped and errors."
+msgstr "Éléments : total, sélectionnés, traités, appliqués, ignorés et erreurs."
+
+#: src/Rest/PlanRoutes.php:40
+msgid "Batch in the history."
+msgstr "Lot dans l’historique."
+
+#: src/Rest/PlanRoutes.php:41
+msgid "Error, if any."
+msgstr "Erreur, le cas échéant."
+
+#: src/Rest/SettingsRoutes.php:34
+msgid "Settings by name."
+msgstr "Réglages par nom."
+
+#: src/Rest/SettingsRoutes.php:50 src/Rest/SettingsRoutes.php:77
+msgid "Plan with the changes. Nothing changes until it is confirmed."
+msgstr "Plan avec les modifications. Rien ne change avant sa confirmation."
+
+#: src/Rest/SettingsRoutes.php:62
+msgid "Name of the plugin."
+msgstr "Nom de l’extension."
+
+#: src/Rest/SettingsRoutes.php:63
+msgid "Version of the plugin."
+msgstr "Version de l’extension."
+
+#: src/Rest/SettingsRoutes.php:64
+msgid "Version of the format."
+msgstr "Version du format."
+
+#: src/Rest/SettingsRoutes.php:103
+msgid "Routines and how often they run."
+msgstr "Routines et leur fréquence d’exécution."
+
+#: src/Rest/SettingsRoutes.php:115
+msgid "Plugins and services found."
+msgstr "Extensions et services détectés."
+
+#: src/Rest/SettingsRoutes.php:116
+msgid "What to do about them."
+msgstr "Que faire à leur sujet."
+
+#: src/Rest/SettingsRoutes.php:157 src/Settings/Importer.php:47
+msgid "The file is empty or too large."
+msgstr "Le fichier est vide ou trop volumineux."
+
+#: src/Rest/SettingsRoutes.php:191
+msgid "This routine does not exist or its frequency cannot be changed."
+msgstr "Cette routine n’existe pas ou sa fréquence ne peut pas être modifiée."
+
+#: src/Rest/TrafficRoutes.php:42
+msgid "Totals by kind and name."
+msgstr "Totaux par type et par nom."
+
+#: src/Rest/TrafficRoutes.php:66
+msgid "Addresses of the page asked for. An empty path is the sum of the others."
+msgstr "Adresses de la page demandée. Un chemin vide est la somme des autres."
+
+#: src/Rest/TrafficRoutes.php:79
+msgid "Rows deleted."
+msgstr "Lignes supprimées."
+
+#: src/Rest/TrafficRoutes.php:90
+msgid "Files."
+msgstr "Fichiers."
+
+#: src/Rest/TrafficRoutes.php:103
+msgid "File."
+msgstr "Fichier."
+
+#: src/Rest/TrafficRoutes.php:104 src/Rest/TrafficRoutes.php:119
+msgid "Content."
+msgstr "Contenu."
+
+#: src/Rest/TrafficRoutes.php:105
+msgid "Versions, newest first."
+msgstr "Versions, des plus récentes aux plus anciennes."
+
+#: src/Rest/TrafficRoutes.php:120
+msgid "Whether it has bytes that are not text, left out of the content shown."
+msgstr "Indique s’il y a des octets qui ne sont pas du texte, exclus du contenu affiché."
+
+#: src/Rest/TrafficRoutes.php:121
+msgid "Whether it is the content on the server."
+msgstr "Indique s’il s’agit du contenu présent sur le serveur."
+
+#: src/Rest/TrafficRoutes.php:133
+msgid "The table of this log could not be read."
+msgstr "Impossible de lire la table de ce journal."
+
+#: src/Security/Journal.php:75
+msgid "The previous value is too large for the history. Nothing was changed."
+msgstr "La valeur précédente est trop volumineuse pour l’historique. Rien n’a été modifié."
+
+#: src/Security/Journal.php:78
+msgid "The history reached its size limit. Nothing was changed. Wait for older entries to expire, or reduce the days they are kept."
+msgstr "L’historique a atteint sa taille limite. Rien n’a été modifié. Attendez que d’anciennes entrées expirent, ou réduisez le nombre de jours de conservation."
+
+#: src/Security/Journal.php:102
+msgid "The history could not be written. Nothing was changed."
+msgstr "Impossible d’écrire dans l’historique. Rien n’a été modifié."
+
+#: src/Security/Journal.php:271
+msgid "The time to undo this entry is over."
+msgstr "Le délai d’annulation de cette entrée est écoulé."
+
+#: src/Security/Journal.php:412
+msgid "It was changed again after this entry. Nothing was undone."
+msgstr "Une autre modification a eu lieu après cette entrée. Rien n’a été annulé."
+
+#: src/Security/Notice.php:36
+msgid "The tables of the history could not be created. Until they exist, the removals of links and images refuse to run. Check whether the database user may create tables."
+msgstr "Impossible de créer les tables de l’historique. Tant qu’elles n’existent pas, les retraits de liens et d’images refusent de s’exécuter. Vérifiez que l’utilisateur de la base de données peut créer des tables."
+
+#: src/Security/Plan.php:78
+msgid "This plan does not exist."
+msgstr "Ce plan n’existe pas."
+
+#: src/Security/Plan.php:96
+msgid "The plan was altered. Make it again."
+msgstr "Le plan a été altéré. Refaites-le."
+
+#: src/Security/Plan.php:137 src/Security/Plan.php:174
+msgid "This plan cannot be confirmed: it is not ready, or it was already used."
+msgstr "Ce plan ne peut pas être confirmé : il n’est pas prêt, ou il a déjà été utilisé."
+
+#: src/Security/Plan.php:141
+msgid "The plan is more than 30 minutes old. Make it again."
+msgstr "Le plan date de plus de 30 minutes. Refaites-le."
+
+#: src/Security/Plan.php:148
+msgid "The plan is not the one that was shown. Make it again."
+msgstr "Le plan n’est pas celui qui a été affiché. Refaites-le."
+
+#: src/Security/Plan.php:153
+msgid "An item selected is not in the plan."
+msgstr "Un élément sélectionné ne figure pas dans le plan."
+
+#: src/Security/Plan.php:157
+msgid "The number typed is not the number of selected items."
+msgstr "Le nombre saisi ne correspond pas au nombre d’éléments sélectionnés."
+
+#: src/Security/Plan.php:246
+msgid "The plan is too large or has text that cannot be stored. Nothing was changed."
+msgstr "Le plan est trop volumineux ou contient du texte qui ne peut pas être conservé. Rien n’a été modifié."
+
+#: src/Security/Plan.php:414
+msgid "The change was interrupted by an error."
+msgstr "La modification a été interrompue par une erreur."
+
+#: src/Security/Privacy.php:34 src/Security/Privacy.php:49
+msgid "Facilitated Routines: history"
+msgstr "Facilitated Routines : historique"
+
+#: src/Security/Privacy.php:73
+msgid "Action"
+msgstr "Action"
+
+#: src/Security/Privacy.php:78 src/Security/Privacy.php:133 src/Security/Privacy.php:153
+msgid "Done at (UTC)"
+msgstr "Effectué le (UTC)"
+
+#: src/Security/Privacy.php:81
+msgid "Undone at (UTC)"
+msgstr "Annulé le (UTC)"
+
+#: src/Security/Privacy.php:92
+msgid "History of Facilitated Routines"
+msgstr "Historique de Facilitated Routines"
+
+#: src/Security/Privacy.php:125
+msgid "Tasks of Facilitated Routines"
+msgstr "Tâches de Facilitated Routines"
+
+#: src/Security/Privacy.php:125
+msgid "Quarantine of Facilitated Routines"
+msgstr "Quarantaine de Facilitated Routines"
+
+#: src/Security/Privacy.php:145
+msgid "File versions of Facilitated Routines"
+msgstr "Versions de fichiers de Facilitated Routines"
+
+#: src/Security/Privacy.php:258
+msgid "This site uses the Facilitated Routines plugin. It keeps, for a limited time, a history of the changes made by users of the panel: which user, when, which item and the value before the change, so the change can be undone."
+msgstr "Ce site utilise l’extension Facilitated Routines. Elle conserve, pendant une durée limitée, un historique des modifications faites par les comptes de l’administration : quel compte, quand, quel élément et la valeur précédente, afin que celle-ci puisse être annulée."
+
+#: src/Security/Privacy.php:259
+msgid "If the 404 log is on, it keeps the path of the addresses that do not exist and how many times each one was requested per day. If the AI report is on, it keeps the page, the name of the robot or of the site of origin and the daily total. Neither keeps the IP address, the browser, the referring page or the query string. The logs of versions up to 2.6.48, which had these data, stay for up to 90 days after each visit and leave 30 days after the notice in the panel."
+msgstr "Si le journal 404 est activé, il conserve le chemin des adresses qui n’existent pas et le nombre de fois où chacune a été demandée par jour. Si le rapport IA est activé, il conserve la page, le nom du robot ou du site d’origine et le total par jour. Aucun des deux ne conserve l’adresse IP, le navigateur, la page de provenance ni la chaîne de requête. Les journaux des versions jusqu’à 2.6.48, qui contenaient ces données, restent au maximum 90 jours après chaque visite et disparaissent 30 jours après l’avis dans l’administration."
+
+#: src/Security/Quarantine.php:50 src/Security/UploadsPath.php:127
+msgid "This path is not accepted."
+msgstr "Ce chemin n’est pas accepté."
+
+#: src/Security/Quarantine.php:54
+msgid "The file cannot be read. Nothing was changed."
+msgstr "Impossible de lire le fichier. Rien n’a été modifié."
+
+#: src/Security/Quarantine.php:76
+msgid "The quarantine could not be written. Nothing was changed."
+msgstr "Impossible d’écrire dans la quarantaine. Rien n’a été modifié."
+
+#: src/Security/Quarantine.php:108
+msgid "A copy of the file could not be kept. Nothing was changed."
+msgstr "Impossible de conserver une copie du fichier. Rien n’a été modifié."
+
+#: src/Security/Quarantine.php:167 src/Security/Quarantine.php:244 src/Security/Quarantine.php:276
+msgid "The file in the quarantine is missing or was altered."
+msgstr "Le fichier en quarantaine est absent ou a été altéré."
+
+#: src/Security/Quarantine.php:251
+msgid "The folder of the file could not be created."
+msgstr "Impossible de créer le dossier du fichier."
+
+#: src/Security/Quarantine.php:254
+msgid "This file is already being restored."
+msgstr "Ce fichier est déjà en cours de restauration."
+
+#: src/Security/Quarantine.php:500
+msgid "There is no quarantine."
+msgstr "Il n’y a pas de quarantaine."
+
+#: src/Security/Quarantine.php:504
+msgid "The quarantine folder could not be created. Nothing was changed."
+msgstr "Impossible de créer le dossier de quarantaine. Rien n’a été modifié."
+
+#: src/Security/Quarantine.php:509
+msgid "The quarantine folder is missing."
+msgstr "Le dossier de quarantaine est absent."
+
+#: src/Security/Quarantine.php:514
+msgid "This server does not let the plugin move files. Nothing was changed."
+msgstr "Ce serveur ne permet pas à l’extension de déplacer des fichiers. Rien n’a été modifié."
+
+#: src/Security/Quarantine.php:518
+msgid "The quarantine folder could not be protected. Nothing was changed."
+msgstr "Impossible de protéger le dossier de quarantaine. Rien n’a été modifié."
+
+#: src/Security/UploadsPath.php:29
+msgid "The uploads folder is not on this server or cannot be read. Nothing was changed."
+msgstr "Le dossier uploads n’est pas sur ce serveur ou ne peut pas être lu. Rien n’a été modifié."
+
+#: src/Security/UploadsPath.php:63
+msgid "There is another file in that place."
+msgstr "Un autre fichier se trouve à cet emplacement."
+
+#: src/Settings/Importer.php:54
+msgid "The file is not valid JSON."
+msgstr "Le fichier n’est pas du JSON valide."
+
+#. translators: %s: name found in the file.
+#: src/Settings/Importer.php:69
+#, php-format
+msgid "The file has something this version does not know: \"%s\"."
+msgstr "Le fichier contient un élément que cette version ne connaît pas : « %s »."
+
+#: src/Settings/Importer.php:73
+msgid "The file is not of this plugin."
+msgstr "Le fichier ne vient pas de cette extension."
+
+#: src/Settings/Importer.php:76
+msgid "The file is of a version this one does not read."
+msgstr "Le fichier vient d’une version que celle-ci ne lit pas."
+
+#: src/Settings/Importer.php:79
+msgid "The file has no settings."
+msgstr "Le fichier ne contient aucun réglage."
+
+#. translators: %s: name of a setting.
+#: src/Settings/Repository.php:124
+#, php-format
+msgid "\"%s\" was not saved: the site refused the value."
+msgstr "« %s » n’a pas été enregistré : le site a refusé la valeur."
+
+#. translators: %s: name of a setting.
+#: src/Settings/Schema.php:154
+#, php-format
+msgid "Unknown setting: \"%s\"."
+msgstr "Réglage inconnu : « %s »."
+
+#. translators: %s: name of a setting.
+#: src/Settings/Schema.php:160
+#, php-format
+msgid "The value of \"%s\" is not valid."
+msgstr "La valeur de « %s » n’est pas valide."
+
+#. translators: %d: number of items.
+#: assets/screens.js:108
+#, js-format
+msgid "%d item selected."
+msgid_plural "%d items selected."
+msgstr[0] "%d élément sélectionné."
+msgstr[1] "%d éléments sélectionnés."
+
+#. translators: %d: number of items.
+#: assets/screens.js:111
+#, js-format
+msgid "The number typed is not the number of selected items (%d)."
+msgstr "Le nombre saisi ne correspond pas au nombre d’éléments sélectionnés (%d)."
+
+#: assets/screens.js:119
+msgid "All but the uncertain"
+msgstr "Tout sauf les cas incertains"
+
+#: assets/screens.js:164
+msgid "Finished."
+msgstr "Terminé."
+
+#: assets/screens.js:188
+msgid "The connection failed. The task goes on in the queue; use the button to continue now."
+msgstr "La connexion a échoué. La tâche se poursuit dans la file d’attente ; utilisez le bouton pour continuer maintenant."

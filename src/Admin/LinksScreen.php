@@ -9,6 +9,7 @@ namespace FacilitatedRoutines\Admin;
 
 use FacilitatedRoutines\Jobs\Scheduler;
 use FacilitatedRoutines\Jobs\Store;
+use FacilitatedRoutines\Modules\Links\Queue;
 use FacilitatedRoutines\Modules\Links\Report;
 use FacilitatedRoutines\Security\Capabilities;
 
@@ -34,9 +35,11 @@ class LinksScreen {
 		$summary = Report::summary();
 		self::index( $summary, self::PAGE );
 		$this->addresses( $summary['counts'] );
+		echo '<div class="fr-routines fr-routines-3">';
 		PlanForm::render( 'broken_links', __( 'Remove broken links', 'facilitated-routines' ), __( 'Only addresses that failed on two different days. The link leaves and its text stays; the rest of the content keeps every byte.', 'facilitated-routines' ) );
 		PlanForm::render( 'broken_images', __( 'Remove broken images', 'facilitated-routines' ), __( 'Only images that answered 404 or 410 on two different days. Each address is asked again before leaving.', 'facilitated-routines' ) );
 		PlanForm::render( 'featured', __( 'Remove broken featured images', 'facilitated-routines' ), __( 'Only featured images whose file answered 404 or 410 on two different days. The post stays without a featured image.', 'facilitated-routines' ) );
+		echo '</div>';
 	}
 
 	/**
@@ -47,14 +50,26 @@ class LinksScreen {
 	 * @return void
 	 */
 	public static function index( array $summary, $back ) {
+		Ui::card( 'faciro-index', __( 'Index of links', 'facilitated-routines' ) );
 		if ( ! $summary['built'] ) {
 			Ui::notice( 'info', __( 'The index of links was not built yet: except for the featured image, the lists are empty or incomplete until it is.', 'facilitated-routines' ) );
 		} else {
 			/* translators: 1: date, 2: number. */
 			echo '<p>' . esc_html( sprintf( __( 'Index built on %1$s. Changes waiting to be read: %2$s.', 'facilitated-routines' ), Ui::date( (int) $summary['built_at'] ), number_format_i18n( $summary['pending'] ) ) ) . '</p>';
+			Charts::share(
+				__( 'Situation of the addresses', 'facilitated-routines' ),
+				array(
+					array( __( 'Working', 'facilitated-routines' ), (int) $summary['counts']['ok'], 'ok' ),
+					array( __( 'Not checked', 'facilitated-routines' ), (int) $summary['counts']['unchecked'], 'plain' ),
+					array( __( 'Waiting for the second day', 'facilitated-routines' ), (int) $summary['counts']['waiting'], 'undo' ),
+					array( __( 'Not confirmed', 'facilitated-routines' ), (int) $summary['counts']['doubt'], 'info' ),
+					array( __( 'Broken', 'facilitated-routines' ), (int) $summary['counts']['broken'], 'bad' ),
+				)
+			);
 		}
-		echo '<p>' . esc_html__( 'The index does not see links in menus, widgets, templates, synced patterns and shortcodes. A link is only shown as broken after failing on two different days; checking makes requests to the sites of the links.', 'facilitated-routines' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'The index does not see links in menus, widgets, templates, synced patterns and shortcodes. A link is only shown as broken after failing on two different days; checking makes requests to the sites of the links.', 'facilitated-routines' ) . '</p>';
 		if ( ! Capabilities::allows( get_current_user_id(), Capabilities::RUN ) ) {
+			Ui::card_end();
 			return;
 		}
 		$tasks = Scheduler::tasks();
@@ -73,6 +88,7 @@ class LinksScreen {
 			}
 		}
 		echo '</div>';
+		Ui::card_end();
 	}
 
 	/**
@@ -115,14 +131,31 @@ class LinksScreen {
 			$rows[] = array(
 				'' === $item['url'] ? '-' : $item['url'],
 				$hidden ? '-' : Labels::kind( $item['kind'] ),
-				$hidden ? '-' : Labels::state( $item['state'] ),
+				$hidden ? '-' : array( 'html' => Ui::tag( Labels::state( $item['state'] ), self::kind( $item ) ) ),
 				$hidden ? '-' : number_format_i18n( $item['failed_days'] ),
 				array( 'html' => '' === $edit ? esc_html( $title ) : '<a href="' . esc_url( $edit ) . '">' . esc_html( $title ) . '</a>' ),
 			);
 		}
-		echo '<h2>' . esc_html__( 'Addresses found in the content', 'facilitated-routines' ) . '</h2>';
+		Ui::card( 'faciro-addresses', __( 'Addresses found in the content', 'facilitated-routines' ) );
 		Ui::filters( __( 'Situation', 'facilitated-routines' ), $links );
 		Ui::table( __( 'Addresses found in the content', 'facilitated-routines' ), array( __( 'Address', 'facilitated-routines' ), __( 'Type', 'facilitated-routines' ), __( 'Status', 'facilitated-routines' ), __( 'Days of failure', 'facilitated-routines' ), __( 'Post', 'facilitated-routines' ) ), $rows, 'faciro-links' );
 		Ui::pages( $found['total'], $page, self::PER_PAGE, add_query_arg( 'situation', $situation, $base ) );
+		Ui::card_end();
+	}
+
+	/**
+	 * Color of the situation of an address.
+	 *
+	 * @param array<string, mixed> $item Address.
+	 * @return string
+	 */
+	private static function kind( array $item ) {
+		if ( 'ok' === $item['state'] ) {
+			return 'ok';
+		}
+		if ( in_array( $item['state'], Queue::BROKEN, true ) ) {
+			return $item['failed_days'] >= Queue::CONFIRMED ? 'bad' : 'undo';
+		}
+		return 'plain';
 	}
 }

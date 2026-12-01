@@ -122,9 +122,11 @@ class Screen {
 		$job = is_int( $id ) && $id ? Store::find( $id ) : null;
 		$job = $job && Check::JOB === $job['type'] ? $job : null;
 		$this->updates( $job );
+		echo '<div class="fr-routines">';
 		/* translators: %d: number of days. */
-		PlanForm::render( 'database', '', sprintf( __( 'Looks for old revisions, what is in the trash and expired transients. Revisions and posts stay in the history for %d days to be undone, so their space is only free after that. Comments and transients have no undo. Make a backup before.', 'facilitated-routines' ), (int) Repository::get( 'journal_days' ) ), array( __CLASS__, 'fields' ) );
+		PlanForm::render( 'database', '', sprintf( _n( 'Looks for old revisions, what is in the trash and expired transients. Revisions and posts stay in the history for %d day to be undone, so their space is only free after that. Comments and transients have no undo. Make a backup before.', 'Looks for old revisions, what is in the trash and expired transients. Revisions and posts stay in the history for %d days to be undone, so their space is only free after that. Comments and transients have no undo. Make a backup before.', (int) Repository::get( 'journal_days' ), 'facilitated-routines' ), (int) Repository::get( 'journal_days' ) ), array( __CLASS__, 'fields' ) );
 		$this->digest();
+		echo '</div>';
 	}
 
 	/**
@@ -135,13 +137,13 @@ class Screen {
 	 */
 	private function updates( $job ) {
 		$result = Check::result( true );
-		echo '<section class="fr-section" id="faciro-updates" tabindex="-1" aria-labelledby="faciro-updates-title"><h2 id="faciro-updates-title">' . esc_html__( 'Before and after an update', 'facilitated-routines' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Opens up to 60 pages of this site as a visitor would, and keeps status, redirect, title, noindex and canonical. After the update, opens the same pages and shows what changed. Nothing is opened without this button, and no other site is contacted.', 'facilitated-routines' ) . '</p>';
+		echo '<section class="fr-section" id="faciro-updates" tabindex="-1" aria-labelledby="faciro-updates-title"><div class="fr-routine-head">' . Ui::tile( 'shield', 'ok' ) . '<div><h2 id="faciro-updates-title">' . esc_html__( 'Before and after an update', 'facilitated-routines' ) . '</h2>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed lines.
+		echo '<p>' . esc_html__( 'Opens up to 60 pages of this site as a visitor would, and keeps status, redirect, title, noindex and canonical. After the update, opens the same pages and shows what changed. Nothing is opened without this button, and no other site is contacted.', 'facilitated-routines' ) . '</p></div></div>';
 		if ( $job ) {
 			$this->progress( $job );
 		}
 		$this->form_start( 'before' );
-		echo '<p><label for="faciro-urls">' . esc_html__( 'Addresses that cannot be missing, one per line (optional)', 'facilitated-routines' ) . '</label><br><textarea id="faciro-urls" name="urls" rows="3" class="large-text code"></textarea></p>';
+		echo '<p><label class="fr-label" for="faciro-urls">' . esc_html__( 'Addresses that cannot be missing, one per line (optional)', 'facilitated-routines' ) . '</label><textarea id="faciro-urls" name="urls" rows="3" class="large-text code"></textarea></p>';
 		echo '<p><button type="submit" class="button">' . esc_html__( 'Save the state before the update', 'facilitated-routines' ) . '</button></p></form>';
 		$this->compared( $result );
 		echo '</section>';
@@ -172,7 +174,7 @@ class Screen {
 			return;
 		}
 		/* translators: 1: date, 2: number of differences. */
-		echo '<h3>' . esc_html( sprintf( __( 'Comparison of %1$s: %2$d differences', 'facilitated-routines' ), self::date( $result['after'] ), count( $result['differences'] ) ) ) . '</h3>';
+		echo '<h3>' . esc_html( sprintf( _n( 'Comparison of %1$s: %2$d difference', 'Comparison of %1$s: %2$d differences', count( $result['differences'] ), 'facilitated-routines' ), self::date( $result['after'] ), count( $result['differences'] ) ) ) . '</h3>';
 		if ( $result['differences'] ) {
 			$rows = array();
 			foreach ( $result['differences'] as $row ) {
@@ -192,8 +194,10 @@ class Screen {
 	 */
 	public static function fields() {
 		echo '<fieldset class="fr-groups"><legend>' . esc_html__( 'What to look for', 'facilitated-routines' ) . '</legend>';
+		$operation = new DatabaseOperation();
 		foreach ( DatabaseOperation::PARTS as $part ) {
-			echo '<label><input type="checkbox" name="parts[]" value="' . esc_attr( $part ) . '" checked> ' . esc_html( Labels::type( $part ) ) . '</label>';
+			$back = $operation->undoable( array( 'type' => $part ) );
+			echo '<label class="fr-part"><input type="checkbox" name="parts[]" value="' . esc_attr( $part ) . '" checked> <span>' . esc_html( Labels::type( $part ) ) . '</span> ' . ( $back ? Ui::tag( __( 'Can be undone', 'facilitated-routines' ), 'undo', 'undo' ) : Ui::tag( __( 'No undo', 'facilitated-routines' ), 'bad', 'alert' ) ) . '</label>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in tag().
 		}
 		echo '</fieldset>';
 		foreach ( array(
@@ -201,7 +205,7 @@ class Screen {
 			'revision_days' => array( __( 'Only revisions older than (days)', 'facilitated-routines' ), 30, 0, 3650 ),
 			'trash_days'    => array( __( 'Only what has been in the trash for (days)', 'facilitated-routines' ), 7, 0, 3650 ),
 		) as $name => $field ) {
-			echo '<p><label for="faciro-' . esc_attr( $name ) . '">' . esc_html( $field[0] ) . '</label> <input type="number" id="faciro-' . esc_attr( $name ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( (string) $field[1] ) . '" min="' . esc_attr( (string) $field[2] ) . '" max="' . esc_attr( (string) $field[3] ) . '" required class="small-text"></p>';
+			echo '<p class="fr-pair"><label for="faciro-' . esc_attr( $name ) . '">' . esc_html( $field[0] ) . '</label> <input type="number" id="faciro-' . esc_attr( $name ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( (string) $field[1] ) . '" min="' . esc_attr( (string) $field[2] ) . '" max="' . esc_attr( (string) $field[3] ) . '" required class="small-text"></p>';
 		}
 	}
 
@@ -213,15 +217,16 @@ class Screen {
 	private function digest() {
 		$user = wp_get_current_user();
 		$on   = Digest::is_on( $user->ID );
-		echo '<h2>' . esc_html__( 'Summary by e-mail', 'facilitated-routines' ) . '</h2>';
 		/* translators: %s: e-mail. */
-		echo '<p>' . esc_html( sprintf( __( 'Once a week, only with counts, to the address of your account (%s). A week with nothing to tell has no message. One click in the message turns it off; some e-mail protections open the links of the messages and may turn it off too.', 'facilitated-routines' ), $user->user_email ) ) . '</p>';
-		echo '<p><strong>' . esc_html( $on ? __( 'It is on for you.', 'facilitated-routines' ) : __( 'It is off for you.', 'facilitated-routines' ) ) . '</strong></p>';
+		Ui::card( 'faciro-digest', __( 'Summary by e-mail', 'facilitated-routines' ), sprintf( __( 'Once a week, only with counts, to the address of your account (%s). A week with nothing to tell has no message. One click in the message turns it off; some e-mail protections open the links of the messages and may turn it off too.', 'facilitated-routines' ), $user->user_email ), 'mail' );
+		echo '<p>' . Ui::tag( $on ? __( 'It is on for you.', 'facilitated-routines' ) : __( 'It is off for you.', 'facilitated-routines' ), $on ? 'ok' : 'plain' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in tag().
 		if ( ! Digest::may( $user->ID ) ) {
+			Ui::card_end();
 			return;
 		}
 		$this->form_start( $on ? 'digest_off' : 'digest_on' );
 		echo '<p><button type="submit" class="button">' . esc_html( $on ? __( 'Turn off the summary', 'facilitated-routines' ) : __( 'Turn on the summary', 'facilitated-routines' ) ) . '</button></p></form>';
+		Ui::card_end();
 	}
 
 	/**

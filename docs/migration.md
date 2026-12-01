@@ -1,6 +1,6 @@
 # Updating from 2.6 to 2.7
 
-Version 2.7.0 asks for WordPress 6.9 and PHP 7.4. Make a backup of the files and of the database before updating.
+Version 2.8.0 asks for WordPress 6.9 and PHP 7.4. Make a backup of the files and of the database before updating.
 
 ## What happens
 

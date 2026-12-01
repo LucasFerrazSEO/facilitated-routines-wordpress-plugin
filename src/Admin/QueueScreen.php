@@ -54,9 +54,9 @@ class QueueScreen {
 				array( 'html' => $this->start( $id, $task ) ),
 			);
 		}
-		echo '<h2>' . esc_html__( 'Routines', 'facilitated-routines' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Routines run in WP-Cron, when someone opens the site. A routine that stopped in the middle goes on from where it was.', 'facilitated-routines' ) . '</p>';
+		Ui::card( 'faciro-routines', __( 'Routines', 'facilitated-routines' ), __( 'Routines run in WP-Cron, when someone opens the site. A routine that stopped in the middle goes on from where it was.', 'facilitated-routines' ) );
 		Ui::table( __( 'Routines', 'facilitated-routines' ), array( __( 'Routine', 'facilitated-routines' ), __( 'How often', 'facilitated-routines' ), __( 'Last time in the queue', 'facilitated-routines' ), __( 'Actions', 'facilitated-routines' ) ), $rows, 'faciro-schedule' );
+		Ui::card_end();
 	}
 
 	/**
@@ -80,11 +80,11 @@ class QueueScreen {
 				'back' => self::PAGE,
 			)
 		);
-		echo '<label class="screen-reader-text" for="' . esc_attr( $field ) . '">' . esc_html( $task['label'] ) . '</label><select id="' . esc_attr( $field ) . '" name="every[' . esc_attr( $id ) . ']">';
+		echo '<span class="fr-buttons"><label class="screen-reader-text" for="' . esc_attr( $field ) . '">' . esc_html( $task['label'] ) . '</label><select id="' . esc_attr( $field ) . '" name="every[' . esc_attr( $id ) . ']">';
 		foreach ( $names as $value => $name ) {
 			echo '<option value="' . esc_attr( $value ) . '" ' . selected( $value, $task['every'], false ) . '>' . esc_html( $name ) . '</option>';
 		}
-		echo '</select> <button type="submit" class="button">' . esc_html__( 'Save', 'facilitated-routines' ) . '<span class="screen-reader-text">: ' . esc_html( $task['label'] ) . '</span></button></form>';
+		echo '</select> <button type="submit" class="button">' . esc_html__( 'Save', 'facilitated-routines' ) . '<span class="screen-reader-text">: ' . esc_html( $task['label'] ) . '</span></button></span></form>';
 		return (string) ob_get_clean();
 	}
 
@@ -130,16 +130,33 @@ class QueueScreen {
 		foreach ( $found['items'] as $job ) {
 			$rows[] = array(
 				self::name( $job ),
-				Labels::status( $job['status'] ),
-				number_format_i18n( $job['done'] ) . ' / ' . number_format_i18n( $job['total'] ),
+				array( 'html' => Ui::tag( Labels::status( $job['status'] ), self::kind( $job['status'] ) ) ),
+				array( 'html' => esc_html( number_format_i18n( $job['done'] ) . ' / ' . number_format_i18n( $job['total'] ) ) . ( $job['total'] ? Charts::meter( min( $job['done'], $job['total'] ), $job['total'] ) : '' ) ),
 				number_format_i18n( $job['errors'] ),
 				Ui::date( $job['updated_at'] ),
 				array( 'html' => $this->actions( $job ) ),
 			);
 		}
-		echo '<h2>' . esc_html__( 'Queue', 'facilitated-routines' ) . '</h2>';
+		Ui::card( 'faciro-tasks', __( 'Queue', 'facilitated-routines' ) );
 		Ui::table( __( 'Queue', 'facilitated-routines' ), array( __( 'Task', 'facilitated-routines' ), __( 'Status', 'facilitated-routines' ), __( 'Progress', 'facilitated-routines' ), __( 'Errors', 'facilitated-routines' ), __( 'Updated', 'facilitated-routines' ), __( 'Actions', 'facilitated-routines' ) ), $rows, 'faciro-queue' );
 		Ui::pages( $found['total'], $page, self::PER_PAGE, admin_url( 'admin.php?page=' . self::PAGE ) );
+		Ui::card_end();
+	}
+
+	/**
+	 * Color of a status.
+	 *
+	 * @param string $status Status.
+	 * @return string
+	 */
+	private static function kind( $status ) {
+		if ( 'done' === $status ) {
+			return 'ok';
+		}
+		if ( in_array( $status, array( 'failed', 'stopped' ), true ) ) {
+			return 'bad';
+		}
+		return in_array( $status, Store::OPEN, true ) ? 'info' : 'plain';
 	}
 
 	/**

@@ -103,9 +103,26 @@ class Menu {
 	 */
 	public function menu() {
 		$sections = self::sections();
-		add_menu_page( __( 'Facilitated Routines', 'facilitated-routines' ), __( 'Facilitated Routines', 'facilitated-routines' ), Capabilities::VIEW, self::ROOT, array( __CLASS__, 'render' ), 'dashicons-cloud-saved', 30 );
+		add_menu_page( __( 'Facilitated Routines', 'facilitated-routines' ), __( 'Facilitated Routines', 'facilitated-routines' ), Capabilities::VIEW, self::ROOT, array( __CLASS__, 'render' ), Ui::menu_icon(), 30 );
+		self::mark_menu( self::ROOT );
 		foreach ( self::pages() as $slug => $page ) {
 			add_submenu_page( self::ROOT, $page[1], isset( $sections[ $slug ] ) ? $sections[ $slug ] : $page[2], self::opens( $page[3] ), $slug, array( __CLASS__, 'render' ) );
+		}
+	}
+
+	/**
+	 * Gives the item of the menu a class of the plugin. With forced colors the symbol, which WordPress paints
+	 * white in the current item, would not be seen: the style of the screens puts a dark square behind it.
+	 *
+	 * @param string $slug Page of the item.
+	 * @return void
+	 */
+	public static function mark_menu( $slug ) {
+		global $menu;
+		foreach ( (array) $menu as $place => $item ) {
+			if ( isset( $item[2], $item[4] ) && $slug === $item[2] ) {
+				$menu[ $place ][4] .= ' fr-menu'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Only a class of the item of the plugin.
+			}
 		}
 	}
 
@@ -213,17 +230,17 @@ class Menu {
 		$tabs  = array();
 		foreach ( $pages as $other => $page ) {
 			if ( $page[0] === $pages[ $slug ][0] && current_user_can( self::opens( $page[3] ) ) ) {
-				$tabs[ $other ] = $page[2];
+				$tabs[] = array(
+					'url'  => admin_url( 'admin.php?page=' . $other ),
+					'text' => $page[2],
+					'on'   => $other === $slug,
+				);
 			}
 		}
-		echo '<div class="wrap fr-wrap"><h1>' . esc_html( $pages[ $slug ][1] ) . '</h1>';
-		if ( count( $tabs ) > 1 ) {
-			echo '<nav class="nav-tab-wrapper fr-nav" aria-label="' . esc_attr__( 'Pages of this section', 'facilitated-routines' ) . '">';
-			foreach ( $tabs as $other => $name ) {
-				echo '<a href="' . esc_url( admin_url( 'admin.php?page=' . $other ) ) . '" class="nav-tab' . ( $other === $slug ? ' nav-tab-active" aria-current="page' : '' ) . '">' . esc_html( $name ) . '</a>';
-			}
-			echo '</nav>';
-		}
+		$good = class_exists( Heads::class );
+		$head = $good ? Heads::of( $slug ) : array( esc_html( $pages[ $slug ][1] ), '', '' );
+		echo '<div class="wrap fr-wrap">';
+		Ui::header( $head[0], $head[1], $head[2], count( $tabs ) > 1 ? $tabs : array(), $good ? Heads::actions( $slug ) : '' );
 		echo '<hr class="wp-header-end">';
 		Ui::said();
 		settings_errors();

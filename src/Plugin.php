@@ -55,6 +55,7 @@ class Plugin {
 		array( Admin\SettingsScreen::class, '', array() ),
 		array( Admin\PlanForm::class, '', array() ),
 		array( Admin\Actions::class, '', array() ),
+		array( Admin\HeldPicture::class, '', array() ),
 		array( 'includes/rename-on-save.php', 'rename-on-save', array() ),
 		array( Modules\Media\Upload::class, '', array( 'faciro_rename_on_upload', 'faciro_remove_metadata', 'faciro_fill_image_title', 'faciro_fill_image_description', 'faciro_fill_image_caption' ) ),
 		array( Modules\Files\FilesScreen::class, '', array() ),

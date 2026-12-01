@@ -4,7 +4,7 @@ Tags: broken links, unused images, 404, llms.txt, image seo
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.7.0
+Stable tag: 2.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,6 +29,7 @@ The few actions that cannot be undone say so before you confirm. On a new instal
 * An address is only listed as broken after failing on two different days. Answers that are not conclusive go to a separate list.
 * Removing a broken link keeps its text. Removing a broken image asks its address again first.
 * Broken featured images are listed and removed from their posts.
+* A bar shows how many addresses are in each situation.
 
 = Find unused images in the media library =
 
@@ -47,6 +48,7 @@ The few actions that cannot be undone say so before you confirm. On a new instal
 = 404 error log =
 
 * Addresses that visitors ask for and do not exist, with the total by day (optional).
+* The last 14 days in a chart, with the same numbers in a table.
 * No IP address, browser, referring page or query string is kept.
 
 = AI bot log and visits from AI sites =
@@ -57,7 +59,7 @@ The few actions that cannot be undone say so before you confirm. On a new instal
 
 = robots.txt, ads.txt and llms.txt editor =
 
-* Edit the three files in the panel, with versions, comparison and restoration.
+* Edit the three files in the panel, with versions, comparison line by line and restoration.
 * The llms.txt editor suggests a draft made from your published content.
 
 = Content audit for technical SEO =
@@ -74,14 +76,14 @@ The few actions that cannot be undone say so before you confirm. On a new instal
 
 = Panel, history and automation =
 
-* Overview with what is waiting for an answer.
-* History of changes with the user, the date and the previous value, and undo by item or by batch.
-* Quarantine screen, with restoration of each file.
+* Overview with what waits for your decision, the most urgent first, and a first screen to choose where to start.
+* History of changes with the user, the date and the previous value, undo by item or by batch, the days left, and a filter for what can still be undone.
+* Quarantine screen, with a small picture of each image and the restoration of each file.
 * Queue that goes on from where it stopped, and schedule by routine (off, every day or every week).
 * Import and export of the settings in JSON. The import is also simulated first.
 * Weekly summary by e-mail, off until each administrator turns it on, with an unsubscribe link.
 * Network panel for the super administrators of a multisite.
-* Interface in English, Portuguese and Spanish, usable by keyboard and without JavaScript.
+* Interface in English, Spanish, German, Japanese, French, Portuguese (Brazil and Portugal), Russian and Italian, usable by keyboard and without JavaScript.
 * Tests and information in Site Health, and detection of other SEO, cache and CDN tools, without requests.
 * Part of the export and erasure of personal data of WordPress.
 * Migration from 2.6 in steps, with a report and a way back.
@@ -125,6 +127,10 @@ The few actions that cannot be undone say so before you confirm. On a new instal
 
 The code, the documentation for developers and the migration guide are on [GitHub](https://github.com/LucasFerrazSEO/facilitated-routines-wordpress-plugin). The author is [Lucas Ferraz](https://lucasferraz.com), an SEO and Generative Engine Optimization specialist.
 
+= Credits =
+
+The titles of the screens use Bricolage Grotesque, by The Bricolage Grotesque Project Authors, under the SIL Open Font License 1.1. The file comes from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque) and is in the package, with its license and origin in assets/fonts: it is loaded from your site, only on the screens of the plugin.
+
 == Installation ==
 
 1. In the panel, open Plugins > Add New and search for "Facilitated Routines", or upload the folder to /wp-content/plugins/.
@@ -153,8 +159,14 @@ Open Facilitated Routines > Files. There is an editor for llms.txt, with a sugge
 = Is Facilitated Routines free? =
 Yes. It is free software under the GPL, with no paid version, account or license key.
 
+= Where do I start? =
+Open Facilitated Routines. A new installation shows a first screen with what the routines can look for. Choose one and simulate it: a simulation only reads and lists. After that, the Overview shows what waits for your decision.
+
+= In which languages is the plugin available? =
+English, Spanish (Spain), German, Japanese, French, Portuguese (Brazil and Portugal), Russian and Italian. The translations come in the package and follow the language of each user. Other variants of these languages, such as formal German, Canadian French or Mexican Spanish, show the interface in English.
+
 = Can I undo what a routine did? =
-Yes, for 30 days, or for the time you choose from 7 to 365 days. The button is on the screen of the routine and in the History. Comments and expired transients deleted by the database cleanup, and deleted log records, have no undo. The screen says so before.
+Yes, for 30 days, or for the time you choose from 7 to 365 days. The button is on the screen of the routine and in the History, which has a filter for what can still be undone. Comments and expired transients deleted by the database cleanup, and deleted log records, have no undo. The screen says so before.
 
 = Does the plugin delete images? =
 No. Unused images go to a quarantine, with their record in the library, and stay there until you restore them. Only the copies made when the location is erased expire. Deleting the plugin puts the files back.
@@ -204,13 +216,33 @@ Deactivate and delete the plugin. Deactivating removes the .htaccess rules it wr
 == Screenshots ==
 
 1. Unused media: what would be done, item by item. What is uncertain is not selected.
-2. History: who changed what, when, and the undo.
-3. Links and images found in the content, by situation.
-4. Addresses not found (404), without data of visitors.
-5. robots.txt, ads.txt and llms.txt, with versions.
-6. Options, which start turned off.
+2. History: who changed what, when, the days left and the undo.
+3. AI agents that open the pages, and whether the address is in the list of the operator.
+4. Links and images found in the content, by situation.
+5. Addresses not found (404) by day, without data of visitors.
+6. robots.txt, ads.txt and llms.txt: what would change, line by line, before anything is written.
 
 == Changelog ==
+
+= 2.8.0 =
+New look on every screen and eight translations of the interface. Your settings, the history and the quarantine stay as they are.
+
+New
+
+* Screens with the four steps of a routine, the days left to undo and a mark on what has no undo.
+* Overview with what waits for your decision, the most urgent first.
+* First screen of a new installation, to choose where to start.
+* Filter of the history for what can still be undone, also in the REST API.
+* Small pictures of the images in the quarantine, only for users who may see the file.
+* Requests not found in the last 14 days, in a chart and in a table, and a bar with the situation of the links.
+* robots.txt, ads.txt and llms.txt compared line by line, with what leaves and what enters marked by color, sign and text.
+* Interface in German, French, Italian, Japanese and Russian, besides English, Spanish and Portuguese (Brazil and Portugal).
+
+Changed
+
+* The titles use Bricolage Grotesque, a font that comes in the package and is loaded from your site, only on the screens of the plugin.
+* The quarantine says which files have no deadline, and the option of days says what it applies to.
+* The button to undo a batch is no longer shown after the time to undo is over.
 
 = 2.7.0 =
 Requires WordPress 6.9. Includes security hardening.
@@ -258,6 +290,9 @@ Migration
 * Removed the unused Account tab and corrected this readme.
 
 == Upgrade Notice ==
+
+= 2.8.0 =
+New look on every screen, a list of what waits for your decision, a filter for what can still be undone and eight translations of the interface. Your settings and the history are kept. Make a backup before updating.
 
 = 2.7.0 =
 Simulation, confirmation and undo, new screens and security hardening. Requires WordPress 6.9. Your settings are kept. What old versions logged about visitors is deleted 30 days after a notice in the panel. Make a backup before updating.

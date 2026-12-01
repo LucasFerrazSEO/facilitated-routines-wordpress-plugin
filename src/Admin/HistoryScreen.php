@@ -7,6 +7,7 @@
 
 namespace FacilitatedRoutines\Admin;
 
+use FacilitatedRoutines\Operations\Registry;
 use FacilitatedRoutines\Security\Capabilities;
 use FacilitatedRoutines\Security\Journal;
 
@@ -40,6 +41,7 @@ class HistoryScreen {
 				'batch'     => $batch,
 				'operation' => isset( Labels::operations()[ Ui::query( 'operation' ) ] ) ? Ui::query( 'operation' ) : '',
 				'status'    => isset( Labels::entries()[ Ui::query( 'state' ) ] ) ? Ui::query( 'state' ) : '',
+				'undoable'  => '1' === Ui::query( 'undoable' ) ? '1' : '',
 			)
 		);
 		$page  = Ui::page();
@@ -51,11 +53,11 @@ class HistoryScreen {
 				'per_page' => self::PER_PAGE,
 			)
 		);
-		echo '<p>' . esc_html__( 'Everything the plugin changed, with the value before. A change made again by someone else after it is not undone.', 'facilitated-routines' ) . '</p>';
 		if ( is_wp_error( $found ) ) {
 			Ui::notice( 'error', $found->get_error_message() );
 			return;
 		}
+		Ui::card( 'faciro-changes', __( 'Changes', 'facilitated-routines' ) );
 		$this->filters( $args );
 		if ( '' !== $batch ) {
 			$this->batch( $batch );
@@ -64,8 +66,19 @@ class HistoryScreen {
 		foreach ( $found['items'] as $item ) {
 			$rows[] = $this->row( $item );
 		}
-		Ui::table( __( 'History', 'facilitated-routines' ), array( __( 'Item', 'facilitated-routines' ), __( 'What', 'facilitated-routines' ), __( 'Status', 'facilitated-routines' ), __( 'When', 'facilitated-routines' ), __( 'Who', 'facilitated-routines' ), __( 'Undo until', 'facilitated-routines' ), __( 'Actions', 'facilitated-routines' ) ), $rows, 'faciro-history' );
+		Ui::table( __( 'History', 'facilitated-routines' ), array( __( 'Item', 'facilitated-routines' ), __( 'Way back', 'facilitated-routines' ), __( 'Actions', 'facilitated-routines' ) ), $rows, 'faciro-history' );
 		Ui::pages( (int) $found['total'], $page, self::PER_PAGE, self::url( self::sent( $args ) ) );
+		Ui::card_end();
+	}
+
+	/**
+	 * Whether undo() would accept an entry now, whoever asks.
+	 *
+	 * @param array<string, mixed> $item Entry.
+	 * @return bool
+	 */
+	private static function has_back( array $item ) {
+		return 'done' === $item['status'] && strtotime( $item['expires'] ) > time() && null !== Registry::get( (string) $item['operation'] );
 	}
 
 	/**
@@ -89,15 +102,43 @@ class HistoryScreen {
 	 * @return array<int, mixed>
 	 */
 	private function row( array $item ) {
+		$icon = isset( PlanForm::ICONS[ $item['operation'] ] ) ? PlanForm::ICONS[ $item['operation'] ] : 'doc';
+		$kind = 'review' === $item['status'] ? 'bad' : ( self::has_back( $item ) ? 'info' : 'plain' );
+		$who  = '' === $item['user'] ? __( 'The queue, or a deleted user', 'facilitated-routines' ) : $item['user'];
 		return array(
-			array( 'html' => '<a href="' . esc_url( self::url( array( 'entry' => $item['id'] ) ) ) . '">' . esc_html( self::name( $item ) ) . '</a>' ),
-			Labels::operation( $item['operation'] ),
-			Labels::entry( $item['status'] ),
-			Ui::date( $item['created'] ),
-			'' === $item['user'] ? __( 'The queue, or a deleted user', 'facilitated-routines' ) : $item['user'],
-			'done' === $item['status'] ? Ui::date( $item['expires'] ) : '',
+			array( 'html' => '<div class="fr-item">' . Ui::tile( $icon, $kind ) . '<span><a href="' . esc_url( self::url( array( 'entry' => $item['id'] ) ) ) . '">' . esc_html( self::name( $item ) ) . '</a><span class="fr-small">' . esc_html( implode( ' · ', array( Labels::operation( $item['operation'] ), $who, Ui::date( $item['created'] ) ) ) ) . '</span></span></div>' ),
+			array( 'html' => self::way_back( $item ) ),
 			array( 'html' => $this->actions( $item ) ),
 		);
+	}
+
+	/**
+	 * What can be done about an entry: the days left, or why there is no way back.
+	 *
+	 * @param array<string, mixed> $item Entry.
+	 * @return string Escaped.
+	 */
+	private static function way_back( array $item ) {
+		if ( self::has_back( $item ) ) {
+			$left = Journal::days_left( gmdate( 'Y-m-d H:i:s', (int) strtotime( $item['expires'] ) ) );
+			// The term of the entry is the one of the day it was made.
+			$life = (int) round( ( (int) strtotime( $item['expires'] ) - (int) strtotime( $item['created'] ) ) / DAY_IN_SECONDS );
+			/* translators: %s: date and hour. */
+			return '<div class="fr-back">' . Ui::ring( $left, max( $left, $life ) ) . '<span class="fr-small">' . esc_html( sprintf( __( 'Until %s', 'facilitated-routines' ), Ui::date( $item['expires'] ) ) ) . '</span></div>';
+		}
+		if ( 'done' === $item['status'] ) {
+			return Ui::tag( strtotime( $item['expires'] ) > time() ? __( 'No undo', 'facilitated-routines' ) : __( 'The time to undo is over', 'facilitated-routines' ) );
+		}
+		if ( 'note' === $item['status'] ) {
+			return Ui::tag( __( 'No undo', 'facilitated-routines' ) );
+		}
+		$kinds = array(
+			'review' => array( 'bad', 'alert' ),
+			'failed' => array( 'bad', 'alert' ),
+			'undone' => array( 'ok', 'check' ),
+		);
+		$kind  = isset( $kinds[ $item['status'] ] ) ? $kinds[ $item['status'] ] : array( 'plain', '' );
+		return Ui::tag( Labels::entry( $item['status'] ), $kind[0], $kind[1] );
 	}
 
 	/**
@@ -121,7 +162,7 @@ class HistoryScreen {
 	 * @return string Escaped.
 	 */
 	private function actions( array $item ) {
-		if ( 'done' !== $item['status'] || ! Capabilities::allows( get_current_user_id(), Capabilities::RUN ) || strtotime( $item['expires'] ) <= time() ) {
+		if ( ! self::has_back( $item ) || ! Capabilities::allows( get_current_user_id(), Capabilities::RUN ) ) {
 			return '';
 		}
 		ob_start();
@@ -135,10 +176,11 @@ class HistoryScreen {
 			__( 'Undo', 'facilitated-routines' ),
 			self::name( $item ),
 			/* translators: %s: name of the item. */
-			sprintf( __( 'Put the previous value of "%s" back?', 'facilitated-routines' ), self::name( $item ) )
+			sprintf( __( 'Put the previous value of "%s" back?', 'facilitated-routines' ), self::name( $item ) ),
+			'fr-undo'
 		);
 		if ( '' !== $item['batch'] && $item['plan'] ) {
-			echo '<a href="' . esc_url( self::url( array( 'batch' => $item['batch'] ) ) ) . '">' . esc_html__( 'See the batch', 'facilitated-routines' ) . '<span class="screen-reader-text">: ' . esc_html( self::name( $item ) ) . '</span></a>';
+			echo '<a class="fr-small" href="' . esc_url( self::url( array( 'batch' => $item['batch'] ) ) ) . '">' . esc_html__( 'See the batch', 'facilitated-routines' ) . '<span class="screen-reader-text">: ' . esc_html( self::name( $item ) ) . '</span></a>';
 		}
 		return (string) ob_get_clean();
 	}
@@ -157,7 +199,7 @@ class HistoryScreen {
 				'per_page' => 1,
 			)
 		)['total'];
-		echo '<h2>' . esc_html__( 'One batch', 'facilitated-routines' ) . '</h2>';
+		echo '<h3>' . esc_html__( 'One batch', 'facilitated-routines' ) . '</h3>';
 		if ( $left && Capabilities::allows( get_current_user_id(), Capabilities::RUN ) ) {
 			Ui::button(
 				Actions::ACTION,
@@ -169,7 +211,8 @@ class HistoryScreen {
 				/* translators: %d: number of changes. */
 				sprintf( _n( 'Undo %d change of this batch', 'Undo the %d changes of this batch', $left, 'facilitated-routines' ), $left ),
 				'',
-				__( 'Undo every change of this batch?', 'facilitated-routines' )
+				__( 'Undo every change of this batch?', 'facilitated-routines' ),
+				'fr-undo'
 			);
 		}
 	}
@@ -193,6 +236,7 @@ class HistoryScreen {
 			}
 			echo '</select> ';
 		}
+		echo '<label class="fr-check"><input type="checkbox" name="undoable" value="1" ' . checked( isset( $args['undoable'] ), true, false ) . '> ' . esc_html__( 'Only what can be undone', 'facilitated-routines' ) . '</label> ';
 		echo '<button type="submit" class="button">' . esc_html__( 'Filter', 'facilitated-routines' ) . '</button>';
 		if ( $args ) {
 			echo ' <a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Show everything', 'facilitated-routines' ) . '</a>';
@@ -213,7 +257,8 @@ class HistoryScreen {
 			Ui::notice( 'error', $item->get_error_message() );
 			return;
 		}
-		echo '<h2>' . esc_html( self::name( $item ) ) . '</h2><dl class="fr-data">';
+		Ui::card( 'faciro-entry', self::name( $item ) );
+		echo '<dl class="fr-data">';
 		foreach ( array(
 			__( 'What', 'facilitated-routines' )       => Labels::operation( $item['operation'] ),
 			__( 'Status', 'facilitated-routines' )     => Labels::entry( $item['status'] ),
@@ -234,6 +279,7 @@ class HistoryScreen {
 			echo '<p>' . esc_html__( 'Only the beginning is shown. The undo uses the complete value.', 'facilitated-routines' ) . '</p>';
 		}
 		echo $this->actions( $item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped there.
+		Ui::card_end();
 	}
 
 	/**

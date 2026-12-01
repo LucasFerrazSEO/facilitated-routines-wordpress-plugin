@@ -262,6 +262,27 @@ class Quarantine {
 	}
 
 	/**
+	 * Bytes of a file held, checked against the fingerprint of when it entered.
+	 *
+	 * @param array<string, mixed> $row Row.
+	 * @param int                  $max Bytes at most.
+	 * @return string|\WP_Error
+	 */
+	public static function read( array $row, $max ) {
+		$folder = self::folder( false );
+		if ( is_wp_error( $folder ) ) {
+			return $folder;
+		}
+		$altered = new \WP_Error( 'faciro_altered', __( 'The file in the quarantine is missing or was altered.', 'facilitated-routines' ), array( 'status' => 409 ) );
+		$held    = $folder . '/' . $row['token'];
+		if ( ! preg_match( '/^[a-f0-9]{48}$/', (string) $row['token'] ) || ! is_file( $held ) || is_link( $held ) || (int) filesize( $held ) > $max ) {
+			return $altered;
+		}
+		$bytes = file_get_contents( $held, false, null, 0, $max + 1 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
+		return is_string( $bytes ) && hash( 'sha256', $bytes ) === $row['hash'] ? $bytes : $altered;
+	}
+
+	/**
 	 * One file.
 	 *
 	 * @param int $id File.

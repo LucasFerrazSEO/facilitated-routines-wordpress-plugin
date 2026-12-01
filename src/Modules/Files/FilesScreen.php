@@ -7,6 +7,7 @@
 
 namespace FacilitatedRoutines\Modules\Files;
 
+use FacilitatedRoutines\Admin\Diff;
 use FacilitatedRoutines\Admin\PlanForm;
 use FacilitatedRoutines\Admin\Ui;
 
@@ -105,9 +106,11 @@ class FilesScreen {
 		if ( 'root_file' === Ui::query( 'faciro_op' ) && self::allowed() ) {
 			PlanForm::render( 'root_file', __( 'Change being checked', 'facilitated-routines' ), '' );
 		}
+		echo '<div class="fr-grid">';
 		foreach ( RootFile::NAMES as $name ) {
 			$this->card( $name );
 		}
+		echo '</div>';
 	}
 
 	/**
@@ -118,11 +121,10 @@ class FilesScreen {
 	 */
 	private function card( $name ) {
 		$file = new RootFile( $name );
-		echo '<section class="fr-section" aria-labelledby="faciro-file-' . esc_attr( $name ) . '"><h2 id="faciro-file-' . esc_attr( $name ) . '">' . esc_html( $file->label() ) . '</h2>';
+		echo '<section class="fr-section fr-file" aria-labelledby="faciro-file-' . esc_attr( $name ) . '"><div class="fr-routine-head">' . Ui::tile( 'file' ) . '<div><h2 id="faciro-file-' . esc_attr( $name ) . '">' . esc_html( $file->label() ) . '</h2><p>' . esc_html( $this->description( $name ) ) . '</p></div>' . ( $file->exists() ? Ui::tag( __( 'On the server', 'facilitated-routines' ), 'ok', 'check' ) : Ui::tag( __( 'No file yet', 'facilitated-routines' ) ) ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed lines.
 		if ( self::allowed() ) {
 			$this->comparison( $name, $file );
 		}
-		echo '<p>' . esc_html( $this->description( $name ) ) . '</p>';
 		if ( ! self::allowed() ) {
 			echo '<p>' . esc_html__( 'This file belongs to the whole installation. Only the network administrator can change it, on the main site.', 'facilitated-routines' ) . '</p></section>';
 			return;
@@ -155,16 +157,16 @@ class FilesScreen {
 		$suggested = $this->wants_suggestion( $name );
 		if ( $suggested ) {
 			$text = $this->suggestion( $name );
-			echo '<p class="faciro-suggested"><strong>' . esc_html__( 'Suggested content, not saved yet. Review it and save.', 'facilitated-routines' ) . '</strong></p>';
+			echo '<p class="faciro-suggested">' . Ui::tag( __( 'Suggested content, not saved yet. Review it and save.', 'facilitated-routines' ), 'undo', 'alert' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in tag().
 		} elseif ( is_string( $draft ) && '' !== $draft ) {
 			$text = $draft;
 			echo '<p><strong>' . esc_html__( 'This is the text you typed. It was not saved.', 'facilitated-routines' ) . '</strong></p>';
 		}
 		$this->open_form( $name, $file );
-		echo '<p><label class="screen-reader-text" for="faciro-' . esc_attr( $name ) . '">' . esc_html( $file->label() ) . '</label>';
+		echo '<p><label class="fr-label" for="faciro-' . esc_attr( $name ) . '">' . esc_html__( 'Content', 'facilitated-routines' ) . '<span class="screen-reader-text">: ' . esc_html( $file->label() ) . '</span></label>';
 		// The parser drops the first line break after the tag.
 		echo '<textarea id="faciro-' . esc_attr( $name ) . '" name="faciro_content" rows="12" spellcheck="false" class="large-text code">' . "\n" . esc_textarea( $text ) . '</textarea></p>';
-		echo '<p><button type="submit" name="faciro_do" value="save" class="button button-primary">' . esc_html__( 'Simulate', 'facilitated-routines' ) . $this->about( $file ) . '</button> '; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by about().
+		echo '<p class="fr-buttons"><button type="submit" name="faciro_do" value="save" class="button button-primary">' . esc_html__( 'Simulate', 'facilitated-routines' ) . $this->about( $file ) . '</button> '; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by about().
 		echo '<a class="button button-secondary" href="' . esc_url( $this->suggest_url( $name ) ) . '">' . esc_html__( 'Suggest content', 'facilitated-routines' ) . $this->about( $file ) . '</a> '; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by about().
 		if ( $file->is_ours() ) {
 			echo '<button type="submit" name="faciro_do" value="remove" class="button button-secondary">' . esc_html__( 'Simulate the removal', 'facilitated-routines' ) . $this->about( $file ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by about().
@@ -186,14 +188,14 @@ class FilesScreen {
 			return;
 		}
 		$this->open_form( $name, $file );
-		echo '<p><label>' . esc_html__( 'Previous versions', 'facilitated-routines' ) . ' <select name="faciro_version">';
+		echo '<p class="fr-buttons"><label>' . esc_html__( 'Previous versions', 'facilitated-routines' ) . ' <select name="faciro_version">';
 		foreach ( $versions as $version ) {
 			$user = get_userdata( (int) $version['user'] );
 			echo '<option value="' . esc_attr( $version['id'] ) . '">' . esc_html( wp_date( get_option( 'date_format' ) . ' H:i:s', (int) $version['time'] ) . ', ' . size_format( (int) $version['size'] ) . ( $user ? ', ' . $user->display_name : '' ) ) . '</option>';
 		}
 		echo '</select></label> <button type="submit" name="faciro_do" value="restore" class="button button-secondary">' . esc_html__( 'Simulate the restoration', 'facilitated-routines' ) . $this->about( $file ) . '</button></p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by about().
 		echo '</form>';
-		echo '<p>' . esc_html__( 'Compare with the current content:', 'facilitated-routines' ) . '</p><ul class="fr-inline">';
+		echo '<p class="fr-label">' . esc_html__( 'Compare with the current content:', 'facilitated-routines' ) . '</p><ul class="fr-inline">';
 		foreach ( $versions as $version ) {
 			echo '<li><a href="' . esc_url( $this->compare_url( $name, (string) $version['id'] ) ) . '">' . esc_html( wp_date( get_option( 'date_format' ) . ' H:i:s', (int) $version['time'] ) ) . '</a></li>';
 		}
@@ -243,20 +245,14 @@ class FilesScreen {
 			echo '<p>' . esc_html__( 'The contents are too large to be compared here.', 'facilitated-routines' ) . '</p></div>';
 			return;
 		}
-		$diff = wp_text_diff(
-			wp_check_invalid_utf8( $current, true ),
-			wp_check_invalid_utf8( $bytes, true ),
-			array(
-				'title_left'  => __( 'Current content', 'facilitated-routines' ),
-				'title_right' => __( 'Version', 'facilitated-routines' ),
-			)
-		);
+		$diff = Diff::html( $current, $bytes );
+		echo '<p class="fr-small">' . esc_html__( 'What would change in the current content, if this version were restored.', 'facilitated-routines' ) . '</p>';
 		if ( $current === $bytes ) {
 			echo '<p>' . esc_html__( 'The version is equal to the current content.', 'facilitated-routines' ) . '</p>';
 		} elseif ( '' === (string) $diff ) {
 			echo '<p>' . esc_html__( 'Only line breaks or bytes that are not text are different.', 'facilitated-routines' ) . '</p>';
 		} else {
-			echo wp_kses_post( $diff );
+			echo $diff; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in html().
 		}
 		echo '</div>';
 	}
@@ -271,7 +267,7 @@ class FilesScreen {
 	private function checks( $name, $file ) {
 		$found = $file->exists() ? self::warnings( $name, $file->text() ) : array();
 		if ( $found ) {
-			echo '<div class="faciro-checks"><p>' . esc_html__( 'Check the content on the server:', 'facilitated-routines' ) . '</p><ul>';
+			echo '<div class="faciro-checks fr-hint"><p>' . esc_html__( 'Check the content on the server:', 'facilitated-routines' ) . '</p><ul>';
 			foreach ( $found as $warning ) {
 				echo '<li>' . esc_html( $warning ) . '</li>';
 			}
@@ -309,7 +305,7 @@ class FilesScreen {
 		$controllers = self::controllers( $name );
 		if ( $controllers ) {
 			/* translators: %s: plugin names */
-			echo '<p class="faciro-controller">' . esc_html( sprintf( __( 'Another component may also answer for this file: %s. A file saved here usually takes precedence over it.', 'facilitated-routines' ), implode( ', ', $controllers ) ) ) . '</p>';
+			echo '<p class="faciro-controller fr-hint">' . esc_html( sprintf( __( 'Another component may also answer for this file: %s. A file saved here usually takes precedence over it.', 'facilitated-routines' ), implode( ', ', $controllers ) ) ) . '</p>';
 		}
 	}
 
@@ -466,7 +462,7 @@ class FilesScreen {
 		if ( 'robots' === $name ) {
 			return __( 'Create or edit the robots.txt file for your website. This file tells search engines how to crawl your site.', 'facilitated-routines' );
 		}
-		return __( 'Create or edit the llms.txt file for your website. This file provides information about your site for AI models and language learning systems.', 'facilitated-routines' );
+		return __( 'Create or edit the llms.txt file for your website. This file provides information about your site for AI tools and language models.', 'facilitated-routines' );
 	}
 
 	/**

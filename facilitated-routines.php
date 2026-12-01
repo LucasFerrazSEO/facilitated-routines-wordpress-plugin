@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Facilitated Routines - Safe Site Maintenance
  * Description: Maintenance routines that show what they would do, wait for your confirmation and can be undone: links, images, unused media, files of the site, 404 and AI logs, database cleanup and WordPress adjustments.
- * Version:     2.7.0
+ * Version:     2.8.0
  * Author:      Lucas Ferraz SEO
  * Author URI:  https://lucasferrazseo.com
  * Requires at least: 6.9
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 define( 'FACIRO_MIN_WP',  '6.9' );
 define( 'FACIRO_MIN_PHP', '7.4' );
-define( 'FACIRO_VERSION', '2.7.0' );
+define( 'FACIRO_VERSION', '2.8.0' );
 define( 'FACIRO_FILE', __FILE__ );
 define( 'FACIRO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FACIRO_URL', plugin_dir_url( __FILE__ ) );

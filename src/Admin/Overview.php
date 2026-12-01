@@ -12,7 +12,6 @@ use FacilitatedRoutines\Jobs\Store;
 use FacilitatedRoutines\Modules\Links\Report;
 use FacilitatedRoutines\Modules\Traffic\Hits;
 use FacilitatedRoutines\Security\Capabilities;
-use FacilitatedRoutines\Security\Journal;
 use FacilitatedRoutines\Security\Quarantine;
 use FacilitatedRoutines\Storage\Tables;
 
@@ -31,34 +30,32 @@ class Overview {
 	 * @return void
 	 */
 	public function render() {
-		echo '<p>' . esc_html__( 'Every routine shows what it would do, waits for your confirmation and keeps the previous value to be undone.', 'facilitated-routines' ) . '</p>';
 		foreach ( Conflicts::advice() as $advice ) {
 			Ui::notice( 'warning', $advice['message'] );
 		}
-		if ( Tables::is_ready() ) {
-			$this->numbers();
+		if ( Welcome::wanted( get_current_user_id() ) ) {
+			Welcome::render();
+			return;
 		}
+		$links = Tables::is_ready() ? Report::summary() : null;
+		if ( $links ) {
+			$this->numbers( $links );
+		}
+		Waiting::render( $links );
 		$this->routines();
 	}
 
 	/**
 	 * Numbers.
 	 *
+	 * @param array<string, mixed> $links Summary of the index of links.
 	 * @return void
 	 */
-	private function numbers() {
-		$links  = Report::summary();
-		$review = Journal::entries(
-			array(
-				'status'   => 'review',
-				'per_page' => 1,
-			)
-		)['total'];
+	private function numbers( array $links ) {
+		$broken = $links['built'] ? (int) $links['counts']['broken'] : 0;
+		$held   = Quarantine::held( 1, 1 )['total'];
 		$rows   = array(
-			array( __( 'Broken links and images, confirmed on two days', 'facilitated-routines' ), $links['built'] ? number_format_i18n( $links['counts']['broken'] ) : __( 'Index not built yet', 'facilitated-routines' ), 'links' ),
-			array( __( 'Open tasks in the queue', 'facilitated-routines' ), number_format_i18n( Store::search( array( 'status' => Store::OPEN ) )['total'] ), 'queue' ),
-			array( __( 'Files in quarantine', 'facilitated-routines' ), number_format_i18n( Quarantine::held( 1, 1 )['total'] ), 'quarantine' ),
-			array( __( 'Changes that need review', 'facilitated-routines' ), number_format_i18n( $review ), 'history&state=review' ),
+			array( 'link', $broken ? 'bad' : ( $links['built'] ? 'ok' : 'plain' ), __( 'Broken links and images', 'facilitated-routines' ), $links['built'] ? number_format_i18n( $broken ) : '-', $links['built'] ? __( 'Failed on two different days', 'facilitated-routines' ) : __( 'Index not built yet', 'facilitated-routines' ), 'links' ),
 		);
 		if ( Capabilities::allows( get_current_user_id(), Capabilities::MANAGE ) ) {
 			$sum = array(
@@ -72,45 +69,62 @@ class Overview {
 					$sum['ai'] += $row['month'];
 				}
 			}
-			$rows[] = array( __( 'Requests not found (404) in 30 days', 'facilitated-routines' ), (int) get_option( 'faciro_404_monitor_enabled', 0 ) || $sum['404'] ? number_format_i18n( $sum['404'] ) : __( 'Off', 'facilitated-routines' ), '404-monitor' );
-			$rows[] = array( __( 'Pages opened by AI agents in 30 days', 'facilitated-routines' ), (int) get_option( 'faciro_ia_track_enabled', 0 ) || $sum['ai'] ? number_format_i18n( $sum['ai'] ) : __( 'Off', 'facilitated-routines' ), 'ia-track' );
+			$days   = __( 'In 30 days', 'facilitated-routines' );
+			$off    = __( 'The log is off', 'facilitated-routines' );
+			$rows[] = array( 'pulse', 'info', __( 'Requests not found (404)', 'facilitated-routines' ), number_format_i18n( $sum['404'] ), (int) get_option( 'faciro_404_monitor_enabled', 0 ) ? $days : $off, '404-monitor' );
+			$rows[] = array( 'bot', 'info', __( 'Pages opened by AI agents', 'facilitated-routines' ), number_format_i18n( $sum['ai'] ), (int) get_option( 'faciro_ia_track_enabled', 0 ) ? $days : $off, 'ia-track' );
 		}
-		$cells = array();
+		$rows[] = array( 'box', 'undo', __( 'Files in quarantine', 'facilitated-routines' ), number_format_i18n( $held ), __( 'They come back identical', 'facilitated-routines' ), 'quarantine' );
+		$open   = Store::search( array( 'status' => Store::OPEN ) )['total'];
+		$rows[] = array( 'queue', 'plain', __( 'Open tasks in the queue', 'facilitated-routines' ), number_format_i18n( $open ), $open ? __( 'They go on by themselves', 'facilitated-routines' ) : __( 'Nothing is running', 'facilitated-routines' ), 'queue' );
+		echo '<section aria-labelledby="faciro-now-title"><h2 id="faciro-now-title" class="screen-reader-text">' . esc_html__( 'Now', 'facilitated-routines' ) . '</h2><ul class="fr-cards" id="faciro-now">';
 		foreach ( $rows as $row ) {
-			$cells[] = array(
-				array( 'html' => '<a href="' . esc_url( admin_url( 'admin.php?page=' . Menu::ROOT . '-' . $row[2] ) ) . '">' . esc_html( $row[0] ) . '</a>' ),
-				$row[1],
-			);
+			echo '<li><a class="fr-card fr-stat" href="' . esc_url( admin_url( 'admin.php?page=' . Menu::ROOT . '-' . $row[5] ) ) . '">' . Ui::tile( $row[0], $row[1] ) . '<span class="fr-stat-name">' . esc_html( $row[2] ) . '</span> <strong>' . esc_html( $row[3] ) . '</strong> <span class="fr-stat-note">' . esc_html( $row[4] ) . '</span></a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed lines.
 		}
-		echo '<h2>' . esc_html__( 'Now', 'facilitated-routines' ) . '</h2>';
-		Ui::table( __( 'Now', 'facilitated-routines' ), array( __( 'What', 'facilitated-routines' ), __( 'Number', 'facilitated-routines' ) ), $cells, 'faciro-now' );
+		echo '</ul></section>';
 	}
 
 	/**
-	 * What each screen does.
+	 * Links to the screens.
 	 *
 	 * @return void
 	 */
 	private function routines() {
-		$about = array(
-			'content'     => __( 'Posts without featured image, links or alternative text, with CSV.', 'facilitated-routines' ),
-			'links'       => __( 'Broken links and images of the content, checked in a queue.', 'facilitated-routines' ),
-			'media-tools' => __( 'Unused images to the quarantine, file names, unknown files and location of pictures.', 'facilitated-routines' ),
-			'404-monitor' => __( 'Addresses that visitors asked for and do not exist.', 'facilitated-routines' ),
-			'ia-track'    => __( 'AI agents that open pages, and people sent by AI sites.', 'facilitated-routines' ),
-			'files'       => __( 'robots.txt, ads.txt and llms.txt, with versions.', 'facilitated-routines' ),
-			'maintenance' => __( 'Pages compared before and after an update, database cleanup and weekly summary.', 'facilitated-routines' ),
-			'history'     => __( 'What was changed, by whom, and the undo.', 'facilitated-routines' ),
-			'settings'    => __( 'What starts turned off: adjustments of WordPress, images, links and logs.', 'facilitated-routines' ),
-		);
 		$pages = Menu::pages();
-		echo '<h2>' . esc_html__( 'Screens', 'facilitated-routines' ) . '</h2><dl class="fr-data">';
-		foreach ( $about as $slug => $text ) {
+		$about = array(
+			'content'     => array( 'doc', __( 'Posts without featured image, links or alternative text, with CSV.', 'facilitated-routines' ) ),
+			'links'       => array( 'link', __( 'Broken links and images of the content, checked in a queue.', 'facilitated-routines' ) ),
+			'media-tools' => array( 'image', __( 'Unused images to the quarantine, file names, unknown files and location of pictures.', 'facilitated-routines' ) ),
+			'404-monitor' => array( 'pulse', __( 'Addresses that visitors asked for and do not exist.', 'facilitated-routines' ) ),
+			'ia-track'    => array( 'bot', __( 'AI agents that open pages, and people sent by AI sites.', 'facilitated-routines' ) ),
+			'files'       => array( 'file', __( 'robots.txt, ads.txt and llms.txt, with versions.', 'facilitated-routines' ) ),
+			'maintenance' => array( 'wrench', __( 'Pages compared before and after an update, database cleanup and weekly summary.', 'facilitated-routines' ) ),
+			'history'     => array( 'clock', __( 'What was changed, by whom, and the undo.', 'facilitated-routines' ) ),
+			'settings'    => array( 'cog', __( 'What starts turned off: adjustments of WordPress, images, links and logs.', 'facilitated-routines' ) ),
+		);
+		$cards = array();
+		foreach ( $about as $slug => $card ) {
+			$cards[ $slug ] = array( $card[0], $pages[ Menu::ROOT . '-' . $slug ][1], $card[1] );
+		}
+		echo '<section id="faciro-shortcuts" aria-labelledby="faciro-shortcuts-title"><h2 id="faciro-shortcuts-title">' . esc_html__( 'All the areas', 'facilitated-routines' ) . '</h2>';
+		self::shortcuts( $cards );
+		echo '</section>';
+	}
+
+	/**
+	 * Cards that are links, only to what this user may open.
+	 *
+	 * @param array<string, array{0: string, 1: string, 2: string}> $cards Icon, title and text of each page.
+	 * @return void
+	 */
+	public static function shortcuts( array $cards ) {
+		echo '<ul class="fr-cards fr-shortcuts">';
+		foreach ( $cards as $slug => $card ) {
 			$slug = Menu::ROOT . '-' . $slug;
 			if ( Menu::may_open( $slug ) ) {
-				echo '<dt><a href="' . esc_url( admin_url( 'admin.php?page=' . $slug ) ) . '">' . esc_html( $pages[ $slug ][1] ) . '</a></dt><dd>' . esc_html( $text ) . '</dd>';
+				echo '<li><a class="fr-card" href="' . esc_url( admin_url( 'admin.php?page=' . $slug ) ) . '">' . Ui::tile( $card[0] ) . '<span class="fr-card-text"><strong>' . esc_html( $card[1] ) . '</strong> <span>' . esc_html( $card[2] ) . '</span></span></a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed lines.
 			}
 		}
-		echo '</dl>';
+		echo '</ul>';
 	}
 }

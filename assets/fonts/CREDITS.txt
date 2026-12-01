@@ -1,0 +1,9 @@
+Bricolage Grotesque, weight 800
+License: SIL Open Font License, Version 1.1 (bricolage-grotesque-OFL.txt, with the copyright notice of the authors)
+
+Origin: https://github.com/google/fonts, folder ofl/bricolagegrotesque, commit 6ce172f74aa355ea43eb964fa4a91570a4d3064d
+What was done: static instance (wght 800, wdth 100, opsz 36), Latin subset, saved as WOFF2.
+Original TTF, SHA-256: 413e7357809ddd12fd80a96a8a396de0e401638d4acd3cb3e37532f0472ac682
+bricolage-grotesque-800.woff2, SHA-256: 64a908a374771265ab90958cd13dc62a8075b9a4fb8187256eaacc2b25ffd145
+
+The file is loaded from this folder, only on the screens of the plugin. No request leaves the site.

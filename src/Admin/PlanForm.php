@@ -16,6 +16,7 @@ use FacilitatedRoutines\Security\Capabilities;
 use FacilitatedRoutines\Security\Journal;
 use FacilitatedRoutines\Security\Plan;
 use FacilitatedRoutines\Settings\Importer;
+use FacilitatedRoutines\Storage\Tables;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -49,6 +50,22 @@ class PlanForm {
 	 * Operations that start from a form of their own, with arguments.
 	 */
 	const WITH_ARGS = array( 'settings', 'root_file' );
+
+	/**
+	 * Icon of each operation.
+	 */
+	const ICONS = array(
+		'media_clean'    => 'image',
+		'media_rename'   => 'tag',
+		'orphan_files'   => 'file',
+		'image_location' => 'pin',
+		'broken_links'   => 'link',
+		'broken_images'  => 'image',
+		'featured'       => 'image',
+		'database'       => 'db',
+		'settings'       => 'cog',
+		'root_file'      => 'doc',
+	);
 
 	/**
 	 * Hooks.
@@ -184,16 +201,18 @@ class PlanForm {
 	 */
 	public static function render( $operation, $title, $about, $fields = null ) {
 		$registry = Registry::get( $operation );
-		echo '<section id="faciro-' . esc_attr( $operation ) . '" class="fr-section faciro-media" tabindex="-1" aria-labelledby="faciro-' . esc_attr( $operation ) . '-title">';
+		echo '<section id="faciro-' . esc_attr( $operation ) . '" class="fr-routine' . ( self::wanted( $operation ) ? ' fr-open' : '' ) . ' fr-section faciro-media" tabindex="-1" aria-labelledby="faciro-' . esc_attr( $operation ) . '-title">';
+		echo '<div class="fr-routine-head">' . Ui::tile( isset( self::ICONS[ $operation ] ) ? self::ICONS[ $operation ] : 'queue', 'orphan_files' === $operation ? 'undo' : 'info' ) . '<div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed lines.
 		echo '<h2 id="faciro-' . esc_attr( $operation ) . '-title">' . esc_html( '' === $title ? Labels::operation( $operation ) : $title ) . '</h2>';
 		if ( '' !== $about ) {
 			echo '<p>' . esc_html( $about ) . '</p>';
 		}
+		echo '</div></div>';
 		if ( ! $registry || ! Capabilities::allows( get_current_user_id(), $registry->capability() ) ) {
 			echo '<p>' . esc_html( Guard::is_on() ? __( 'Read-only mode until the migration ends.', 'facilitated-routines' ) : __( 'Your account can see this screen, and cannot run this routine.', 'facilitated-routines' ) ) . '</p></section>';
 			return;
 		}
-		$wanted = sanitize_key( Ui::query( 'faciro_op' ) ) === $operation ? absint( Ui::query( 'faciro_plan' ) ) : 0;
+		$wanted = self::wanted( $operation );
 		$job    = $wanted ? Plan::find( $wanted, get_current_user_id() ) : null;
 		$open   = is_array( $job ) && $operation === $job['args']['operation'];
 		if ( is_wp_error( $job ) ) {
@@ -207,9 +226,69 @@ class PlanForm {
 			if ( $fields ) {
 				call_user_func( $fields );
 			}
-			echo '<p><button type="submit" class="button">' . esc_html__( 'Simulate', 'facilitated-routines' ) . '<span class="screen-reader-text">: ' . esc_html( '' === $title ? Labels::operation( $operation ) : $title ) . '</span></button> <span class="description">' . esc_html__( 'Only lists. Nothing changes before you confirm.', 'facilitated-routines' ) . '</span></p></form>';
+			echo '<div class="fr-routine-foot"><p class="description">' . esc_html__( 'Only lists. Nothing changes before you confirm.', 'facilitated-routines' ) . ' <span>' . esc_html( self::last( $operation ) ) . '</span></p>';
+			echo '<button type="submit" class="button button-primary fr-go">' . Ui::icon( 'eye' ) . '<span>' . esc_html__( 'Simulate', 'facilitated-routines' ) . '</span><span class="screen-reader-text">: ' . esc_html( '' === $title ? Labels::operation( $operation ) : $title ) . '</span></button></div></form>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed lines.
 		}
 		echo '</section>';
+	}
+
+	/**
+	 * Plan of this operation that the address asks for.
+	 *
+	 * @param string $operation Operation.
+	 * @return int
+	 */
+	public static function wanted( $operation ) {
+		return sanitize_key( Ui::query( 'faciro_op' ) ) === $operation ? absint( Ui::query( 'faciro_plan' ) ) : 0;
+	}
+
+	/**
+	 * When the operation last changed something, as the history tells. One query for all the routines of the screen.
+	 *
+	 * @param string $operation Operation.
+	 * @return string
+	 */
+	private static function last( $operation ) {
+		static $dates = array();
+		$site         = get_current_blog_id();
+		if ( ! isset( $dates[ $site ] ) ) {
+			$dates[ $site ] = Tables::is_ready() ? Journal::last_dates() : array();
+		}
+		/* translators: %s: time, like "6 days". */
+		return isset( $dates[ $site ][ $operation ] ) ? sprintf( __( 'Last change: %s ago.', 'facilitated-routines' ), human_time_diff( (int) strtotime( $dates[ $site ][ $operation ] . ' UTC' ) ) ) : __( 'No change in the history.', 'facilitated-routines' );
+	}
+
+	/**
+	 * Whether something of a list can be undone.
+	 *
+	 * @param string                           $operation Operation.
+	 * @param array<int, array<string, mixed>> $items     Items.
+	 * @return bool
+	 */
+	private static function has_back( $operation, array $items ) {
+		$registry = Registry::get( $operation );
+		foreach ( $items as $item ) {
+			if ( $registry && $registry->undoable( $item ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Whether everything of a list can be undone.
+	 *
+	 * @param string                           $operation Operation.
+	 * @param array<int, array<string, mixed>> $items     Items.
+	 * @return bool
+	 */
+	private static function all_back( $operation, array $items ) {
+		foreach ( $items as $item ) {
+			if ( ! self::has_back( $operation, array( $item ) ) ) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/**
@@ -276,10 +355,12 @@ class PlanForm {
 		$state = $job['state'];
 		if ( in_array( $job['status'], Store::OPEN, true ) ) {
 			$applying = isset( $state['phase'] ) && 'apply' === $state['phase'];
+			// What the database cleanup takes away has no way back in every case: the step only shows when the list is known.
+			Ui::steps( $applying ? 3 : 1, 'database' !== $operation );
 			echo '<h3>' . esc_html( $applying ? __( 'Doing what was confirmed', 'facilitated-routines' ) : __( 'Simulating', 'facilitated-routines' ) ) . '</h3>';
 			Ui::progress( '/plans/' . $job['id'] . '/run', $applying ? $job['done'] : 0, $applying ? $job['total'] : 0 );
 			echo '<div class="fr-actions">';
-			self::one( $operation, 'continue', __( 'Continue', 'facilitated-routines' ), $job['id'] );
+			self::one( $operation, 'continue', __( 'Continue', 'facilitated-routines' ), $job['id'], 'button-primary' );
 			self::one( $operation, 'cancel', $applying ? __( 'Stop here', 'facilitated-routines' ) : __( 'Discard this list', 'facilitated-routines' ), $job['id'] );
 			echo '</div>';
 			return;
@@ -310,25 +391,82 @@ class PlanForm {
 	private static function result( $operation, array $job ) {
 		$state = $job['state'];
 		/* translators: 1: items done, 2: items skipped, 3: items with error. */
-		$text = sprintf( __( 'Done: %1$d. Skipped because they changed: %2$d. Errors: %3$d.', 'facilitated-routines' ), $state['applied'], $state['skipped'], $job['errors'] );
-		echo '<h3>' . esc_html( Labels::status( $job['status'] ) ) . '</h3>';
-		Ui::notice( $job['errors'] || 'stopped' === $job['status'] ? 'warning' : 'success', trim( $text . ' ' . ( isset( $state['last_error'] ) ? (string) $state['last_error'] : '' ) ) );
-		$batch = isset( $state['batch'] ) ? (string) $state['batch'] : '';
-		$left  = '' === $batch ? 0 : Journal::entries(
-			array(
-				'batch'    => $batch,
-				'status'   => 'done',
-				'per_page' => 1,
-			)
-		)['total'];
-		echo '<div class="fr-actions">';
-		if ( $left ) {
-			self::one( $operation, 'undo', __( 'Undo this batch', 'facilitated-routines' ), $job['id'] );
+		$text   = sprintf( __( 'Done: %1$d. Skipped because they changed: %2$d. Errors: %3$d.', 'facilitated-routines' ), $state['applied'], $state['skipped'], $job['errors'] );
+		$text   = trim( $text . ' ' . ( isset( $state['last_error'] ) ? (string) $state['last_error'] : '' ) );
+		$batch  = isset( $state['batch'] ) ? (string) $state['batch'] : '';
+		$left   = self::of_batch( $batch, 'done' );
+		$undone = self::of_batch( $batch, 'undone' )['total'];
+		$back   = $left['total'] && $left['until'] > time();
+		$days   = $back ? (int) ceil( ( $left['until'] - time() ) / DAY_IN_SECONDS ) : 0;
+		$whole  = ! $left['total'] && $undone && (int) $state['applied'] === $undone;
+		$bad    = $job['errors'] || 'done' !== $job['status'];
+		Ui::steps( $back ? 4 : 5, $back || $undone );
+		$title = Labels::status( $job['status'] );
+		if ( $whole ) {
+			$title = __( 'Everything is back in place', 'facilitated-routines' );
+		} elseif ( ! $bad ) {
+			/* translators: %d: number of items. */
+			$title = sprintf( _n( '%d item done', '%d items done', (int) $state['applied'], 'facilitated-routines' ), (int) $state['applied'] );
+		}
+		$picture = Ui::tile( $bad ? 'alert' : 'check', $bad ? 'bad' : 'ok' );
+		if ( $whole ) {
+			$picture = Ui::tile( 'undo', 'undo' );
+		} elseif ( $back && ! $bad ) {
+			$picture = Ui::ring( $days, max( $days, $left['days'] ) );
+		}
+		echo '<div class="fr-result' . ( $bad ? ' fr-is-bad' : '' ) . '"><div class="fr-result-text">' . $picture . '<div><h3>' . esc_html( $title ) . '</h3>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is made.
+		echo '<p>' . esc_html( $text ) . '</p>';
+		if ( $back ) {
+			/* translators: 1: number of changes, 2: date and hour. */
+			echo '<p>' . esc_html( sprintf( _n( '%1$d change is in the history, with the previous value. It can be undone until %2$s.', '%1$d changes are in the history, with the previous value. They can be undone until %2$s.', $left['total'], 'facilitated-routines' ), $left['total'], Ui::date( $left['until'] ) ) ) . '</p>';
+		}
+		if ( $undone && ! $whole ) {
+			/* translators: %d: number of changes. */
+			echo '<p>' . esc_html( sprintf( _n( '%d change of this batch was undone.', '%d changes of this batch were undone.', $undone, 'facilitated-routines' ), $undone ) ) . '</p>';
+		}
+		echo '</div></div><div class="fr-actions">';
+		if ( $back ) {
+			self::one( $operation, 'undo', __( 'Undo this batch', 'facilitated-routines' ), $job['id'], 'fr-undo', 'undo' );
 		}
 		if ( '' !== $batch ) {
 			echo '<a class="button" href="' . esc_url( admin_url( 'admin.php?page=facilitated-routines-history&batch=' . rawurlencode( $batch ) ) ) . '">' . esc_html__( 'See it in the history', 'facilitated-routines' ) . '</a>';
 		}
-		echo '</div>';
+		if ( in_array( $operation, array( 'media_clean', 'orphan_files' ), true ) && $left['total'] ) {
+			echo '<a class="button" href="' . esc_url( admin_url( 'admin.php?page=facilitated-routines-quarantine' ) ) . '">' . Ui::icon( 'box' ) . '<span>' . esc_html__( 'See the quarantine', 'facilitated-routines' ) . '</span></a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed lines.
+		}
+		echo '<a class="button" href="' . esc_url( self::url( $operation ) ) . '">' . esc_html__( 'Back to the routines', 'facilitated-routines' ) . '</a></div></div>';
+	}
+
+	/**
+	 * Entries of a batch with a status: how many, until when the first one can be undone, and the days it had.
+	 *
+	 * @param string $batch  Batch.
+	 * @param string $status Status.
+	 * @return array{total: int, until: int, days: int}
+	 */
+	private static function of_batch( $batch, $status ) {
+		$out = array(
+			'total' => 0,
+			'until' => 0,
+			'days'  => 0,
+		);
+		if ( '' === $batch ) {
+			return $out;
+		}
+		$args  = array(
+			'batch'    => $batch,
+			'status'   => $status,
+			'per_page' => 1,
+		);
+		$found = Journal::entries( $args );
+		// The list goes from the newest to the oldest: the last page is the one that ends first.
+		$first = $found['total'] > 1 ? Journal::entries( $args + array( 'page' => $found['total'] ) ) : $found;
+		if ( $first['items'] ) {
+			$out['until'] = (int) strtotime( $first['items'][0]['expires_at'] . ' UTC' );
+			$out['days']  = (int) round( ( $out['until'] - (int) strtotime( $first['items'][0]['created_at'] . ' UTC' ) ) / DAY_IN_SECONDS );
+		}
+		$out['total'] = $found['total'];
+		return $out;
 	}
 
 	/**
@@ -342,22 +480,25 @@ class PlanForm {
 	 */
 	private static function check( $operation, array $job, array $items, $page ) {
 		$total = count( $items );
+		$back  = self::has_back( $operation, $items );
+		Ui::steps( 2, $back );
 		/* translators: %d: number of items. */
-		echo '<h3>' . esc_html( sprintf( _n( 'Simulation: %d item', 'Simulation: %d items', $total, 'facilitated-routines' ), $total ) ) . '</h3>';
-		if ( ! empty( $job['state']['left_out'] ) ) {
-			/* translators: %d: number of items. */
-			Ui::notice( 'warning', sprintf( __( 'Left out, because the history has no room to keep them: %d.', 'facilitated-routines' ), (int) $job['state']['left_out'] ) );
-		}
+		echo '<div class="fr-check-head"><div><h3>' . esc_html( sprintf( _n( 'Simulation: %d item', 'Simulation: %d items', $total, 'facilitated-routines' ), $total ) ) . '</h3>';
 		if ( ! $items ) {
-			echo '<p>' . esc_html__( 'Nothing to change.', 'facilitated-routines' ) . '</p>';
+			echo '<p>' . esc_html__( 'Nothing to change.', 'facilitated-routines' ) . '</p></div>';
 			self::one( $operation, 'cancel', __( 'Close', 'facilitated-routines' ), $job['id'] );
+			echo '</div>';
+			self::left_out( $job );
 			return;
 		}
 		$pages = (int) ceil( $total / self::PER_PAGE );
 		$page  = min( $page, $pages );
 		/* translators: %s: hour. */
 		$about = sprintf( __( 'Nothing was changed yet. Check the list, choose, and confirm until %s.', 'facilitated-routines' ), wp_date( get_option( 'time_format' ), (int) $job['state']['expires'] ) );
-		echo '<p>' . esc_html( $about . ' ' . __( 'What is uncertain is never selected for you.', 'facilitated-routines' ) ) . '</p>';
+		echo '<p>' . esc_html( $about . ' ' . __( 'What is uncertain is never selected for you.', 'facilitated-routines' ) ) . '</p></div>';
+		self::one( $operation, 'cancel', __( 'Discard this list', 'facilitated-routines' ), $job['id'] );
+		echo '</div>';
+		self::left_out( $job );
 		if ( ! empty( $job['state']['truncated'] ) ) {
 			/* translators: %d: number of items. */
 			Ui::notice( 'warning', sprintf( __( 'There are more: one simulation has at most %d items.', 'facilitated-routines' ), Plan::MAX_ITEMS ) );
@@ -386,10 +527,59 @@ class PlanForm {
 		}
 		self::items( $operation, $items, $pages > 1 ? array() : $selected, $page );
 		self::pager( $operation, $job['id'], $page, $pages );
+		$safe  = self::all_back( $operation, $items );
 		$field = 'faciro-count-' . $operation;
-		echo '<div class="fr-confirm"><p class="fr-chosen" role="status" hidden></p><p><label for="' . esc_attr( $field ) . '">' . esc_html__( 'Type the number of selected items to confirm', 'facilitated-routines' ) . '</label> <input type="number" id="' . esc_attr( $field ) . '" name="count" min="1" max="' . (int) $total . '" required autocomplete="off" class="small-text"></p>';
-		echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Confirm', 'facilitated-routines' ) . '</button></p></div></form>';
-		self::one( $operation, 'cancel', __( 'Discard this list', 'facilitated-routines' ), $job['id'] );
+		echo '<div class="fr-confirm"><div class="fr-confirm-text"><p class="fr-chosen" role="status" hidden></p><label for="' . esc_attr( $field ) . '">' . esc_html__( 'Type the number of selected items to confirm', 'facilitated-routines' ) . '</label></div>';
+		echo '<div class="fr-confirm-do"><input type="number" id="' . esc_attr( $field ) . '" name="count" min="1" max="' . (int) $total . '" required autocomplete="off" inputmode="numeric" class="small-text">';
+		echo '<button type="submit" class="button button-primary' . ( $safe ? '' : ' fr-danger' ) . '">' . Ui::icon( $safe ? 'check' : 'alert' ) . '<span>' . esc_html__( 'Confirm', 'facilitated-routines' ) . '</span></button></div></div></form>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed lines.
+	}
+
+	/**
+	 * Says what the history had no room to keep.
+	 *
+	 * @param array<string, mixed> $job Plan.
+	 * @return void
+	 */
+	private static function left_out( array $job ) {
+		if ( ! empty( $job['state']['left_out'] ) ) {
+			/* translators: %d: number of items. */
+			Ui::notice( 'warning', sprintf( __( 'Left out, because the history has no room to keep them: %d.', 'facilitated-routines' ), (int) $job['state']['left_out'] ) );
+		}
+	}
+
+	/**
+	 * Label of how sure the reason of an item is, and of what has no way back.
+	 *
+	 * @param string               $operation Operation.
+	 * @param array<string, mixed> $item      Item.
+	 * @return string HTML.
+	 */
+	private static function tags( $operation, array $item ) {
+		$sure = Operation::UNCERTAIN !== $item['certainty'];
+		$html = Ui::tag( Labels::certainty( $item['certainty'] ), $sure ? 'ok' : 'undo', $sure ? 'check' : 'alert' );
+		return self::has_back( $operation, array( $item ) ) ? $html : $html . ' ' . Ui::tag( __( 'No undo', 'facilitated-routines' ), 'bad', 'alert' );
+	}
+
+	/**
+	 * Small picture of an image of the library.
+	 *
+	 * @param array<string, mixed> $item Item.
+	 * @return string HTML.
+	 */
+	private static function picture( array $item ) {
+		if ( 'attachment' !== $item['type'] || ! wp_attachment_is_image( (int) $item['id'] ) ) {
+			return '';
+		}
+		return wp_get_attachment_image(
+			(int) $item['id'],
+			array( 56, 56 ),
+			false,
+			array(
+				'alt'     => '',
+				'class'   => 'fr-thumb',
+				'loading' => 'lazy',
+			)
+		);
 	}
 
 	/**
@@ -406,11 +596,11 @@ class PlanForm {
 		foreach ( array_slice( $items, ( $page - 1 ) * self::PER_PAGE, self::PER_PAGE, true ) as $index => $item ) {
 			$label = 'setting' === $item['type'] ? Labels::setting( $item['key'] ) : ( '' === $item['label'] ? '#' . $item['id'] : $item['label'] );
 			$group = self::group( $item );
-			echo '<tr><td data-colname="' . esc_attr__( 'Select', 'facilitated-routines' ) . '"><input type="checkbox" name="items[]" value="' . (int) $index . '" aria-label="' . esc_attr( $label ) . '" data-fr-of="' . esc_attr( $group ) . '" ' . checked( in_array( $index, $selected, true ), true, false ) . '></td>';
-			echo '<th scope="row" data-colname="' . esc_attr__( 'Item', 'facilitated-routines' ) . '">' . esc_html( $label ) . '</th>';
+			echo '<tr><td class="fr-tick" data-colname="' . esc_attr__( 'Select', 'facilitated-routines' ) . '"><label><input type="checkbox" name="items[]" value="' . (int) $index . '" aria-label="' . esc_attr( $label ) . '" data-fr-of="' . esc_attr( $group ) . '" ' . checked( in_array( $index, $selected, true ), true, false ) . '></label></td>';
+			echo '<th scope="row" data-colname="' . esc_attr__( 'Item', 'facilitated-routines' ) . '"><div class="fr-item">' . self::picture( $item ) . '<span>' . esc_html( $label ) . '</span></div></th>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by WordPress.
 			if ( 'root_file' === $operation ) {
-				$diff = wp_text_diff( wp_check_invalid_utf8( $item['before'], true ), wp_check_invalid_utf8( $item['after'], true ) );
-				echo '<td colspan="2" data-colname="' . esc_attr__( 'Difference', 'facilitated-routines' ) . '"><div class="fr-scroll" tabindex="0" role="region" aria-label="' . esc_attr__( 'Difference', 'facilitated-routines' ) . '">' . ( '' === (string) $diff ? esc_html__( 'Only line breaks or bytes that are not text are different.', 'facilitated-routines' ) : wp_kses_post( $diff ) ) . '</div></td>';
+				$diff = Diff::html( (string) $item['before'], (string) $item['after'] );
+				echo '<td colspan="2" data-colname="' . esc_attr__( 'Difference', 'facilitated-routines' ) . '"><div class="fr-scroll" tabindex="0" role="region" aria-label="' . esc_attr__( 'Difference', 'facilitated-routines' ) . '">' . ( '' === (string) $diff ? esc_html__( 'Only line breaks or bytes that are not text are different.', 'facilitated-routines' ) : $diff ) . '</div></td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in html().
 			} else {
 				foreach ( array(
 					'before' => __( 'Before', 'facilitated-routines' ),
@@ -420,7 +610,7 @@ class PlanForm {
 					echo '<td' . ( Ui::is_long( $value ) ? ' class="fr-long"' : '' ) . ' data-colname="' . esc_attr( $title ) . '">' . esc_html( $value ) . '</td>';
 				}
 			}
-			echo '<td class="fr-long" data-colname="' . esc_attr__( 'Reason', 'facilitated-routines' ) . '"><strong>' . esc_html( Labels::certainty( $item['certainty'] ) ) . '.</strong> ' . esc_html( $item['reason'] ) . '</td></tr>';
+			echo '<td class="fr-long" data-colname="' . esc_attr__( 'Reason', 'facilitated-routines' ) . '">' . self::tags( $operation, $item ) . '<span class="fr-reason">' . esc_html( $item['reason'] ) . '</span></td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in tags().
 		}
 		Ui::table_close();
 	}
@@ -477,11 +667,13 @@ class PlanForm {
 	 * @param string $action    Step.
 	 * @param string $button    Text.
 	 * @param int    $plan      Plan.
+	 * @param string $look      Class of the button.
+	 * @param string $icon      Icon.
 	 * @return void
 	 */
-	private static function one( $operation, $action, $button, $plan ) {
+	private static function one( $operation, $action, $button, $plan, $look = '', $icon = '' ) {
 		self::form( $operation, $action, $plan );
-		echo '<p><button type="submit" class="button">' . esc_html( $button ) . '</button></p></form>';
+		echo '<p><button type="submit" class="' . esc_attr( trim( 'button ' . $look ) ) . '">' . Ui::icon( $icon ) . esc_html( $button ) . '</button></p></form>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed lines.
 	}
 
 	/**

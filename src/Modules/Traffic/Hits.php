@@ -217,6 +217,31 @@ class Hits {
 	}
 
 	/**
+	 * Sum of each day of a kind, the oldest first, with zero in the days without records.
+	 *
+	 * @param string $kind Kind.
+	 * @param int    $days Days, counting today.
+	 * @return array<string, int>
+	 */
+	public static function by_day( $kind, $days ) {
+		global $wpdb;
+		$sums = array();
+		for ( $left = max( 1, (int) $days ) - 1; $left >= 0; $left-- ) {
+			$sums[ self::ago( $left ) ] = 0;
+		}
+		$quiet = $wpdb->suppress_errors();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Table of the plugin.
+		$rows = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT day, SUM(hits) AS total FROM %i WHERE kind = %s AND day >= %s GROUP BY day', self::table(), $kind, (string) array_key_first( $sums ) ) );
+		$wpdb->suppress_errors( $quiet );
+		foreach ( $rows as $row ) {
+			if ( isset( $sums[ $row->day ] ) ) {
+				$sums[ $row->day ] = (int) $row->total;
+			}
+		}
+		return $sums;
+	}
+
+	/**
 	 * Addresses of a kind, the most requested first.
 	 *
 	 * @param string $kind     Kind.

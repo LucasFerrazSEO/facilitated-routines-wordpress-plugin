@@ -154,7 +154,7 @@ class Journal {
 	/**
 	 * Entries, newest first, without the previous value.
 	 *
-	 * @param array{batch?: string, operation?: string, status?: string, plan_id?: int, page?: int, per_page?: int} $args Filters.
+	 * @param array{batch?: string, operation?: string, status?: string, undoable?: bool, plan_id?: int, page?: int, per_page?: int} $args Filters.
 	 * @return array{total: int, items: array<int, array<string, mixed>>}
 	 */
 	public static function entries( array $args = array() ) {
@@ -170,6 +170,9 @@ class Journal {
 		if ( ! empty( $args['plan_id'] ) ) {
 			$where .= $wpdb->prepare( ' AND plan_id = %d', $args['plan_id'] );
 		}
+		if ( ! empty( $args['undoable'] ) ) {
+			$where .= self::can_be_undone();
+		}
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- $where is prepared above.
 		$total = (int) $wpdb->get_var( "SELECT COUNT(*) $where" );
 		$items = (array) $wpdb->get_results( "SELECT id, batch, plan_id, operation, object_type, object_id, object_key, label, user_id, status, revision_id, quarantine_id, created_at, expires_at, undone_at, undone_by $where ORDER BY id DESC " . $wpdb->prepare( 'LIMIT %d OFFSET %d', $per_page, $offset ), ARRAY_A );
@@ -178,6 +181,66 @@ class Journal {
 			'total' => $total,
 			'items' => $items,
 		);
+	}
+
+	/**
+	 * Whether there is nothing in the history, without counting it.
+	 *
+	 * @return bool
+	 */
+	public static function is_empty() {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Table of the plugin.
+		return null === $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i LIMIT 1', Tables::name( 'journal' ) ) );
+	}
+
+	/**
+	 * Date of the newest entry of each operation, in UTC.
+	 *
+	 * @return array<int|string, string>
+	 */
+	public static function last_dates() {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Table of the plugin.
+		return array_map( 'strval', array_column( (array) $wpdb->get_results( $wpdb->prepare( 'SELECT operation, MAX(created_at) AS newest FROM %i GROUP BY operation', Tables::name( 'journal' ) ), ARRAY_A ), 'newest', 'operation' ) );
+	}
+
+	/**
+	 * Condition of what undo() accepts: done, inside the term, and of an operation that exists.
+	 *
+	 * @return string Prepared.
+	 */
+	private static function can_be_undone() {
+		global $wpdb;
+		$names = array_merge( array( '' ), array_map( 'strval', array_keys( Registry::all() ) ) );
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQLPlaceholders -- One mark for each name.
+		return (string) $wpdb->prepare( " AND status = 'done' AND expires_at > %s AND operation IN ( " . implode( ', ', array_fill( 0, count( $names ), '%s' ) ) . ' )', array_merge( array( gmdate( 'Y-m-d H:i:s' ) ), $names ) );
+	}
+
+	/**
+	 * How many entries can be undone, and in how many days the time of the first one ends.
+	 *
+	 * @return array{total: int, days: int}
+	 */
+	public static function with_undo() {
+		global $wpdb;
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.NotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- Prepared in can_be_undone().
+		$row = (array) $wpdb->get_row( $wpdb->prepare( 'SELECT COUNT(*) AS total, MIN(expires_at) AS soonest FROM %i WHERE 1 = 1', Tables::name( 'journal' ) ) . self::can_be_undone(), ARRAY_A );
+		// phpcs:enable
+		return array(
+			'total' => isset( $row['total'] ) ? (int) $row['total'] : 0,
+			'days'  => empty( $row['soonest'] ) ? 0 : self::days_left( (string) $row['soonest'] ),
+		);
+	}
+
+	/**
+	 * Days until a date in UTC, counting the one that began.
+	 *
+	 * @param string $date Date.
+	 * @return int
+	 */
+	public static function days_left( $date ) {
+		return max( 0, (int) ceil( ( (int) strtotime( $date . ' UTC' ) - time() ) / DAY_IN_SECONDS ) );
 	}
 
 	/**

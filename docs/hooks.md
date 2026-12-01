@@ -1,6 +1,6 @@
 # Hooks
 
-Actions and filters of version 2.7.0 that may be used by other plugins and by themes. A hook that is not here is internal and may change.
+Actions and filters of version 2.8.0 that may be used by other plugins and by themes. A hook that is not here is internal and may change.
 
 | Hook | Type | Receives | Rule |
 |---|---|---|---|

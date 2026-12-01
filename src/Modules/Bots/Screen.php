@@ -7,6 +7,7 @@
 
 namespace FacilitatedRoutines\Modules\Bots;
 
+use FacilitatedRoutines\Admin\Charts;
 use FacilitatedRoutines\Admin\Labels;
 use FacilitatedRoutines\Admin\Ui;
 use FacilitatedRoutines\Modules\Traffic\Converter;
@@ -35,14 +36,16 @@ class Screen {
 	 * @return void
 	 */
 	public function render() {
-		self::settings();
-		self::cache();
 		$rows = self::rows();
 		if ( self::$failed ) {
 			echo '<div class="notice notice-error inline"><p>' . esc_html__( 'The table of this log could not be read or updated. Deactivate and activate the plugin; if it continues, ask the hosting whether the database user can alter tables.', 'facilitated-routines' ) . '</p></div>';
 		}
+		self::cache();
 		self::bots( $rows );
+		echo '<div class="fr-grid">';
 		self::people( $rows );
+		self::settings();
+		echo '</div>';
 		self::old( $rows );
 	}
 
@@ -52,12 +55,12 @@ class Screen {
 	 * @return void
 	 */
 	private static function settings() {
-		echo '<h2>' . esc_html__( 'Log', 'facilitated-routines' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Counts pages opened by AI agents and by people that arrive from AI sites. Stores the page, the agent or site and how many times per day: no IP address, no query string and no user agent text. Records are deleted after 90 days. Above the limits of pages, the count goes on without the page.', 'facilitated-routines' ) . '</p>';
+		Ui::card( 'faciro-ia-log', __( 'Log', 'facilitated-routines' ), __( 'Counts pages opened by AI agents and by people that arrive from AI sites. Stores the page, the agent or site and how many times per day: no IP address, no query string and no user agent text. Records are deleted after 90 days. Above the limits of pages, the count goes on without the page.', 'facilitated-routines' ) );
 		echo '<form method="post" class="fr-form" action="' . esc_url( admin_url( 'options.php' ) ) . '">';
 		settings_fields( 'faciro_settings_ia_track' );
 		Ui::toggle( Recorder::OPTION, 1 === (int) get_option( Recorder::OPTION, 0 ), Labels::setting( 'ia_track_enabled' ) );
 		echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Save', 'facilitated-routines' ) . '</button></p></form>';
+		Ui::card_end();
 	}
 
 	/**
@@ -134,8 +137,8 @@ class Screen {
 				$bots[ $agent ][ $row->verified ] += (int) $row->total;
 			}
 		}
-		echo '<section id="faciro-bots"><h2>' . esc_html__( 'AI agents', 'facilitated-routines' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Any program can use the name of an agent. Confirmed means that the request came from an address published by the operator. Out of the list can be an imitation or an address newer than the list packaged with this version. Not visible means that a proxy or CDN hides the address of the visitor.', 'facilitated-routines' ) . '</p>';
+		Ui::card( 'faciro-bots', __( 'AI agents', 'facilitated-routines' ) );
+		echo '<p class="fr-about">' . esc_html__( 'Any program can use the name of an agent. Confirmed means that the request came from an address published by the operator. Out of the list can be an imitation or an address newer than the list packaged with this version. Not visible means that a proxy or CDN hides the address of the visitor.', 'facilitated-routines' ) . '</p>';
 		if ( ! $bots ) {
 			echo '<p>' . esc_html__( 'No agent recorded yet.', 'facilitated-routines' ) . '</p>';
 		} else {
@@ -145,7 +148,7 @@ class Screen {
 			}
 			Ui::table( __( 'AI agents', 'facilitated-routines' ), array( __( 'Agent', 'facilitated-routines' ), __( 'Operator', 'facilitated-routines' ), __( 'Confirmed', 'facilitated-routines' ), __( 'Out of the list', 'facilitated-routines' ), __( 'Address not visible', 'facilitated-routines' ), __( 'No list to check', 'facilitated-routines' ), __( '30 days', 'facilitated-routines' ), __( 'Total', 'facilitated-routines' ), __( 'Last', 'facilitated-routines' ) ), $cells );
 		}
-		echo '<details><summary>' . esc_html__( 'Agents recognized and source of each list of addresses', 'facilitated-routines' ) . '</summary><ul>';
+		echo '<details class="fr-more"><summary>' . esc_html__( 'Agents recognized and source of each list of addresses', 'facilitated-routines' ) . '</summary><ul>';
 		foreach ( $known as $agent => $bot ) {
 			echo '<li>' . esc_html( $agent ) . ': ';
 			$list = is_string( $bot['ranges'] ) ? Detector::packaged( $bot['ranges'] ) : array( 'source' => '' );
@@ -168,8 +171,8 @@ class Screen {
 	 * @return void
 	 */
 	private static function people( array $rows ) {
-		echo '<section id="faciro-people"><h2>' . esc_html__( 'People sent by AI sites', 'facilitated-routines' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Counted by the exact address of the referring site, or by utm_source when there is no referrer. Browsers and applications that send neither are not counted, and a referrer can be forged.', 'facilitated-routines' ) . '</p>';
+		Ui::card( 'faciro-people', __( 'People sent by AI sites', 'facilitated-routines' ) );
+		echo '<p class="fr-about">' . esc_html__( 'Counted by the exact address of the referring site, or by utm_source when there is no referrer. Browsers and applications that send neither are not counted, and a referrer can be forged.', 'facilitated-routines' ) . '</p>';
 		$people = array_filter(
 			$rows,
 			static function ( $row ) {
@@ -181,8 +184,9 @@ class Screen {
 			return;
 		}
 		$cells = array();
+		$top   = max( array_map( 'intval', wp_list_pluck( $people, 'month' ) ) );
 		foreach ( $people as $row ) {
-			$cells[] = array( Signatures::label( (string) $row->ai_platform ), number_format_i18n( $row->today ), number_format_i18n( $row->week ), number_format_i18n( $row->month ), number_format_i18n( $row->total ), Ui::day( (string) $row->last ) );
+			$cells[] = array( array( 'html' => esc_html( Signatures::label( (string) $row->ai_platform ) ) . Charts::meter( (int) $row->month, $top ) ), number_format_i18n( $row->today ), number_format_i18n( $row->week ), number_format_i18n( $row->month ), number_format_i18n( $row->total ), Ui::day( (string) $row->last ) );
 		}
 		Ui::table( __( 'People sent by AI sites', 'facilitated-routines' ), array( __( 'Site', 'facilitated-routines' ), __( 'Today', 'facilitated-routines' ), __( '7 days', 'facilitated-routines' ), __( '30 days', 'facilitated-routines' ), __( 'Total', 'facilitated-routines' ), __( 'Last', 'facilitated-routines' ) ), $cells );
 		echo '</section>';
@@ -202,7 +206,7 @@ class Screen {
 			}
 		}
 		if ( $total ) {
-			echo '<section id="faciro-old"><h2>' . esc_html__( 'Records of previous versions', 'facilitated-routines' ) . '</h2><p>' . esc_html(
+			echo '<section id="faciro-old" class="fr-section"><h2>' . esc_html__( 'Records of previous versions', 'facilitated-routines' ) . '</h2><p>' . esc_html(
 				sprintf(
 					/* translators: %s: number of records. */
 					__( 'Records made up to version 2.6.48: %s. They mixed agents and people and are not in the reports. Each one is deleted 90 days after being recorded.', 'facilitated-routines' ),
