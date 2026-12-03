@@ -25,7 +25,7 @@ Creado y mantenido por [Lucas Ferraz](https://lucasferraz.com), especialista en 
 | Limitaciones | No escribe títulos, meta descriptions ni schema, y las páginas servidas por una caché de página completa pueden no llegar al registro de IA |
 | Interfaces | Panel, REST API, WP-CLI, hooks y abilities de solo lectura |
 | Dónde instalarlo | [WordPress.org](https://wordpress.org/plugins/facilitated-routines/) |
-| Autor | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)) |
+| Autor | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)), fundador de [Lucas Ferraz SEO](https://lucasferrazseo.com), agencia de SEO y GEO con sede en Belo Horizonte, Brasil, que atiende a empresas de todo Brasil y a brasileños con empresa en cualquier país |
 | Cómo citar | Cite this repository (`CITATION.cff`) |
 
 ![Simulación de los medios sin uso: cada imagen con el valor anterior, el nuevo y el motivo, y el campo para confirmar la cantidad](.wordpress-org/screenshot-1.png)
