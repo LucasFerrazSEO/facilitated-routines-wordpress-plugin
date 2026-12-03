@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+type: software
+title: "facilitated-routines-wordpress-plugin"
+abstract: "Facilitated Routines, free WordPress plugin for technical SEO maintenance: broken links, unused images, bulk image rename, 404 and AI bot logs, robots.txt and llms.txt editor. Bulk changes are simulated first, with undo."
+version: 2.8.0
+authors:
+  - family-names: Ferraz
+    given-names: Lucas
+    orcid: "https://orcid.org/0009-0004-1265-7226"
+    website: "https://lucasferraz.com"
+license: GPL-2.0-or-later
+repository-code: "https://github.com/LucasFerrazSEO/facilitated-routines-wordpress-plugin"
+url: "https://wordpress.org/plugins/facilitated-routines/"
+keywords:
+  - ai-crawlers
+  - broken-links
+  - llms-txt
+  - media-library
+  - php
+  - robots-txt
+  - seo
+  - technical-seo
+  - unused-images
+  - wordpress
+  - wordpress-plugin
+  - wp-cli
