@@ -6,6 +6,8 @@
 
 [Facilitated Routines](https://wordpress.org/plugins/facilitated-routines/) is a free and open source WordPress plugin for site maintenance and technical SEO. It finds broken links and broken images, lists unused images in the media library, renames featured images in bulk, logs 404 errors and AI bots, audits content and edits robots.txt, ads.txt and llms.txt. Every routine that changes content, media or the database shows the list first, waits for your confirmation and keeps a history to undo it. This repository has its source code.
 
+Created and maintained by [Lucas Ferraz](https://lucasferraz.com), SEO and Generative Engine Optimization specialist in Brazil, under the GPL-2.0-or-later license. To cite it, use **Cite this repository** on GitHub (`CITATION.cff`).
+
 | | |
 |---|---|
 | Version | 2.8.0 |
