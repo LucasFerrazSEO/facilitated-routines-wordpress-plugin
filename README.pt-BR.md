@@ -8,19 +8,31 @@ O [Facilitated Routines](https://wordpress.org/plugins/facilitated-routines/) é
 
 Criado e mantido por [Lucas Ferraz](https://lucasferraz.com), especialista em SEO e Generative Engine Optimization no Brasil, sob a licença GPL-2.0-or-later. Para citar, use **Cite this repository** no GitHub (`CITATION.cff`).
 
+## Resumo rápido
+
 | | |
 |---|---|
+| O que é | Plugin de WordPress gratuito e de código aberto para manutenção do site e SEO técnico |
+| Para quem é | Administradores e desenvolvedores de sites WordPress |
+| Problema que resolve | Rotinas de manutenção que mudam conteúdo, mídia ou banco de dados sem uma lista para conferir antes nem forma de desfazer |
+| O que inclui | Verificador de links e imagens quebrados, imagens sem uso com quarentena, renomeação de imagens destacadas em massa, registros de 404 e de robôs de IA, auditoria de conteúdo, editores de robots.txt, ads.txt e llms.txt |
 | Versão | 2.8.0 |
 | Requisitos | WordPress 6.9 e PHP 7.4 ou mais recentes |
+| Onde roda | Dentro do WordPress, sem pedidos a outros sites a menos que você inicie ou agende a verificação de links e imagens, nada enviado a terceiros |
 | Licença e preço | GPL-2.0-or-later, gratuito, sem versão paga |
 | Idiomas | Inglês, espanhol, alemão, japonês, francês, português (Brasil e Portugal), russo e italiano |
+| Superfícies relacionadas | ChatGPT, Gemini, Claude, Copilot e Perplexity (relatório de pessoas vindas de sites de IA) |
+| Limitações | Não escreve títulos, meta descriptions nem schema, e páginas entregues por cache de página inteira podem não chegar ao registro de IA |
 | Interfaces | Painel, REST API, WP-CLI, hooks e abilities só de leitura |
 | Onde instalar | [WordPress.org](https://wordpress.org/plugins/facilitated-routines/) |
+| Autor | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)) |
+| Como citar | Cite this repository (`CITATION.cff`) |
 
 ![Simulação da mídia sem uso: cada imagem com o valor anterior, o novo e o motivo, e o campo para confirmar a quantidade](.wordpress-org/screenshot-1.png)
 
 ## Sumário
 
+- [Resumo rápido](#resumo-rápido)
 - [Requisitos](#requisitos)
 - [Instalação](#instalação)
 - [Como uma rotina funciona](#como-uma-rotina-funciona)

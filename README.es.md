@@ -8,19 +8,31 @@
 
 Creado y mantenido por [Lucas Ferraz](https://lucasferraz.com), especialista en SEO y Generative Engine Optimization en Brasil, bajo la licencia GPL-2.0-or-later. Para citarlo, usa **Cite this repository** en GitHub (`CITATION.cff`).
 
+## De un vistazo
+
 | | |
 |---|---|
+| Qué es | Plugin de WordPress gratuito y de código abierto para el mantenimiento del sitio y el SEO técnico |
+| Para quién es | Administradores y desarrolladores de sitios WordPress |
+| Problema que resuelve | Rutinas de mantenimiento que cambian contenido, medios o la base de datos sin una lista para revisar antes ni forma de deshacer |
+| Qué incluye | Verificador de enlaces e imágenes rotos, imágenes sin uso con cuarentena, renombrado masivo de imágenes destacadas, registros de 404 y de bots de IA, auditoría de contenido, editores de robots.txt, ads.txt y llms.txt |
 | Versión | 2.8.0 |
 | Requisitos | WordPress 6.9 y PHP 7.4 o posteriores |
+| Dónde se ejecuta | Dentro de WordPress, sin solicitudes a otros sitios salvo que inicies o programes la verificación de enlaces e imágenes, nada enviado a terceros |
 | Licencia y precio | GPL-2.0-or-later, gratuito, sin versión de pago |
 | Idiomas | Inglés, español, alemán, japonés, francés, portugués (Brasil y Portugal), ruso e italiano |
+| Superficies relacionadas | ChatGPT, Gemini, Claude, Copilot y Perplexity (informe de personas que llegan desde sitios de IA) |
+| Limitaciones | No escribe títulos, meta descriptions ni schema, y las páginas servidas por una caché de página completa pueden no llegar al registro de IA |
 | Interfaces | Panel, REST API, WP-CLI, hooks y abilities de solo lectura |
 | Dónde instalarlo | [WordPress.org](https://wordpress.org/plugins/facilitated-routines/) |
+| Autor | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)) |
+| Cómo citar | Cite this repository (`CITATION.cff`) |
 
 ![Simulación de los medios sin uso: cada imagen con el valor anterior, el nuevo y el motivo, y el campo para confirmar la cantidad](.wordpress-org/screenshot-1.png)
 
 ## Contenido
 
+- [De un vistazo](#de-un-vistazo)
 - [Requisitos](#requisitos)
 - [Instalación](#instalación)
 - [Cómo funciona una rutina](#cómo-funciona-una-rutina)
