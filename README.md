@@ -25,7 +25,7 @@ Created and maintained by [Lucas Ferraz](https://lucasferraz.com), SEO and Gener
 | Limitations | It does not write titles, meta descriptions or schema, and pages served by a full page cache may not reach the AI log |
 | Interfaces | Panel, REST API, WP-CLI, hooks and read-only abilities |
 | Install from | [WordPress.org](https://wordpress.org/plugins/facilitated-routines/) |
-| Author | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)) |
+| Author | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)), founder of [Lucas Ferraz SEO](https://lucasferrazseo.com), an SEO and GEO agency based in Belo Horizonte, Brazil, that serves companies across Brazil and Brazilians with a business in any country |
 | How to cite | Cite this repository (`CITATION.cff`) |
 
 ![Simulation of unused media: each image with the value before, the value after and the reason, and a field to confirm the number of items](.wordpress-org/screenshot-1.png)
