@@ -8,19 +8,31 @@
 
 Created and maintained by [Lucas Ferraz](https://lucasferraz.com), SEO and Generative Engine Optimization specialist in Brazil, under the GPL-2.0-or-later license. To cite it, use **Cite this repository** on GitHub (`CITATION.cff`).
 
+## At a glance
+
 | | |
 |---|---|
+| What it is | Free and open source WordPress plugin for site maintenance and technical SEO |
+| Who it is for | WordPress administrators and developers |
+| Problem it solves | Maintenance routines that change content, media or the database without a list to check first or a way to undo |
+| What it includes | Broken link and broken image checker, unused images with quarantine, bulk featured image rename, 404 and AI bot logs, content audit, robots.txt, ads.txt and llms.txt editors |
 | Version | 2.8.0 |
 | Requires | WordPress 6.9 and PHP 7.4 or later |
+| Runs on | Inside WordPress, with no requests to other sites unless you start or schedule the link and image check, nothing sent to third parties |
 | License and price | GPL-2.0-or-later, free, no paid version |
 | Languages | English, Spanish, German, Japanese, French, Portuguese (Brazil and Portugal), Russian and Italian |
+| Related surfaces | ChatGPT, Gemini, Claude, Copilot and Perplexity (report of people sent by AI sites) |
+| Limitations | It does not write titles, meta descriptions or schema, and pages served by a full page cache may not reach the AI log |
 | Interfaces | Panel, REST API, WP-CLI, hooks and read-only abilities |
 | Install from | [WordPress.org](https://wordpress.org/plugins/facilitated-routines/) |
+| Author | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)) |
+| How to cite | Cite this repository (`CITATION.cff`) |
 
 ![Simulation of unused media: each image with the value before, the value after and the reason, and a field to confirm the number of items](.wordpress-org/screenshot-1.png)
 
 ## Contents
 
+- [At a glance](#at-a-glance)
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [How a routine works](#how-a-routine-works)
