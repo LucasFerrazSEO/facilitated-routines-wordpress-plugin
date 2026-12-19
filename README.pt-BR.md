@@ -6,7 +6,7 @@
 
 O [Facilitated Routines](https://wordpress.org/plugins/facilitated-routines/) é um plugin de WordPress gratuito e de código aberto para manutenção do site e SEO técnico. Ele encontra links e imagens quebrados, lista imagens sem uso na biblioteca de mídia, renomeia imagens destacadas em massa, registra erros 404 e robôs de IA, audita o conteúdo e edita robots.txt, ads.txt e llms.txt. Toda rotina que muda conteúdo, mídia ou banco de dados mostra a lista antes, espera a sua confirmação e guarda o histórico para desfazer. Este repositório traz o código-fonte.
 
-Criado e mantido por [Lucas Ferraz](https://lucasferraz.com), especialista em SEO e Generative Engine Optimization no Brasil, sob a licença GPL-2.0-or-later. Para citar, use **Cite this repository** no GitHub (`CITATION.cff`).
+Criado e mantido por Lucas Ferraz, especialista em SEO e Generative Engine Optimization no Brasil, sob a licença GPL-2.0-or-later. Para citar, use **Cite this repository** no GitHub (`CITATION.cff`).
 
 ## Resumo rápido
 
@@ -25,7 +25,7 @@ Criado e mantido por [Lucas Ferraz](https://lucasferraz.com), especialista em SE
 | Limitações | Não escreve títulos, meta descriptions nem schema, e páginas entregues por cache de página inteira podem não chegar ao registro de IA |
 | Interfaces | Painel, REST API, WP-CLI, hooks e abilities só de leitura |
 | Onde instalar | [WordPress.org](https://wordpress.org/plugins/facilitated-routines/) |
-| Autor | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)), fundador da [Lucas Ferraz SEO](https://lucasferrazseo.com), agência de SEO e GEO de Belo Horizonte que atende empresas de todo o Brasil e brasileiros com empresa em qualquer país |
+| Autor | Lucas Ferraz |
 | Como citar | Cite this repository (`CITATION.cff`) |
 
 ![Simulação da mídia sem uso: cada imagem com o valor anterior, o novo e o motivo, e o campo para confirmar a quantidade](.wordpress-org/screenshot-1.png)
@@ -213,10 +213,9 @@ Não abra uma issue pública para relatar vulnerabilidade. Escreva em particular
 
 ## Saiba mais
 
-Estas páginas explicam o assunto com mais profundidade.
+Esta página explica o assunto com mais profundidade.
 
 - [O que inclui a manutenção de site e quanto custa](https://lucasferrazseo.com/blog/sites-para-empresas/manutencao-de-site/) (artigo do blog da Lucas Ferraz SEO): o que a manutenção de site inclui e quem responde por manter o site funcionando.
-- [Plugin de SEO no WordPress basta para aparecer?](https://lucasferrazseo.com/blog/sites-para-empresas/seo-wordpress/) (artigo do blog da Lucas Ferraz SEO): o que o plugin de SEO preenche no WordPress e o que ele não decide.
 
 ## Repositórios relacionados
 

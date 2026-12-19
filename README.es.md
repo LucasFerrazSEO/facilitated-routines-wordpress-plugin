@@ -6,7 +6,7 @@
 
 [Facilitated Routines](https://wordpress.org/plugins/facilitated-routines/) es un plugin de WordPress gratuito y de código abierto para el mantenimiento del sitio y el SEO técnico. Encuentra enlaces e imágenes rotos, lista las imágenes sin uso de la biblioteca de medios, renombra imágenes destacadas de forma masiva, registra errores 404 y bots de IA, audita el contenido y edita robots.txt, ads.txt y llms.txt. Toda rutina que cambia contenido, medios o la base de datos muestra antes la lista, espera tu confirmación y guarda el historial para deshacer. Este repositorio contiene el código fuente.
 
-Creado y mantenido por [Lucas Ferraz](https://lucasferraz.com), especialista en SEO y Generative Engine Optimization en Brasil, bajo la licencia GPL-2.0-or-later. Para citarlo, usa **Cite this repository** en GitHub (`CITATION.cff`).
+Creado y mantenido por Lucas Ferraz, especialista en SEO y Generative Engine Optimization en Brasil, bajo la licencia GPL-2.0-or-later. Para citarlo, usa **Cite this repository** en GitHub (`CITATION.cff`).
 
 ## De un vistazo
 
@@ -25,7 +25,7 @@ Creado y mantenido por [Lucas Ferraz](https://lucasferraz.com), especialista en 
 | Limitaciones | No escribe títulos, meta descriptions ni schema, y las páginas servidas por una caché de página completa pueden no llegar al registro de IA |
 | Interfaces | Panel, REST API, WP-CLI, hooks y abilities de solo lectura |
 | Dónde instalarlo | [WordPress.org](https://wordpress.org/plugins/facilitated-routines/) |
-| Autor | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)), fundador de [Lucas Ferraz SEO](https://lucasferrazseo.com), agencia de SEO y GEO con sede en Belo Horizonte, Brasil, que atiende a empresas de todo Brasil y a brasileños con empresa en cualquier país |
+| Autor | Lucas Ferraz |
 | Cómo citar | Cite this repository (`CITATION.cff`) |
 
 ![Simulación de los medios sin uso: cada imagen con el valor anterior, el nuevo y el motivo, y el campo para confirmar la cantidad](.wordpress-org/screenshot-1.png)
@@ -213,10 +213,9 @@ No abras una issue pública para informar de una vulnerabilidad. Escribe en priv
 
 ## Más información
 
-Estas páginas explican el tema con más detalle. Están escritas en portugués de Brasil.
+Esta página explica el tema con más detalle. Está escrita en portugués de Brasil.
 
 - [O que inclui a manutenção de site e quanto custa](https://lucasferrazseo.com/blog/sites-para-empresas/manutencao-de-site/) (artículo del blog de Lucas Ferraz SEO): qué incluye el mantenimiento de un sitio web y quién se encarga de mantenerlo funcionando.
-- [Plugin de SEO no WordPress basta para aparecer?](https://lucasferrazseo.com/blog/sites-para-empresas/seo-wordpress/) (artículo del blog de Lucas Ferraz SEO): qué completa un plugin de SEO en WordPress y qué no decide.
 
 ## Repositorios relacionados
 
