@@ -34,6 +34,24 @@ class Reader {
 	 * @return array{url: string, status: int, type: string|null, location: string, title: string|null, noindex: bool|null, canonical: string|null, cached: bool, error: string}
 	 */
 	public static function read( $url ) {
+		$read     = self::fetch( $url );
+		$row      = $read['row'];
+		$response = $read['response'];
+		if ( '' === $row['error'] && null !== $response && in_array( $row['type'], array( 'text/html', 'application/xhtml+xml' ), true ) ) {
+			$row = array_merge( $row, self::parse( (string) wp_remote_retrieve_body( $response ), self::headers( $response, 'x-robots-tag' ), self::headers( $response, 'link' ) ) );
+		}
+		return $row;
+	}
+
+	/**
+	 * Asks for an address of this site.
+	 *
+	 * @param string $url     Address.
+	 * @param string $method  GET or HEAD.
+	 * @param int    $seconds Limit of time.
+	 * @return array{row: array{url: string, status: int, type: string|null, location: string, title: string|null, noindex: bool|null, canonical: string|null, cached: bool, error: string}, response: array<string, mixed>|null}
+	 */
+	public static function fetch( $url, $method = 'GET', $seconds = self::SECONDS ) {
 		$row      = array(
 			'url'       => $url,
 			'status'    => 0,
@@ -49,15 +67,18 @@ class Reader {
 		$examined = $policy->examine( $url );
 		if ( '' !== $examined['reason'] ) {
 			$row['error'] = 'connection';
-			return $row;
+			return array(
+				'row'      => $row,
+				'response' => null,
+			);
 		}
 		$sent     = SafeHttp::send(
-			'GET',
+			$method,
 			$url,
 			$examined['pin'],
 			self::MAX_BYTES,
 			array(
-				'timeout'    => self::SECONDS,
+				'timeout'    => $seconds,
 				'user-agent' => 'FacilitatedRoutines/' . FACIRO_VERSION . '; ' . home_url(),
 				'headers'    => array(
 					'Accept'        => 'text/html,*/*;q=0.5',
@@ -70,7 +91,10 @@ class Reader {
 		if ( is_wp_error( $response ) ) {
 			$row['status'] = $sent['cut'];
 			$row['error']  = $sent['cut'] ? 'large' : ( preg_match( '/cURL error 28\b|timed out/i', $response->get_error_message() ) ? 'timeout' : 'connection' );
-			return $row;
+			return array(
+				'row'      => $row,
+				'response' => null,
+			);
 		}
 		$row['status']   = (int) wp_remote_retrieve_response_code( $response );
 		$row['location'] = self::text( self::header( $response, 'location' ), 500 );
@@ -78,13 +102,16 @@ class Reader {
 		if ( in_array( $row['status'], array( 401, 403, 429 ), true ) || $row['status'] >= 500 ) {
 			// A refusal or an error is not the page: only its status is compared, and it is said.
 			$row['error'] = 'refused';
-			return $row;
+			return array(
+				'row'      => $row,
+				'response' => $response,
+			);
 		}
 		$row['type'] = strtolower( trim( (string) preg_replace( '/;.*$/', '', self::header( $response, 'content-type' ) ) ) );
-		if ( in_array( $row['type'], array( 'text/html', 'application/xhtml+xml' ), true ) ) {
-			$row = array_merge( $row, self::parse( (string) wp_remote_retrieve_body( $response ), self::headers( $response, 'x-robots-tag' ), self::headers( $response, 'link' ) ) );
-		}
-		return $row;
+		return array(
+			'row'      => $row,
+			'response' => $response,
+		);
 	}
 
 	/**
@@ -213,7 +240,7 @@ class Reader {
 	 * @param string               $name     Header.
 	 * @return string[]
 	 */
-	private static function headers( array $response, $name ) {
+	public static function headers( array $response, $name ) {
 		return array_values( array_diff( array_map( 'strval', (array) wp_remote_retrieve_header( $response, $name ) ), array( '' ) ) );
 	}
 

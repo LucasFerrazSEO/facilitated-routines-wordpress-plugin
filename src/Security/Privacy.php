@@ -137,6 +137,24 @@ class Privacy {
 				);
 			}
 		}
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Table of the plugin.
+		foreach ( (array) $wpdb->get_results( $wpdb->prepare( 'SELECT id, code, ignored_at FROM %i WHERE ignored_by = %d ORDER BY id LIMIT 1000', Tables::name( 'findings' ), $user_id ), ARRAY_A ) as $row ) {
+			$data[] = array(
+				'group_id'    => 'facilitated-routines-findings',
+				'group_label' => __( 'Findings ignored in Facilitated Routines', 'facilitated-routines' ),
+				'item_id'     => 'faciro-finding-' . $row['id'],
+				'data'        => array(
+					array(
+						'name'  => __( 'Item', 'facilitated-routines' ),
+						'value' => $row['code'],
+					),
+					array(
+						'name'  => __( 'Done at (UTC)', 'facilitated-routines' ),
+						'value' => (string) $row['ignored_at'],
+					),
+				),
+			);
+		}
 		foreach ( RootFile::NAMES as $name ) {
 			$file = new RootFile( $name );
 			foreach ( $file->versions_of( $user_id ) as $version ) {
@@ -232,6 +250,7 @@ class Privacy {
 				array( 'journal', 'undone_by' ),
 				array( 'jobs', 'user_id' ),
 				array( 'quarantine', 'user_id' ),
+				array( 'findings', 'ignored_by' ),
 			) as $place ) {
 				$count += (int) $wpdb->query( $wpdb->prepare( 'UPDATE %i SET %i = 0 WHERE %i = %d', Tables::name( $place[0] ), $place[1], $place[1], $user_id ) );
 			}

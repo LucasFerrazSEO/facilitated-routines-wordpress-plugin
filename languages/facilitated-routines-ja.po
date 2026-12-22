@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Facilitated Routines - Safe Site Maintenance 2.8.0\n"
+"Project-Id-Version: Facilitated Routines - Safe Site Maintenance 2.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/facilitated-routines\n"
 "PO-Revision-Date: 2026-12-01T12:00:00+00:00\n"
 "Last-Translator: Lucas Ferraz SEO\n"
@@ -4491,3 +4491,453 @@ msgstr "完了しました。"
 #: assets/screens.js:188
 msgid "The connection failed. The task goes on in the queue; use the button to continue now."
 msgstr "接続に失敗しました。タスクはキューで続行されます。今すぐ続行するにはボタンを使ってください。"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:65
+#, php-format
+msgid "What search engines %1$sreally receive%2$s"
+msgstr "検索エンジンが%1$s実際に受け取る内容%2$s"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:65
+msgid "Reads the finished page, whatever plugin made it, and shows what blocks it, what contradicts itself and what deserves a look. Each finding has its proof and the official source."
+msgstr "どのプラグインが作ったページでも、完成したページを読み取り、妨げになっている点、矛盾している点、確認したほうがよい点を表示します。それぞれの指摘に根拠と公式の情報源が付きます。"
+
+#: src/Admin/Labels.php:191
+#: src/Admin/Menu.php:56
+msgid "Check of the pages"
+msgstr "ページの検査"
+
+#: src/Admin/Menu.php:56
+#: src/Admin/Menu.php:91
+msgid "Checks"
+msgstr "検査"
+
+#: src/Admin/Overview.php:97
+msgid "What keeps pages out of search engines and AI answers, with the proof."
+msgstr "ページが検索エンジンや AI の回答に出ない原因を、根拠とともに示します。"
+
+#: src/Cli/ChecksCommand.php:91
+msgid "Use run, list, page, ignore or reopen."
+msgstr "run、list、page、ignore、reopen のいずれかを使ってください。"
+
+#: src/Cli/ChecksCommand.php:104
+#: src/Modules/Checks/Run.php:37
+msgid "Use sample, changed or all."
+msgstr "sample、changed、all のいずれかを使ってください。"
+
+#. translators: %d: number of pages.
+#: src/Cli/ChecksCommand.php:136
+#, php-format
+msgid "%d page read."
+msgid_plural "%d pages read."
+msgstr[0] "%d ページを読み取りました。"
+
+#: src/Jobs/Scheduler.php:51
+msgid "Check of the pages that changed (opens pages of this site)"
+msgstr "変更されたページの検査 (このサイトのページを開きます)"
+
+#: src/Modules/Checks/Catalog.php:141
+msgid "Blocks"
+msgstr "妨げ"
+
+#: src/Modules/Checks/Catalog.php:142
+msgid "Contradiction"
+msgstr "矛盾"
+
+#: src/Modules/Checks/Catalog.php:143
+msgid "To review"
+msgstr "要確認"
+
+#: src/Modules/Checks/Catalog.php:154
+msgid "The page asks not to be indexed"
+msgstr "ページがインデックスされないよう指定しています"
+
+#: src/Modules/Checks/Catalog.php:155
+msgid "The archive asks not to be indexed"
+msgstr "アーカイブがインデックスされないよう指定しています"
+
+#: src/Modules/Checks/Catalog.php:156
+msgid "The whole site asks not to be indexed"
+msgstr "サイト全体がインデックスされないよう指定しています"
+
+#: src/Modules/Checks/Catalog.php:157
+msgid "robots.txt keeps search engines out of the page"
+msgstr "robots.txt が検索エンジンをページから締め出しています"
+
+#: src/Modules/Checks/Catalog.php:158
+msgid "noindex that search engines cannot read"
+msgstr "検索エンジンが読み取れない noindex"
+
+#: src/Modules/Checks/Catalog.php:159
+msgid "Page without canonical"
+msgstr "canonical のないページ"
+
+#: src/Modules/Checks/Catalog.php:160
+msgid "More than one canonical"
+msgstr "複数の canonical"
+
+#: src/Modules/Checks/Catalog.php:161
+msgid "Canonical to another site"
+msgstr "別のサイトを指す canonical"
+
+#: src/Modules/Checks/Catalog.php:162
+msgid "Canonical to an address that does not open directly"
+msgstr "直接開かないアドレスを指す canonical"
+
+#: src/Modules/Checks/Catalog.php:163
+msgid "Canonical to another page"
+msgstr "別のページを指す canonical"
+
+#: src/Modules/Checks/Catalog.php:164
+msgid "Directives that contradict each other"
+msgstr "互いに矛盾する指示"
+
+#: src/Modules/Checks/Catalog.php:165
+msgid "No text of the page may be shown"
+msgstr "ページの文章をまったく表示できません"
+
+#: src/Modules/Checks/Catalog.php:166
+msgid "Very short limit of text"
+msgstr "文章の上限が非常に短い"
+
+#: src/Modules/Checks/Catalog.php:167
+msgid "Text marked not to be shown"
+msgstr "表示しないよう指定された文章"
+
+#: src/Modules/Checks/Catalog.php:168
+msgid "Page without title"
+msgstr "タイトルのないページ"
+
+#: src/Modules/Checks/Catalog.php:169
+msgid "Same title in more than one page"
+msgstr "複数のページで同じタイトル"
+
+#: src/Modules/Checks/Catalog.php:170
+msgid "Title that may be cut"
+msgstr "途中で切れる可能性のあるタイトル"
+
+#: src/Modules/Checks/Catalog.php:171
+msgid "Page without description"
+msgstr "説明のないページ"
+
+#: src/Modules/Checks/Catalog.php:172
+msgid "Same description in more than one page"
+msgstr "複数のページで同じ説明"
+
+#: src/Modules/Checks/Catalog.php:173
+msgid "Description that may be cut"
+msgstr "途中で切れる可能性のある説明"
+
+#: src/Modules/Checks/Catalog.php:174
+msgid "No image for sharing"
+msgstr "共有用の画像がありません"
+
+#: src/Modules/Checks/Catalog.php:175
+msgid "Image for sharing that does not exist"
+msgstr "存在しない共有用の画像"
+
+#: src/Modules/Checks/Catalog.php:176
+msgid "Small image for sharing"
+msgstr "小さい共有用の画像"
+
+#: src/Modules/Checks/Catalog.php:177
+msgid "Page without H1"
+msgstr "H1 のないページ"
+
+#: src/Modules/Checks/Catalog.php:178
+msgid "More than one H1"
+msgstr "複数の H1"
+
+#: src/Modules/Checks/Catalog.php:179
+msgid "Heading that skips a level"
+msgstr "階層を飛ばした見出し"
+
+#: src/Modules/Checks/Catalog.php:180
+msgid "Empty heading"
+msgstr "空の見出し"
+
+#: src/Modules/Checks/Catalog.php:181
+msgid "Little text in the HTML served"
+msgstr "配信された HTML の文章が少ない"
+
+#: src/Modules/Checks/Catalog.php:182
+msgid "Images without width and height"
+msgstr "幅と高さのない画像"
+
+#: src/Modules/Checks/Catalog.php:183
+msgid "Page without language"
+msgstr "言語の指定がないページ"
+
+#: src/Modules/Checks/Catalog.php:194
+msgid "With noindex the page leaves the results of search engines. If that is what you want, ignore this finding."
+msgstr "noindex があると、ページは検索結果から外れます。意図したものであれば、この指摘を無視してください。"
+
+#: src/Modules/Checks/Catalog.php:195
+msgid "The option that discourages search engines is on in Settings > Reading. Turn it off when the site is ready."
+msgstr "「設定 > 表示設定」で、検索エンジンに表示しないようにするオプションがオンになっています。サイトの準備ができたらオフにしてください。"
+
+#: src/Modules/Checks/Catalog.php:196
+msgid "Google or Bing cannot read the page. Take out the rule shown, or make it more specific."
+msgstr "Google または Bing がページを読み取れません。表示されたルールを削除するか、対象をより絞ってください。"
+
+#: src/Modules/Checks/Catalog.php:197
+msgid "robots.txt keeps the crawler out, so it never sees the noindex, and the address may still appear in the results. To take the page out of the results, allow it in robots.txt and keep the noindex."
+msgstr "robots.txt がクローラーを締め出しているため、noindex は読み取られず、アドレスが検索結果に残ることがあります。ページを検索結果から外すには、robots.txt で許可し、noindex を残してください。"
+
+#: src/Modules/Checks/Catalog.php:198
+msgid "The canonical says which address should appear in the results. It should be only one, complete, and open without redirecting."
+msgstr "canonical は、検索結果に表示するアドレスを示します。1 つだけにし、完全なアドレスで、リダイレクトせずに開くものにしてください。"
+
+#: src/Modules/Checks/Catalog.php:199
+msgid "One part of the page allows indexing and another forbids it, and the most restrictive one wins. Usually two plugins write the same tag: keep only one."
+msgstr "ページの一部がインデックスを許可し、別の部分が禁止しています。この場合、最も厳しい指示が優先されます。多くは 2 つのプラグインが同じタグを出力しています。どちらか 1 つだけにしてください。"
+
+#: src/Modules/Checks/Catalog.php:200
+msgid "nosnippet and max-snippet:0 take the text of the page out of the results, and also out of AI Overviews and AI Mode of Google."
+msgstr "nosnippet と max-snippet:0 は、ページの文章を検索結果から外し、Google の AI Overviews と AI Mode からも外します。"
+
+#: src/Modules/Checks/Catalog.php:201
+msgid "What goes over the limit, or is marked with data-nosnippet, is not shown in the results nor used in the AI answers of Google. Check whether it is on purpose."
+msgstr "上限を超えた部分や data-nosnippet が付いた部分は、検索結果に表示されず、Google の AI の回答にも使われません。意図したものか確認してください。"
+
+#: src/Modules/Checks/Catalog.php:202
+msgid "The title usually becomes the link in the results. Google cuts it by the width of the screen: the width here is an estimate, not an official limit."
+msgstr "タイトルは通常、検索結果のリンクになります。Google は画面の幅に合わせて切り詰めます。ここに示す幅は推定値で、公式の上限ではありません。"
+
+#: src/Modules/Checks/Catalog.php:203
+msgid "The description may be shown below the title. Without one, the search engine chooses a part of the page. The width here is an estimate, not an official limit."
+msgstr "説明はタイトルの下に表示されることがあります。説明がないと、検索エンジンがページの一部を選びます。ここに示す幅は推定値で、公式の上限ではありません。"
+
+#: src/Modules/Checks/Catalog.php:204
+msgid "The og:image is shown when the page is shared, and is one of the sources Google uses to choose an image. For Discover, Google recommends at least 1200 pixels of width."
+msgstr "og:image はページが共有されたときに表示され、Google が画像を選ぶ際の情報源の 1 つでもあります。Discover 向けに、Google は幅 1200 ピクセル以上を推奨しています。"
+
+#: src/Modules/Checks/Catalog.php:205
+msgid "The headings are the outline of the page for who uses a screen reader. Google does not require an order: it is a matter of organization."
+msgstr "見出しは、スクリーンリーダーを使う人にとってページの骨組みになります。Google は順序を求めていません。整理の問題です。"
+
+#: src/Modules/Checks/Catalog.php:206
+msgid "The content may depend on JavaScript. Google runs it, but not every crawler does."
+msgstr "コンテンツが JavaScript に依存している可能性があります。Google は実行しますが、すべてのクローラーが実行するわけではありません。"
+
+#: src/Modules/Checks/Catalog.php:207
+msgid "Without the two attributes the page may jump while it loads."
+msgstr "この 2 つの属性がないと、読み込み中にページがずれることがあります。"
+
+#: src/Modules/Checks/Catalog.php:208
+msgid "The lang attribute tells browsers and screen readers the language of the page."
+msgstr "lang 属性は、ブラウザーやスクリーンリーダーにページの言語を伝えます。"
+
+#. translators: %s: names of SEO plugins.
+#: src/Modules/Checks/Catalog.php:222
+#, php-format
+msgid "In the settings of %s, or when editing the page"
+msgstr "%s の設定、またはページの編集画面"
+
+#. translators: %s: names of SEO plugins.
+#: src/Modules/Checks/Catalog.php:222
+msgid "In the theme, or in an SEO plugin"
+msgstr "テーマ、または SEO プラグイン"
+
+#: src/Modules/Checks/Catalog.php:225
+msgid "In Settings > Reading"
+msgstr "設定 > 表示設定"
+
+#: src/Modules/Checks/Catalog.php:226
+msgid "In the robots.txt"
+msgstr "robots.txt"
+
+#: src/Modules/Checks/Catalog.php:227
+msgid "In the text of the page, or in the theme"
+msgstr "ページの文章、またはテーマ"
+
+#: src/Modules/Checks/Catalog.php:228
+msgid "In the theme"
+msgstr "テーマ"
+
+#: src/Modules/Checks/Catalog.php:242
+msgid "It took too long to answer"
+msgstr "応答に時間がかかりすぎました"
+
+#: src/Modules/Checks/Catalog.php:243
+msgid "The site could not open it"
+msgstr "サイトが開けませんでした"
+
+#: src/Modules/Checks/Catalog.php:244
+msgid "The page is too large"
+msgstr "ページが大きすぎます"
+
+#: src/Modules/Checks/Catalog.php:245
+msgid "It is not an HTML page"
+msgstr "HTML ページではありません"
+
+#: src/Modules/Checks/Catalog.php:246
+msgid "It redirects to another address"
+msgstr "別のアドレスへリダイレクトします"
+
+#: src/Modules/Checks/Catalog.php:247
+msgid "Refused or with an error of the server"
+msgstr "拒否されたか、サーバーエラーです"
+
+#: src/Modules/Checks/Catalog.php:248
+msgid "It did not answer as a page that exists"
+msgstr "存在するページとして応答しませんでした"
+
+#: src/Modules/Checks/Catalog.php:249
+msgid "Its address is not of this site"
+msgstr "アドレスがこのサイトのものではありません"
+
+#: src/Modules/Checks/Catalog.php:250
+msgid "The check of this page failed"
+msgstr "このページの検査に失敗しました"
+
+#: src/Modules/Checks/Catalog.php:251
+msgid "The robots.txt could not be read: its rules were not checked"
+msgstr "robots.txt を読み取れませんでした。ルールは検査していません"
+
+#: src/Modules/Checks/Records.php:196
+msgid "This finding does not exist, or its state already changed."
+msgstr "この指摘は存在しないか、状態がすでに変わっています。"
+
+#: src/Modules/Checks/Run.php:42
+msgid "Another reading of the pages is running. Wait for it to end, or cancel it."
+msgstr "別のページ読み取りが進行中です。終わるまで待つか、キャンセルしてください。"
+
+#: src/Modules/Checks/Run.php:109
+msgid "The site is answering with errors or slowly, so the reading stopped. What was already read is kept: read again later, choosing what changed."
+msgstr "サイトの応答がエラーになっているか遅いため、読み取りを停止しました。読み取り済みの内容は残っています。後で「変更されたもの」を選んで、もう一度読み取ってください。"
+
+#: src/Modules/Checks/Screen.php:65
+msgid "Finding ignored. It comes back by itself if the page changes in this point."
+msgstr "指摘を無視しました。ページのこの部分が変わると、自動的に戻ります。"
+
+#: src/Modules/Checks/Screen.php:110
+msgid "The page may stay out of the results"
+msgstr "ページが検索結果に出ない可能性があります"
+
+#: src/Modules/Checks/Screen.php:111
+msgid "Two signals say opposite things"
+msgstr "2 つの指示が正反対です"
+
+#: src/Modules/Checks/Screen.php:112
+msgid "It depends on your judgment"
+msgstr "あなたの判断によります"
+
+#: src/Modules/Checks/Screen.php:114
+#: src/Rest/ChecksRoutes.php:68
+msgid "Findings by level"
+msgstr "レベル別の指摘"
+
+#. translators: %s: number of pages.
+#: src/Modules/Checks/Screen.php:120
+#, php-format
+msgid "Of %s page"
+msgid_plural "Of %s pages"
+msgstr[0] "全 %s ページ中"
+
+#: src/Modules/Checks/Screen.php:132
+msgid "Read the pages"
+msgstr "ページを読み取る"
+
+#: src/Modules/Checks/Screen.php:132
+msgid "Opens pages of this site as a visitor would and checks what search engines receive. It works with any SEO plugin, writes no tag and contacts no other site."
+msgstr "訪問者と同じようにこのサイトのページを開き、検索エンジンが受け取る内容を確認します。どの SEO プラグインでも使えます。タグは出力せず、ほかのサイトにも接続しません。"
+
+#. translators: %s: date.
+#: src/Modules/Checks/Screen.php:135
+#, php-format
+msgid "Last reading: %s."
+msgstr "前回の読み取り: %s"
+
+#: src/Modules/Checks/Screen.php:154
+msgid "A sample of up to 60 pages of every kind"
+msgstr "すべての種類から最大 60 ページのサンプル"
+
+#: src/Modules/Checks/Screen.php:155
+msgid "What changed, was not read yet, or had something to correct"
+msgstr "変更されたもの、まだ読み取っていないもの、修正点があったもの"
+
+#: src/Modules/Checks/Screen.php:156
+#: src/Modules/Checks/Screen.php:303
+msgid "The whole site"
+msgstr "サイト全体"
+
+#: src/Modules/Checks/Screen.php:159
+msgid "Which pages"
+msgstr "対象のページ"
+
+#: src/Modules/Checks/Screen.php:163
+msgid "At most 30 pages in each minute, and the reading stops by itself if the site gets slow or answers with errors."
+msgstr "1 分間に最大 30 ページです。サイトが遅くなったりエラーを返したりすると、読み取りは自動的に停止します。"
+
+#: src/Modules/Checks/Screen.php:163
+msgid "Read now"
+msgstr "今すぐ読み取る"
+
+#: src/Modules/Checks/Screen.php:206
+msgid "What was found"
+msgstr "見つかったもの"
+
+#: src/Modules/Checks/Screen.php:224
+msgid "Ignored"
+msgstr "無視したもの"
+
+#: src/Modules/Checks/Screen.php:229
+msgid "Nothing was found in what was read. This does not promise a position in the results: it only says these checks found no problem."
+msgstr "読み取った範囲では何も見つかりませんでした。検索結果での順位を約束するものではなく、これらの検査で問題が見つからなかったことだけを示します。"
+
+#: src/Modules/Checks/Screen.php:256
+msgid "Source"
+msgstr "情報源"
+
+#: src/Modules/Checks/Screen.php:266
+msgid "Page"
+msgstr "ページ"
+
+#: src/Modules/Checks/Screen.php:266
+msgid "Proof"
+msgstr "根拠"
+
+#: src/Modules/Checks/Screen.php:266
+msgid "Where to correct"
+msgstr "修正する場所"
+
+#: src/Modules/Checks/Screen.php:281
+msgid "Pages not checked"
+msgstr "検査していないページ"
+
+#: src/Modules/Checks/Screen.php:282
+msgid "Nothing is known about these pages: they are not approved. A firewall, a password or a cache may refuse the reading made by the site itself."
+msgstr "これらのページについては何もわかっていません。問題なしという意味ではありません。ファイアウォール、パスワード、キャッシュが、サイト自身による読み取りを拒否することがあります。"
+
+#. translators: %s: number of pages.
+#: src/Modules/Checks/Screen.php:290
+#, php-format
+msgid "And %s more."
+msgid_plural "And %s more."
+msgstr[0] "ほか %s 件"
+
+#: src/Modules/Checks/Screen.php:308
+msgid "Edit"
+msgstr "編集"
+
+#: src/Modules/Checks/Screen.php:342
+msgid "Stop ignoring"
+msgstr "無視をやめる"
+
+#: src/Modules/Checks/Screen.php:342
+msgid "Ignore"
+msgstr "無視する"
+
+#: src/Rest/ChecksRoutes.php:66
+msgid "Pages read, or that could not be."
+msgstr "読み取ったページ、または読み取れなかったページ。"
+
+#: src/Rest/ChecksRoutes.php:84
+msgid "State of the finding."
+msgstr "指摘の状態。"
+
+#: src/Security/Privacy.php:144
+msgid "Findings ignored in Facilitated Routines"
+msgstr "Facilitated Routines で無視した指摘"

@@ -52,6 +52,7 @@ class Commands {
 			\WP_CLI::add_command( 'faciro ' . $name, array( __CLASS__, $name ) );
 		}
 		\WP_CLI::add_command( 'faciro updates', array( UpdatesCommand::class, 'run' ) );
+		\WP_CLI::add_command( 'faciro checks', array( ChecksCommand::class, 'run' ) );
 		\WP_CLI::add_command( 'faciro audit', array( ContentCommands::class, 'audit' ) );
 		\WP_CLI::add_command( 'faciro links', array( ContentCommands::class, 'links' ) );
 	}

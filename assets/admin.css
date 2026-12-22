@@ -2386,3 +2386,21 @@ pre.fr-scroll {
 	}
 
 }
+
+/* Checks of the pages: the proof is a piece of code, and may be long. */
+.fr-wrap .fr-proof {
+	display: inline-block;
+	max-width: 100%;
+	font-size: 12px;
+	line-height: 1.5;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.fr-wrap a.fr-long {
+	display: inline-block;
+	max-width: 100%;
+	min-height: 24px;
+	line-height: 24px;
+	overflow-wrap: anywhere;
+}

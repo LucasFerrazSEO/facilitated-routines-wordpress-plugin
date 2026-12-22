@@ -3,7 +3,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) { exit; }
 
 // The files in quarantine go back to their places before the tables leave
 if ( is_readable( __DIR__ . '/src/autoload.php' ) ) { require_once __DIR__ . '/src/autoload.php'; }
-if ( ! defined( 'FACIRO_VERSION' ) ) { define( 'FACIRO_VERSION', '2.8.0' ); }
+if ( ! defined( 'FACIRO_VERSION' ) ) { define( 'FACIRO_VERSION', '2.9.0' ); }
 
 if ( is_readable( __DIR__ . '/src/Modules/Files/UploadsHtaccess.php' ) ) { require_once __DIR__ . '/src/Modules/Files/UploadsHtaccess.php'; }
 

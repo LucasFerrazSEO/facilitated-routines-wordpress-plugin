@@ -27,6 +27,10 @@ Every command needs `--user` and has the permissions of that user. A command tha
 | `wp faciro files versions <file>` | Versions of `robots`, `ads` or `llms` |
 | `wp faciro files show <file> <version>` | One version |
 | `wp faciro files restore <file> <version>` | Restores a version |
+| `wp faciro checks run` | Reads the pages (`--scope=sample`, `changed` or `all`) |
+| `wp faciro checks page <url>` | Reads one page now and shows what was found, without keeping it |
+| `wp faciro checks list` | Findings kept (`--level`, `--state`, `--format`) |
+| `wp faciro checks ignore <id>`, `reopen <id>` | Ignores a finding, or takes it back |
 | `wp faciro updates before` | Saves the state of the pages |
 | `wp faciro updates after` | Compares |
 | `wp faciro updates show` | Last comparison |

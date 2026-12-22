@@ -62,6 +62,8 @@ class Heads {
 			/* translators: 1: beginning of the highlight, 2: end of the highlight. */
 			'links'       => array( __( 'Broken only after %1$stwo days%2$s', 'facilitated-routines' ), __( 'A failure of minutes does not become an alarm: an address is only listed as broken after failing on two different days.', 'facilitated-routines' ) ),
 			/* translators: 1: beginning of the highlight, 2: end of the highlight. */
+			'checks'      => array( __( 'What search engines %1$sreally receive%2$s', 'facilitated-routines' ), __( 'Reads the finished page, whatever plugin made it, and shows what blocks it, what contradicts itself and what deserves a look. Each finding has its proof and the official source.', 'facilitated-routines' ) ),
+			/* translators: 1: beginning of the highlight, 2: end of the highlight. */
 			'404-monitor' => array( __( 'Addresses that do not exist, %1$swatching nobody%2$s', 'facilitated-routines' ), __( 'Counts the path and how many times, by day. No IP address, browser, referring page or parameters.', 'facilitated-routines' ) ),
 			/* translators: 1: beginning of the highlight, 2: end of the highlight. */
 			'ia-track'    => array( __( 'Which %1$sAI agents%2$s read your site', 'facilitated-routines' ), __( 'Two separate reports: agents that open pages, and people sent by AI sites.', 'facilitated-routines' ) ),

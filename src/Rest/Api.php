@@ -34,6 +34,7 @@ class Api {
 		TrafficRoutes::register();
 		MaintenanceRoutes::register();
 		ContentRoutes::register();
+		ChecksRoutes::register();
 		MigrationRoutes::register();
 	}
 

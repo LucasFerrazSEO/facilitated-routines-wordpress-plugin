@@ -1,18 +1,18 @@
 === Facilitated Routines - Safe Site Maintenance ===
 Contributors: lucasferrazseo
-Tags: broken links, unused images, 404, llms.txt, image seo
+Tags: seo audit, noindex, broken links, unused images, llms.txt
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.8.0
+Stable tag: 2.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Find broken links and unused images, log 404 errors and AI bots, and edit robots.txt and llms.txt. Bulk changes are simulated first, with undo.
+See what keeps pages out of search, find broken links and unused images, log 404 errors and AI bots. Bulk changes are simulated first, with undo.
 
 == Description ==
 
-**Facilitated Routines is a free WordPress plugin for site maintenance and technical SEO.** It finds broken links and broken images, lists unused images in the media library, renames featured images in bulk, logs 404 errors and AI bots, audits content and edits robots.txt, ads.txt and llms.txt.
+**Facilitated Routines is a free WordPress plugin for site maintenance and technical SEO.** It reads your finished pages and shows what keeps them out of search engines, finds broken links and broken images, lists unused images in the media library, renames featured images in bulk, logs 404 errors and AI bots, audits content and edits robots.txt, ads.txt and llms.txt.
 
 What sets it apart is the way it changes things. Every routine that changes content, media or the database follows the same four steps:
 
@@ -22,6 +22,15 @@ What sets it apart is the way it changes things. Every routine that changes cont
 4. **Undo.** The history keeps who did it, when and the previous value, for 30 days (from 7 to 365, as you choose).
 
 The few actions that cannot be undone say so before you confirm. On a new installation every option starts turned off. There is no account, no license key, no paid version and no usage tracking.
+
+= SEO check of the pages, next to any SEO plugin =
+
+* Opens pages of your site as a visitor would and checks the finished HTML, whatever plugin or theme wrote it.
+* Shows what keeps a page out of the results: noindex in the page or in the header, rules of robots.txt, the option that discourages search engines, nosnippet and max-snippet:0.
+* Shows signals that contradict each other: noindex that robots.txt hides, two canonicals, a canonical to another site or to an address that redirects or does not exist, index and noindex in the same page.
+* Lists what deserves a look: missing, repeated or long titles and descriptions, image for sharing, headings, images without width and height, little text in the HTML and pages without language.
+* Each finding has its proof, the official source and where to correct it. There is no score. A page that could not be read is listed as not checked, never as approved.
+* You choose a sample, what changed or the whole site, now or on a schedule. At most 30 pages per minute, and the reading stops by itself if the site gets slow.
 
 = Broken link and broken image checker =
 
@@ -106,10 +115,10 @@ The few actions that cannot be undone say so before you confirm. On a new instal
 
 = For developers =
 
-* REST API (facilitated-routines/v1) for settings, plans, history, quarantine, queue, content audit, links, traffic, files and updates.
-* WP-CLI (wp faciro): status, settings, plan, history, quarantine, jobs, audit, links, traffic, files, updates and migration. Commands only simulate unless you pass --apply.
+* REST API (facilitated-routines/v1) for settings, plans, history, quarantine, queue, content audit, checks of the pages, links, traffic, files and updates.
+* WP-CLI (wp faciro): status, settings, plan, history, quarantine, jobs, audit, checks, links, traffic, files, updates and migration. Commands only simulate unless you pass --apply.
 * Read-only abilities for assistants, through the Abilities API of WordPress.
-* Hooks to add operations, tasks, places where images may be in use, AI agents and lines of the summary, and to change the limits of the checks and logs.
+* Hooks to add checks, operations, tasks, places where images may be in use, AI agents and lines of the summary, and to change the limits of the checks and logs.
 * Three capabilities (faciro_view, faciro_run and faciro_manage), besides the permission on each object.
 
 = Who it is for =
@@ -120,7 +129,7 @@ The few actions that cannot be undone say so before you confirm. On a new instal
 
 = What it does not do =
 
-* It does not write titles, meta descriptions or schema, and it does not promise positions in search engines or in AI answers. It works next to your SEO plugin.
+* It does not write titles, meta descriptions or schema, and it does not promise positions in search engines or in AI answers. It works next to your SEO plugin and checks what comes out of it.
 * It does not block AI bots by itself. The robots.txt editor is where you write your rules.
 * It does not put the site in maintenance mode.
 * It does not optimize or compress images.
@@ -140,6 +149,12 @@ The titles of the screens use Bricolage Grotesque, by The Bricolage Grotesque Pr
 Before updating from a 2.6 version, make a backup, as before any update.
 
 == Frequently Asked Questions ==
+
+= Why is my page not showing up on Google? =
+Open Facilitated Routines > Checks and read the pages. The list starts with what blocks a page: noindex, a rule of robots.txt, or the option of Settings > Reading that discourages search engines. Each line shows the text found and where to correct it. A page without blocks may still not be indexed: that decision belongs to the search engine, and Search Console says what Google did with each address.
+
+= Do I need to replace my SEO plugin to use the checks? =
+No. The checks read the finished page and write nothing in it. They were made to run next to an SEO plugin, or without one.
 
 = How do I find unused images in WordPress? =
 Open Facilitated Routines > Media and start the simulation of unused media. The plugin looks for each image in content, fields, options, tables of other plugins and theme files, and lists those with no reference found. You check the list, confirm the number of items, and the chosen images go to a quarantine. Nothing is deleted.
@@ -193,7 +208,7 @@ Yes. The plugin does not write titles, descriptions or schema. It detects other 
 Yes, by site or on the network. Files of the root are changed only by a super administrator.
 
 = Does the plugin make external requests? =
-Only for what an administrator starts or schedules. The check of links and images requests the addresses found in the content, with the name of the plugin and the address of your site; addresses of internal networks are refused. The comparison before and after an update opens pages of your own site. The weekly summary is sent by the e-mail of your WordPress. There is no account, no license key and no usage tracking.
+Only for what an administrator starts or schedules. The check of links and images requests the addresses found in the content, with the name of the plugin and the address of your site; addresses of internal networks are refused. The comparison before and after an update, and the check of the pages, open pages of your own site only. The weekly summary is sent by the e-mail of your WordPress. There is no account, no license key and no usage tracking.
 
 = What data does the plugin keep? =
 **404 log:** the path and how many times it was requested per day, without IP address, browser, referring page or query string. Parts of the path that look like an e-mail, a phone or document number, an IP address, a key, a search or the name of an author are replaced by [hidden].
@@ -203,6 +218,8 @@ Only for what an administrator starts or schedules. The check of links and image
 **Retention of both:** 90 days. Each kind and name keeps up to 5,000 addresses, 500 per day and 60 new ones per minute; above that the count goes to a single line, so the totals stay right.
 
 **History:** the user who made each change, the date and the value before it, for the days you choose. It is part of the export and erasure of personal data of WordPress. Deleted revisions and posts stay in it for the same time; comments are never copied.
+
+**Check of the pages:** the address of each page read, what was found in it and, when a finding is ignored, the user and the date. It is part of the export and erasure of personal data of WordPress.
 
 **Weekly summary:** for each administrator that turns it on, the choice, its date, the date of the last message and the key of the unsubscribe link.
 
@@ -221,8 +238,17 @@ Deactivate and delete the plugin. Deactivating removes the .htaccess rules it wr
 4. Links and images found in the content, by situation.
 5. Addresses not found (404) by day, without data of visitors.
 6. robots.txt, ads.txt and llms.txt: what would change, line by line, before anything is written.
+7. Checks: what keeps pages out of the search results, read from the finished pages, with the proof and the official source.
 
 == Changelog ==
+
+= 2.9.0 =
+New screen, Checks: reads the finished pages of the site and shows what keeps them out of search engines, with the proof and the official source.
+* Checks of noindex, robots.txt, canonical, nosnippet, titles, descriptions, image for sharing, headings, language and size of images, in three levels and without a score.
+* A sample, what changed or the whole site, now or on a schedule, with a limit per minute and a stop when the site gets slow.
+* Findings that are on purpose can be ignored. They come back if the page changes in that point.
+* The same checks in the REST API (/checks) and in WP-CLI (wp faciro checks), and the hooks faciro_checks and faciro_checks_per_minute.
+* Two new tables, created on the first visit to the panel and removed when the plugin is deleted.
 
 = 2.8.0 =
 New look on every screen and eight translations of the interface. Your settings, the history and the quarantine stay as they are.
@@ -290,6 +316,9 @@ Migration
 * Removed the unused Account tab and corrected this readme.
 
 == Upgrade Notice ==
+
+= 2.9.0 =
+New screen that reads your pages and shows what keeps them out of search engines, with the proof. Nothing runs until you start it. Your settings and the history are kept.
 
 = 2.8.0 =
 New look on every screen, a list of what waits for your decision, a filter for what can still be undone and eight translations of the interface. Your settings and the history are kept. Make a backup before updating.

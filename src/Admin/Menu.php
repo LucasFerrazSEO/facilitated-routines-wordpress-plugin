@@ -53,6 +53,7 @@ class Menu {
 			$root                  => array( $root, __( 'Overview', 'facilitated-routines' ), __( 'Overview', 'facilitated-routines' ), Capabilities::VIEW, Overview::class ),
 			$root . '-content'     => array( $root . '-content', __( 'Content audit', 'facilitated-routines' ), __( 'Audit', 'facilitated-routines' ), Capabilities::VIEW, Modules\Content\Screen::class ),
 			$root . '-links'       => array( $root . '-content', __( 'Links and images', 'facilitated-routines' ), __( 'Links and images', 'facilitated-routines' ), Capabilities::VIEW, LinksScreen::class ),
+			$root . '-checks'      => array( $root . '-checks', __( 'Check of the pages', 'facilitated-routines' ), __( 'Checks', 'facilitated-routines' ), Capabilities::VIEW, Modules\Checks\Screen::class ),
 			$root . '-media-tools' => array( $root . '-media-tools', __( 'Media', 'facilitated-routines' ), __( 'Media', 'facilitated-routines' ), Capabilities::RUN, Modules\Media\Screen::class ),
 			$root . '-404-monitor' => array( $root . '-404-monitor', __( 'Addresses not found (404)', 'facilitated-routines' ), __( 'Not found (404)', 'facilitated-routines' ), Capabilities::MANAGE, Modules\Traffic\NotFoundScreen::class ),
 			$root . '-ia-track'    => array( $root . '-404-monitor', __( 'AI agents and sites', 'facilitated-routines' ), __( 'AI agents', 'facilitated-routines' ), Capabilities::MANAGE, Modules\Bots\Screen::class ),
@@ -87,6 +88,7 @@ class Menu {
 		return array(
 			self::ROOT                  => __( 'Overview', 'facilitated-routines' ),
 			self::ROOT . '-content'     => __( 'Content', 'facilitated-routines' ),
+			self::ROOT . '-checks'      => __( 'Checks', 'facilitated-routines' ),
 			self::ROOT . '-media-tools' => __( 'Media', 'facilitated-routines' ),
 			self::ROOT . '-404-monitor' => __( 'Traffic', 'facilitated-routines' ),
 			self::ROOT . '-files'       => __( 'Files', 'facilitated-routines' ),

@@ -188,6 +188,7 @@ class Labels {
 				'links_check' => __( 'Check of links and images', 'facilitated-routines' ),
 				'media_name'  => __( 'Rename of a featured image', 'facilitated-routines' ),
 				'page_check'  => __( 'Reading of the pages', 'facilitated-routines' ),
+				'page_checks' => __( 'Check of the pages', 'facilitated-routines' ),
 			),
 			$id
 		);

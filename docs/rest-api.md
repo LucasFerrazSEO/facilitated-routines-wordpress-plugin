@@ -48,6 +48,9 @@ In the [read-only mode](migration.md) of the migration, `faciro_run` and `faciro
 | `/files` | GET `manage` | robots.txt, ads.txt and llms.txt |
 | `/files/{file}` | GET `manage` | Content and versions |
 | `/files/{file}/versions/{version}` | GET `manage` | One version |
+| `/checks` | GET `view`, POST `run` | Findings of the pages. GET: `state` (`open`, `ignored` or `resolved`), `level` (`blocks`, `conflict` or `review`) and `code`. POST: `scope` (`sample`, `changed` or `all`), answers with the task |
+| `/checks/summary` | GET `view` | Numbers by level and by code, and the pages that could not be read |
+| `/checks/{id}` | POST `run` | `state`: `ignored` or `open` |
 | `/updates` | GET `view`, POST `run` | Comparison. POST: `moment` (`before` or `after`) and up to 40 `urls` |
 | `/digest` | GET, POST and DELETE `manage` | Weekly summary of the current user |
 | `/migration` | GET `view` | State of the migration |

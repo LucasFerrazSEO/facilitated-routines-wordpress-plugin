@@ -4,7 +4,7 @@
 
 [![License: GPL-2.0-or-later](https://img.shields.io/badge/License-GPL--2.0--or--later-blue.svg)](LICENSE) [![CI](https://github.com/LucasFerrazSEO/facilitated-routines-wordpress-plugin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LucasFerrazSEO/facilitated-routines-wordpress-plugin/actions/workflows/ci.yml)
 
-[Facilitated Routines](https://wordpress.org/plugins/facilitated-routines/) is a free and open source WordPress plugin for site maintenance and technical SEO. It finds broken links and broken images, lists unused images in the media library, renames featured images in bulk, logs 404 errors and AI bots, audits content and edits robots.txt, ads.txt and llms.txt. Every routine that changes content, media or the database shows the list first, waits for your confirmation and keeps a history to undo it. This repository has its source code.
+[Facilitated Routines](https://wordpress.org/plugins/facilitated-routines/) is a free and open source WordPress plugin for site maintenance and technical SEO. It reads the finished pages of the site and shows what keeps them out of search engines, finds broken links and broken images, lists unused images in the media library, renames featured images in bulk, logs 404 errors and AI bots, audits content and edits robots.txt, ads.txt and llms.txt. Every routine that changes content, media or the database shows the list first, waits for your confirmation and keeps a history to undo it. This repository has its source code.
 
 Created and maintained by Lucas Ferraz, SEO and Generative Engine Optimization specialist in Brazil, under the GPL-2.0-or-later license. To cite it, use **Cite this repository** on GitHub (`CITATION.cff`).
 
@@ -15,8 +15,8 @@ Created and maintained by Lucas Ferraz, SEO and Generative Engine Optimization s
 | What it is | Free and open source WordPress plugin for site maintenance and technical SEO |
 | Who it is for | WordPress administrators and developers |
 | Problem it solves | Maintenance routines that change content, media or the database without a list to check first or a way to undo |
-| What it includes | Broken link and broken image checker, unused images with quarantine, bulk featured image rename, 404 and AI bot logs, content audit, robots.txt, ads.txt and llms.txt editors |
-| Version | 2.8.0 |
+| What it includes | SEO check of the finished pages, broken link and broken image checker, unused images with quarantine, bulk featured image rename, 404 and AI bot logs, content audit, robots.txt, ads.txt and llms.txt editors |
+| Version | 2.9.0 |
 | Requires | WordPress 6.9 and PHP 7.4 or later |
 | Runs on | Inside WordPress, with no requests to other sites unless you start or schedule the link and image check, nothing sent to third parties |
 | License and price | GPL-2.0-or-later, free, no paid version |
@@ -51,7 +51,7 @@ Created and maintained by Lucas Ferraz, SEO and Generative Engine Optimization s
 
 ## Requirements
 
-WordPress 6.9 or later and PHP 7.4 or later. The tests of version 2.8.0 ran on WordPress 6.9, 7.1 and 7.2 RC3, with PHP 7.4, 8.5 and 8.6 and with MariaDB 10.6 and 11.8 and MySQL 8.4, on a single site and on a multisite network.
+WordPress 6.9 or later and PHP 7.4 or later. The tests of version 2.9.0 ran on WordPress 7.1 and 7.2, with PHP 8.5 and MariaDB 11.8, on a single site and on a multisite network, and next to Yoast SEO, Rank Math, All in One SEO, SEOPress and The SEO Framework. Version 2.8.0 also ran on WordPress 6.9, with PHP 7.4 and 8.6, MariaDB 10.6 and MySQL 8.4.
 
 ## Installation
 
@@ -70,8 +70,14 @@ Every routine that changes content, media or the database has the same four step
 
 ## Features
 
-### Broken link and broken image checker
+### SEO check of the pages
 
+- Opens pages of the site as a visitor would and checks the finished HTML, whatever plugin or theme wrote it.
+- Three levels: what blocks the page (noindex, robots.txt, nosnippet), what contradicts itself (two canonicals, noindex that robots.txt hides) and what deserves a look (titles, descriptions, image for sharing, headings, language).
+- Each finding has its proof, the official source and where to correct it. There is no score, and a page that could not be read is never shown as approved.
+- A sample, what changed or the whole site, now or on a schedule, with at most 30 pages per minute.
+
+### Broken link and broken image checker
 - Links and images of the content checked in a queue, each address once and with a limit by domain.
 - An address is only listed as broken after failing on two different days. Answers that are not conclusive go to a separate list.
 - Removing a broken link keeps its text. Removing a broken image asks its address again first.
@@ -138,7 +144,7 @@ Every routine that changes content, media or the database has the same four step
 
 ### For developers
 
-- [REST API](docs/rest-api.md) for settings, plans, history, quarantine, queue, audit, links, traffic, files and updates.
+- [REST API](docs/rest-api.md) for settings, plans, history, quarantine, queue, audit, checks of the pages, links, traffic, files and updates.
 - [WP-CLI](docs/wp-cli.md), which only simulates unless you pass `--apply`.
 - Read-only abilities for assistants, through the Abilities API of WordPress.
 - [Hooks](docs/hooks.md) for operations, tasks, places where images may be in use, AI agents, summary and limits.

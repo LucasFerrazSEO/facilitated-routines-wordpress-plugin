@@ -94,6 +94,7 @@ class Overview {
 		$about = array(
 			'content'     => array( 'doc', __( 'Posts without featured image, links or alternative text, with CSV.', 'facilitated-routines' ) ),
 			'links'       => array( 'link', __( 'Broken links and images of the content, checked in a queue.', 'facilitated-routines' ) ),
+			'checks'      => array( 'check', __( 'What keeps pages out of search engines and AI answers, with the proof.', 'facilitated-routines' ) ),
 			'media-tools' => array( 'image', __( 'Unused images to the quarantine, file names, unknown files and location of pictures.', 'facilitated-routines' ) ),
 			'404-monitor' => array( 'pulse', __( 'Addresses that visitors asked for and do not exist.', 'facilitated-routines' ) ),
 			'ia-track'    => array( 'bot', __( 'AI agents that open pages, and people sent by AI sites.', 'facilitated-routines' ) ),

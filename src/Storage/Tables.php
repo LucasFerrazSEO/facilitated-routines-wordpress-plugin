@@ -16,9 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Tables {
 
-	const VERSION = 2;
+	const VERSION = 3;
 	const OPTION  = 'faciro_schema';
-	const NAMES   = array( 'jobs', 'journal', 'quarantine', 'links', 'hits', 'uses', 'moves', 'content' );
+	const NAMES   = array( 'jobs', 'journal', 'quarantine', 'links', 'hits', 'uses', 'moves', 'content', 'pages', 'findings' );
 
 	/**
 	 * Logs of the previous versions. This version neither creates nor writes them: they leave after the notice.
@@ -130,6 +130,8 @@ class Tables {
 		$uses    = self::name( 'uses' );
 		$moves   = self::name( 'moves' );
 		$content = self::name( 'content' );
+		$pages   = self::name( 'pages' );
+		$finds   = self::name( 'findings' );
 		return array(
 			"CREATE TABLE $jobs (
 				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
@@ -266,6 +268,44 @@ class Tables {
 				PRIMARY KEY  (id),
 				UNIQUE KEY old_hash (old_hash),
 				KEY attachment_id (attachment_id)
+			) $charset;",
+			"CREATE TABLE $pages (
+				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+				kind varchar(40) NOT NULL DEFAULT '',
+				object_id bigint(20) unsigned NOT NULL DEFAULT 0,
+				url text NOT NULL,
+				status smallint(5) unsigned NOT NULL DEFAULT 0,
+				error varchar(20) NOT NULL DEFAULT '',
+				title_hash varchar(40) NOT NULL DEFAULT '',
+				about_hash varchar(40) NOT NULL DEFAULT '',
+				changed_at datetime DEFAULT NULL,
+				read_at datetime NOT NULL,
+				run bigint(20) unsigned NOT NULL DEFAULT 0,
+				PRIMARY KEY  (id),
+				UNIQUE KEY object_ref (kind,object_id),
+				KEY title_hash (title_hash),
+				KEY about_hash (about_hash),
+				KEY error (error),
+				KEY run (run)
+			) $charset;",
+			"CREATE TABLE $finds (
+				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+				page_id bigint(20) unsigned NOT NULL DEFAULT 0,
+				code varchar(40) NOT NULL,
+				level varchar(12) NOT NULL DEFAULT '',
+				state varchar(12) NOT NULL DEFAULT 'open',
+				proof text NOT NULL,
+				print varchar(40) NOT NULL DEFAULT '',
+				first_at datetime NOT NULL,
+				last_at datetime NOT NULL,
+				run bigint(20) unsigned NOT NULL DEFAULT 0,
+				ignored_at datetime DEFAULT NULL,
+				ignored_by bigint(20) unsigned NOT NULL DEFAULT 0,
+				PRIMARY KEY  (id),
+				UNIQUE KEY page_code (page_id,code),
+				KEY state_level (state,level),
+				KEY code_state (code,state),
+				KEY ignored_by (ignored_by)
 			) $charset;",
 		);
 	}

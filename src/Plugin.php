@@ -67,6 +67,7 @@ class Plugin {
 		array( Modules\Traffic\NotFound::class, '', array( 'faciro_404_monitor_enabled' ) ),
 		array( Modules\Traffic\NotFoundScreen::class, '', array() ),
 		array( Modules\Content\Screen::class, '', array() ),
+		array( Modules\Checks\Screen::class, '', array() ),
 		array( Modules\Bots\Recorder::class, '', array( 'faciro_ia_track_enabled' ) ),
 		array( Modules\Maintenance\Screen::class, '', array() ),
 		array( Modules\Network\Screen::class, '', array() ),

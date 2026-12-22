@@ -1,6 +1,6 @@
 # What the plugin never does
 
-Limits of version 2.8.0. A change in any of them is announced in the changelog.
+Limits of version 2.9.0. A change in any of them is announced in the changelog.
 
 ## Content and media
 
@@ -25,6 +25,7 @@ Limits of version 2.8.0. A change in any of them is announced in the changelog.
 ## Requests
 
 - It never makes a request to another site unless an administrator starts or schedules the check of links and images.
+- The check of the pages never opens an address outside the site, not even the canonical or the image that a page points to.
 - It never requests an address of an internal network.
 - It has no account, license key, usage tracking, remote code or updates from outside WordPress.org.
 

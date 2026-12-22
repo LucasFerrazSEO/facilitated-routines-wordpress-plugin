@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Facilitated Routines - Safe Site Maintenance 2.8.0\n"
+"Project-Id-Version: Facilitated Routines - Safe Site Maintenance 2.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/facilitated-routines\n"
 "PO-Revision-Date: 2026-12-01T12:00:00+00:00\n"
 "Last-Translator: Lucas Ferraz SEO\n"
@@ -4535,3 +4535,456 @@ msgstr "Terminato."
 #: assets/screens.js:188
 msgid "The connection failed. The task goes on in the queue; use the button to continue now."
 msgstr "La connessione non è riuscita. L'attività prosegue nella coda; usa il pulsante per continuare ora."
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:65
+#, php-format
+msgid "What search engines %1$sreally receive%2$s"
+msgstr "Cosa ricevono %1$sdavvero%2$s i motori di ricerca"
+
+#. translators: 1: beginning of the highlight, 2: end of the highlight.
+#: src/Admin/Heads.php:65
+msgid "Reads the finished page, whatever plugin made it, and shows what blocks it, what contradicts itself and what deserves a look. Each finding has its proof and the official source."
+msgstr "Legge la pagina finita, qualunque plugin l'abbia creata, e mostra cosa la blocca, cosa si contraddice e cosa merita uno sguardo. Ogni risultato ha la sua prova e la fonte ufficiale."
+
+#: src/Admin/Labels.php:191
+#: src/Admin/Menu.php:56
+msgid "Check of the pages"
+msgstr "Controllo delle pagine"
+
+#: src/Admin/Menu.php:56
+#: src/Admin/Menu.php:91
+msgid "Checks"
+msgstr "Controlli"
+
+#: src/Admin/Overview.php:97
+msgid "What keeps pages out of search engines and AI answers, with the proof."
+msgstr "Cosa tiene le pagine fuori dai motori di ricerca e dalle risposte dell'IA, con la prova."
+
+#: src/Cli/ChecksCommand.php:91
+msgid "Use run, list, page, ignore or reopen."
+msgstr "Usa run, list, page, ignore o reopen."
+
+#: src/Cli/ChecksCommand.php:104
+#: src/Modules/Checks/Run.php:37
+msgid "Use sample, changed or all."
+msgstr "Usa sample, changed o all."
+
+#. translators: %d: number of pages.
+#: src/Cli/ChecksCommand.php:136
+#, php-format
+msgid "%d page read."
+msgid_plural "%d pages read."
+msgstr[0] "%d pagina letta."
+msgstr[1] "%d pagine lette."
+
+#: src/Jobs/Scheduler.php:51
+msgid "Check of the pages that changed (opens pages of this site)"
+msgstr "Controllo delle pagine modificate (apre pagine di questo sito)"
+
+#: src/Modules/Checks/Catalog.php:141
+msgid "Blocks"
+msgstr "Blocca"
+
+#: src/Modules/Checks/Catalog.php:142
+msgid "Contradiction"
+msgstr "Contraddizione"
+
+#: src/Modules/Checks/Catalog.php:143
+msgid "To review"
+msgstr "Da rivedere"
+
+#: src/Modules/Checks/Catalog.php:154
+msgid "The page asks not to be indexed"
+msgstr "La pagina chiede di non essere indicizzata"
+
+#: src/Modules/Checks/Catalog.php:155
+msgid "The archive asks not to be indexed"
+msgstr "L'archivio chiede di non essere indicizzato"
+
+#: src/Modules/Checks/Catalog.php:156
+msgid "The whole site asks not to be indexed"
+msgstr "Tutto il sito chiede di non essere indicizzato"
+
+#: src/Modules/Checks/Catalog.php:157
+msgid "robots.txt keeps search engines out of the page"
+msgstr "robots.txt tiene i motori di ricerca fuori dalla pagina"
+
+#: src/Modules/Checks/Catalog.php:158
+msgid "noindex that search engines cannot read"
+msgstr "noindex che i motori di ricerca non possono leggere"
+
+#: src/Modules/Checks/Catalog.php:159
+msgid "Page without canonical"
+msgstr "Pagina senza canonical"
+
+#: src/Modules/Checks/Catalog.php:160
+msgid "More than one canonical"
+msgstr "Più di un canonical"
+
+#: src/Modules/Checks/Catalog.php:161
+msgid "Canonical to another site"
+msgstr "Canonical verso un altro sito"
+
+#: src/Modules/Checks/Catalog.php:162
+msgid "Canonical to an address that does not open directly"
+msgstr "Canonical verso un indirizzo che non si apre direttamente"
+
+#: src/Modules/Checks/Catalog.php:163
+msgid "Canonical to another page"
+msgstr "Canonical verso un'altra pagina"
+
+#: src/Modules/Checks/Catalog.php:164
+msgid "Directives that contradict each other"
+msgstr "Direttive che si contraddicono"
+
+#: src/Modules/Checks/Catalog.php:165
+msgid "No text of the page may be shown"
+msgstr "Nessun testo della pagina può essere mostrato"
+
+#: src/Modules/Checks/Catalog.php:166
+msgid "Very short limit of text"
+msgstr "Limite di testo molto breve"
+
+#: src/Modules/Checks/Catalog.php:167
+msgid "Text marked not to be shown"
+msgstr "Testo contrassegnato per non essere mostrato"
+
+#: src/Modules/Checks/Catalog.php:168
+msgid "Page without title"
+msgstr "Pagina senza titolo"
+
+#: src/Modules/Checks/Catalog.php:169
+msgid "Same title in more than one page"
+msgstr "Stesso titolo in più pagine"
+
+#: src/Modules/Checks/Catalog.php:170
+msgid "Title that may be cut"
+msgstr "Titolo che può essere tagliato"
+
+#: src/Modules/Checks/Catalog.php:171
+msgid "Page without description"
+msgstr "Pagina senza descrizione"
+
+#: src/Modules/Checks/Catalog.php:172
+msgid "Same description in more than one page"
+msgstr "Stessa descrizione in più pagine"
+
+#: src/Modules/Checks/Catalog.php:173
+msgid "Description that may be cut"
+msgstr "Descrizione che può essere tagliata"
+
+#: src/Modules/Checks/Catalog.php:174
+msgid "No image for sharing"
+msgstr "Nessuna immagine per la condivisione"
+
+#: src/Modules/Checks/Catalog.php:175
+msgid "Image for sharing that does not exist"
+msgstr "Immagine per la condivisione che non esiste"
+
+#: src/Modules/Checks/Catalog.php:176
+msgid "Small image for sharing"
+msgstr "Immagine per la condivisione piccola"
+
+#: src/Modules/Checks/Catalog.php:177
+msgid "Page without H1"
+msgstr "Pagina senza H1"
+
+#: src/Modules/Checks/Catalog.php:178
+msgid "More than one H1"
+msgstr "Più di un H1"
+
+#: src/Modules/Checks/Catalog.php:179
+msgid "Heading that skips a level"
+msgstr "Titolo che salta un livello"
+
+#: src/Modules/Checks/Catalog.php:180
+msgid "Empty heading"
+msgstr "Titolo vuoto"
+
+#: src/Modules/Checks/Catalog.php:181
+msgid "Little text in the HTML served"
+msgstr "Poco testo nell'HTML fornito"
+
+#: src/Modules/Checks/Catalog.php:182
+msgid "Images without width and height"
+msgstr "Immagini senza larghezza e altezza"
+
+#: src/Modules/Checks/Catalog.php:183
+msgid "Page without language"
+msgstr "Pagina senza lingua"
+
+#: src/Modules/Checks/Catalog.php:194
+msgid "With noindex the page leaves the results of search engines. If that is what you want, ignore this finding."
+msgstr "Con noindex la pagina esce dai risultati dei motori di ricerca. Se è quello che vuoi, ignora questo risultato."
+
+#: src/Modules/Checks/Catalog.php:195
+msgid "The option that discourages search engines is on in Settings > Reading. Turn it off when the site is ready."
+msgstr "L'opzione che scoraggia i motori di ricerca è attiva in Impostazioni > Lettura. Disattivala quando il sito è pronto."
+
+#: src/Modules/Checks/Catalog.php:196
+msgid "Google or Bing cannot read the page. Take out the rule shown, or make it more specific."
+msgstr "Google o Bing non può leggere la pagina. Togli la regola mostrata o rendila più specifica."
+
+#: src/Modules/Checks/Catalog.php:197
+msgid "robots.txt keeps the crawler out, so it never sees the noindex, and the address may still appear in the results. To take the page out of the results, allow it in robots.txt and keep the noindex."
+msgstr "robots.txt tiene fuori il crawler, che quindi non vede mai il noindex, e l'indirizzo può ancora apparire nei risultati. Per togliere la pagina dai risultati, consentila in robots.txt e mantieni il noindex."
+
+#: src/Modules/Checks/Catalog.php:198
+msgid "The canonical says which address should appear in the results. It should be only one, complete, and open without redirecting."
+msgstr "Il canonical dice quale indirizzo deve apparire nei risultati. Deve essere uno solo, completo, e aprirsi senza reindirizzare."
+
+#: src/Modules/Checks/Catalog.php:199
+msgid "One part of the page allows indexing and another forbids it, and the most restrictive one wins. Usually two plugins write the same tag: keep only one."
+msgstr "Una parte della pagina consente l'indicizzazione e un'altra la vieta, e vince la più restrittiva. Di solito due plugin scrivono lo stesso tag: tienine uno solo."
+
+#: src/Modules/Checks/Catalog.php:200
+msgid "nosnippet and max-snippet:0 take the text of the page out of the results, and also out of AI Overviews and AI Mode of Google."
+msgstr "nosnippet e max-snippet:0 tolgono il testo della pagina dai risultati e anche da AI Overviews e AI Mode di Google."
+
+#: src/Modules/Checks/Catalog.php:201
+msgid "What goes over the limit, or is marked with data-nosnippet, is not shown in the results nor used in the AI answers of Google. Check whether it is on purpose."
+msgstr "Ciò che supera il limite, o è contrassegnato con data-nosnippet, non viene mostrato nei risultati né usato nelle risposte dell'IA di Google. Verifica se è voluto."
+
+#: src/Modules/Checks/Catalog.php:202
+msgid "The title usually becomes the link in the results. Google cuts it by the width of the screen: the width here is an estimate, not an official limit."
+msgstr "Il titolo di solito diventa il link nei risultati. Google lo taglia in base alla larghezza dello schermo: la larghezza qui è una stima, non un limite ufficiale."
+
+#: src/Modules/Checks/Catalog.php:203
+msgid "The description may be shown below the title. Without one, the search engine chooses a part of the page. The width here is an estimate, not an official limit."
+msgstr "La descrizione può essere mostrata sotto il titolo. Se manca, il motore di ricerca sceglie una parte della pagina. La larghezza qui è una stima, non un limite ufficiale."
+
+#: src/Modules/Checks/Catalog.php:204
+msgid "The og:image is shown when the page is shared, and is one of the sources Google uses to choose an image. For Discover, Google recommends at least 1200 pixels of width."
+msgstr "L'og:image viene mostrata quando la pagina è condivisa ed è una delle fonti che Google usa per scegliere un'immagine. Per Discover, Google consiglia almeno 1200 pixel di larghezza."
+
+#: src/Modules/Checks/Catalog.php:205
+msgid "The headings are the outline of the page for who uses a screen reader. Google does not require an order: it is a matter of organization."
+msgstr "I titoli sono la struttura della pagina per chi usa uno screen reader. Google non richiede un ordine: è una questione di organizzazione."
+
+#: src/Modules/Checks/Catalog.php:206
+msgid "The content may depend on JavaScript. Google runs it, but not every crawler does."
+msgstr "Il contenuto potrebbe dipendere da JavaScript. Google lo esegue, ma non tutti i crawler lo fanno."
+
+#: src/Modules/Checks/Catalog.php:207
+msgid "Without the two attributes the page may jump while it loads."
+msgstr "Senza i due attributi la pagina può saltare durante il caricamento."
+
+#: src/Modules/Checks/Catalog.php:208
+msgid "The lang attribute tells browsers and screen readers the language of the page."
+msgstr "L'attributo lang indica la lingua della pagina ai browser e agli screen reader."
+
+#. translators: %s: names of SEO plugins.
+#: src/Modules/Checks/Catalog.php:222
+#, php-format
+msgid "In the settings of %s, or when editing the page"
+msgstr "Nelle impostazioni di %s o modificando la pagina"
+
+#. translators: %s: names of SEO plugins.
+#: src/Modules/Checks/Catalog.php:222
+msgid "In the theme, or in an SEO plugin"
+msgstr "Nel tema o in un plugin SEO"
+
+#: src/Modules/Checks/Catalog.php:225
+msgid "In Settings > Reading"
+msgstr "In Impostazioni > Lettura"
+
+#: src/Modules/Checks/Catalog.php:226
+msgid "In the robots.txt"
+msgstr "Nel robots.txt"
+
+#: src/Modules/Checks/Catalog.php:227
+msgid "In the text of the page, or in the theme"
+msgstr "Nel testo della pagina o nel tema"
+
+#: src/Modules/Checks/Catalog.php:228
+msgid "In the theme"
+msgstr "Nel tema"
+
+#: src/Modules/Checks/Catalog.php:242
+msgid "It took too long to answer"
+msgstr "Ha impiegato troppo tempo a rispondere"
+
+#: src/Modules/Checks/Catalog.php:243
+msgid "The site could not open it"
+msgstr "Il sito non è riuscito ad aprirla"
+
+#: src/Modules/Checks/Catalog.php:244
+msgid "The page is too large"
+msgstr "La pagina è troppo grande"
+
+#: src/Modules/Checks/Catalog.php:245
+msgid "It is not an HTML page"
+msgstr "Non è una pagina HTML"
+
+#: src/Modules/Checks/Catalog.php:246
+msgid "It redirects to another address"
+msgstr "Reindirizza a un altro indirizzo"
+
+#: src/Modules/Checks/Catalog.php:247
+msgid "Refused or with an error of the server"
+msgstr "Rifiutata o con un errore del server"
+
+#: src/Modules/Checks/Catalog.php:248
+msgid "It did not answer as a page that exists"
+msgstr "Non ha risposto come una pagina che esiste"
+
+#: src/Modules/Checks/Catalog.php:249
+msgid "Its address is not of this site"
+msgstr "Il suo indirizzo non è di questo sito"
+
+#: src/Modules/Checks/Catalog.php:250
+msgid "The check of this page failed"
+msgstr "Il controllo di questa pagina non è riuscito"
+
+#: src/Modules/Checks/Catalog.php:251
+msgid "The robots.txt could not be read: its rules were not checked"
+msgstr "Non è stato possibile leggere il robots.txt: le sue regole non sono state controllate"
+
+#: src/Modules/Checks/Records.php:196
+msgid "This finding does not exist, or its state already changed."
+msgstr "Questo risultato non esiste o il suo stato è già cambiato."
+
+#: src/Modules/Checks/Run.php:42
+msgid "Another reading of the pages is running. Wait for it to end, or cancel it."
+msgstr "Un'altra lettura delle pagine è in corso. Attendi che finisca o annullala."
+
+#: src/Modules/Checks/Run.php:109
+msgid "The site is answering with errors or slowly, so the reading stopped. What was already read is kept: read again later, choosing what changed."
+msgstr "Il sito risponde con errori o lentamente, quindi la lettura si è fermata. Ciò che è già stato letto resta salvato: leggi di nuovo più tardi scegliendo ciò che è cambiato."
+
+#: src/Modules/Checks/Screen.php:65
+msgid "Finding ignored. It comes back by itself if the page changes in this point."
+msgstr "Risultato ignorato. Torna da solo se la pagina cambia in questo punto."
+
+#: src/Modules/Checks/Screen.php:110
+msgid "The page may stay out of the results"
+msgstr "La pagina può restare fuori dai risultati"
+
+#: src/Modules/Checks/Screen.php:111
+msgid "Two signals say opposite things"
+msgstr "Due segnali dicono cose opposte"
+
+#: src/Modules/Checks/Screen.php:112
+msgid "It depends on your judgment"
+msgstr "Dipende dalla tua valutazione"
+
+#: src/Modules/Checks/Screen.php:114
+#: src/Rest/ChecksRoutes.php:68
+msgid "Findings by level"
+msgstr "Risultati per livello"
+
+#. translators: %s: number of pages.
+#: src/Modules/Checks/Screen.php:120
+#, php-format
+msgid "Of %s page"
+msgid_plural "Of %s pages"
+msgstr[0] "Di %s pagina"
+msgstr[1] "Di %s pagine"
+
+#: src/Modules/Checks/Screen.php:132
+msgid "Read the pages"
+msgstr "Leggi le pagine"
+
+#: src/Modules/Checks/Screen.php:132
+msgid "Opens pages of this site as a visitor would and checks what search engines receive. It works with any SEO plugin, writes no tag and contacts no other site."
+msgstr "Apre pagine di questo sito come farebbe un visitatore e controlla cosa ricevono i motori di ricerca. Funziona con qualsiasi plugin SEO, non scrive alcun tag e non contatta altri siti."
+
+#. translators: %s: date.
+#: src/Modules/Checks/Screen.php:135
+#, php-format
+msgid "Last reading: %s."
+msgstr "Ultima lettura: %s."
+
+#: src/Modules/Checks/Screen.php:154
+msgid "A sample of up to 60 pages of every kind"
+msgstr "Un campione di massimo 60 pagine di ogni tipo"
+
+#: src/Modules/Checks/Screen.php:155
+msgid "What changed, was not read yet, or had something to correct"
+msgstr "Ciò che è cambiato, non è ancora stato letto o aveva qualcosa da correggere"
+
+#: src/Modules/Checks/Screen.php:156
+#: src/Modules/Checks/Screen.php:303
+msgid "The whole site"
+msgstr "Tutto il sito"
+
+#: src/Modules/Checks/Screen.php:159
+msgid "Which pages"
+msgstr "Quali pagine"
+
+#: src/Modules/Checks/Screen.php:163
+msgid "At most 30 pages in each minute, and the reading stops by itself if the site gets slow or answers with errors."
+msgstr "Al massimo 30 pagine al minuto, e la lettura si ferma da sola se il sito rallenta o risponde con errori."
+
+#: src/Modules/Checks/Screen.php:163
+msgid "Read now"
+msgstr "Leggi ora"
+
+#: src/Modules/Checks/Screen.php:206
+msgid "What was found"
+msgstr "Cosa è stato trovato"
+
+#: src/Modules/Checks/Screen.php:224
+msgid "Ignored"
+msgstr "Ignorati"
+
+#: src/Modules/Checks/Screen.php:229
+msgid "Nothing was found in what was read. This does not promise a position in the results: it only says these checks found no problem."
+msgstr "Non è stato trovato nulla in ciò che è stato letto. Questo non promette una posizione nei risultati: dice solo che questi controlli non hanno trovato problemi."
+
+#: src/Modules/Checks/Screen.php:256
+msgid "Source"
+msgstr "Fonte"
+
+#: src/Modules/Checks/Screen.php:266
+msgid "Page"
+msgstr "Pagina"
+
+#: src/Modules/Checks/Screen.php:266
+msgid "Proof"
+msgstr "Prova"
+
+#: src/Modules/Checks/Screen.php:266
+msgid "Where to correct"
+msgstr "Dove correggere"
+
+#: src/Modules/Checks/Screen.php:281
+msgid "Pages not checked"
+msgstr "Pagine non controllate"
+
+#: src/Modules/Checks/Screen.php:282
+msgid "Nothing is known about these pages: they are not approved. A firewall, a password or a cache may refuse the reading made by the site itself."
+msgstr "Di queste pagine non si sa nulla: non sono approvate. Un firewall, una password o una cache può rifiutare la lettura fatta dal sito stesso."
+
+#. translators: %s: number of pages.
+#: src/Modules/Checks/Screen.php:290
+#, php-format
+msgid "And %s more."
+msgid_plural "And %s more."
+msgstr[0] "E altre %s."
+msgstr[1] "E altre %s."
+
+#: src/Modules/Checks/Screen.php:308
+msgid "Edit"
+msgstr "Modifica"
+
+#: src/Modules/Checks/Screen.php:342
+msgid "Stop ignoring"
+msgstr "Smetti di ignorare"
+
+#: src/Modules/Checks/Screen.php:342
+msgid "Ignore"
+msgstr "Ignora"
+
+#: src/Rest/ChecksRoutes.php:66
+msgid "Pages read, or that could not be."
+msgstr "Pagine lette o che non è stato possibile leggere."
+
+#: src/Rest/ChecksRoutes.php:84
+msgid "State of the finding."
+msgstr "Stato del risultato."
+
+#: src/Security/Privacy.php:144
+msgid "Findings ignored in Facilitated Routines"
+msgstr "Risultati ignorati in Facilitated Routines"

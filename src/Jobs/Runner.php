@@ -8,6 +8,7 @@
 namespace FacilitatedRoutines\Jobs;
 
 use FacilitatedRoutines\Migration\Guard;
+use FacilitatedRoutines\Modules\Checks\Run;
 use FacilitatedRoutines\Modules\Digest\Digest;
 use FacilitatedRoutines\Modules\Links\Index;
 use FacilitatedRoutines\Modules\Links\Queue;
@@ -203,6 +204,7 @@ class Runner {
 			Upload::JOB   => array( Upload::class, 'step' ),
 			Check::JOB    => array( Check::class, 'step' ),
 			Digest::JOB   => array( Digest::class, 'step' ),
+			Run::JOB      => array( Run::class, 'step' ),
 		);
 
 		/**

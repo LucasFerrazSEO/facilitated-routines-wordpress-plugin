@@ -48,6 +48,7 @@ class Scheduler {
 		foreach ( array(
 			'links_index' => array( __( 'Index of links', 'facilitated-routines' ), array( 'full' => 1 ) ),
 			'links_check' => array( __( 'Check of links and images (makes requests to other sites)', 'facilitated-routines' ), array() ),
+			'page_checks' => array( __( 'Check of the pages that changed (opens pages of this site)', 'facilitated-routines' ), array( 'scope' => 'changed' ) ),
 		) as $id => $task ) {
 			$own[ $id ] = array(
 				'label'  => $task[0],

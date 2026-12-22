@@ -4,7 +4,7 @@
 
 [![License: GPL-2.0-or-later](https://img.shields.io/badge/License-GPL--2.0--or--later-blue.svg)](LICENSE) [![CI](https://github.com/LucasFerrazSEO/facilitated-routines-wordpress-plugin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LucasFerrazSEO/facilitated-routines-wordpress-plugin/actions/workflows/ci.yml)
 
-O [Facilitated Routines](https://wordpress.org/plugins/facilitated-routines/) é um plugin de WordPress gratuito e de código aberto para manutenção do site e SEO técnico. Ele encontra links e imagens quebrados, lista imagens sem uso na biblioteca de mídia, renomeia imagens destacadas em massa, registra erros 404 e robôs de IA, audita o conteúdo e edita robots.txt, ads.txt e llms.txt. Toda rotina que muda conteúdo, mídia ou banco de dados mostra a lista antes, espera a sua confirmação e guarda o histórico para desfazer. Este repositório traz o código-fonte.
+O [Facilitated Routines](https://wordpress.org/plugins/facilitated-routines/) é um plugin de WordPress gratuito e de código aberto para manutenção do site e SEO técnico. Ele lê as páginas prontas do site e mostra o que as deixa fora dos buscadores, encontra links e imagens quebrados, lista imagens sem uso na biblioteca de mídia, renomeia imagens destacadas em massa, registra erros 404 e robôs de IA, audita o conteúdo e edita robots.txt, ads.txt e llms.txt. Toda rotina que muda conteúdo, mídia ou banco de dados mostra a lista antes, espera a sua confirmação e guarda o histórico para desfazer. Este repositório traz o código-fonte.
 
 Criado e mantido por Lucas Ferraz, especialista em SEO e Generative Engine Optimization no Brasil, sob a licença GPL-2.0-or-later. Para citar, use **Cite this repository** no GitHub (`CITATION.cff`).
 
@@ -15,8 +15,8 @@ Criado e mantido por Lucas Ferraz, especialista em SEO e Generative Engine Optim
 | O que é | Plugin de WordPress gratuito e de código aberto para manutenção do site e SEO técnico |
 | Para quem é | Administradores e desenvolvedores de sites WordPress |
 | Problema que resolve | Rotinas de manutenção que mudam conteúdo, mídia ou banco de dados sem uma lista para conferir antes nem forma de desfazer |
-| O que inclui | Verificador de links e imagens quebrados, imagens sem uso com quarentena, renomeação de imagens destacadas em massa, registros de 404 e de robôs de IA, auditoria de conteúdo, editores de robots.txt, ads.txt e llms.txt |
-| Versão | 2.8.0 |
+| O que inclui | Verificação de SEO das páginas prontas, verificador de links e imagens quebrados, imagens sem uso com quarentena, renomeação de imagens destacadas em massa, registros de 404 e de robôs de IA, auditoria de conteúdo, editores de robots.txt, ads.txt e llms.txt |
+| Versão | 2.9.0 |
 | Requisitos | WordPress 6.9 e PHP 7.4 ou mais recentes |
 | Onde roda | Dentro do WordPress, sem pedidos a outros sites a menos que você inicie ou agende a verificação de links e imagens, nada enviado a terceiros |
 | Licença e preço | GPL-2.0-or-later, gratuito, sem versão paga |
@@ -51,7 +51,7 @@ Criado e mantido por Lucas Ferraz, especialista em SEO e Generative Engine Optim
 
 ## Requisitos
 
-WordPress 6.9 ou mais recente e PHP 7.4 ou mais recente. Os testes da versão 2.8.0 rodaram no WordPress 6.9, 7.1 e 7.2 RC3, com PHP 7.4, 8.5 e 8.6 e com MariaDB 10.6 e 11.8 e MySQL 8.4, em site único e em rede multisite.
+WordPress 6.9 ou mais recente e PHP 7.4 ou mais recente. Os testes da versão 2.9.0 rodaram no WordPress 7.1 e 7.2, com PHP 8.5 e MariaDB 11.8, em site único e em rede multisite, e ao lado de Yoast SEO, Rank Math, All in One SEO, SEOPress e The SEO Framework. A versão 2.8.0 também rodou no WordPress 6.9, com PHP 7.4 e 8.6, MariaDB 10.6 e MySQL 8.4.
 
 ## Instalação
 
@@ -70,8 +70,14 @@ Toda rotina que muda conteúdo, mídia ou banco de dados tem os mesmos quatro pa
 
 ## Recursos
 
-### Verificação de links e imagens quebrados
+### Verificação de SEO das páginas
 
+- Abre páginas do site como um visitante faria e confere o HTML pronto, seja qual for o plugin ou o tema que o escreveu.
+- Três níveis: o que impede a página (noindex, robots.txt, nosnippet), o que se contradiz (dois canonicals, noindex que o robots.txt esconde) e o que merece uma olhada (títulos, descrições, imagem de compartilhamento, cabeçalhos, idioma).
+- Cada achado traz a prova, a fonte oficial e onde corrigir. Não há nota, e página que não pôde ser lida nunca aparece como aprovada.
+- Uma amostra, o que mudou ou o site inteiro, na hora ou agendado, com no máximo 30 páginas por minuto.
+
+### Verificação de links e imagens quebrados
 - Links e imagens do conteúdo conferidos em fila, cada endereço uma vez e com limite por domínio.
 - Um endereço só entra como quebrado depois de falhar em dois dias diferentes. Resposta duvidosa vai para outra lista.
 - Remover um link quebrado mantém o texto. Antes de remover uma imagem quebrada, o endereço é conferido de novo.
@@ -140,7 +146,7 @@ Toda rotina que muda conteúdo, mídia ou banco de dados tem os mesmos quatro pa
 
 Documentação em inglês.
 
-- [REST API](docs/rest-api.md) para configurações, planos, histórico, quarentena, fila, auditoria, links, tráfego, arquivos e atualizações.
+- [REST API](docs/rest-api.md) para configurações, planos, histórico, quarentena, fila, auditoria, verificação das páginas, links, tráfego, arquivos e atualizações.
 - [WP-CLI](docs/wp-cli.md), que só simula enquanto você não usar `--apply`.
 - Abilities só de leitura para assistentes, pela Abilities API do WordPress.
 - [Hooks](docs/hooks.md) para operações, tarefas, lugares onde a imagem pode estar em uso, robôs de IA, resumo e limites.
