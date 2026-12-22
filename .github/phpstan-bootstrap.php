@@ -7,6 +7,8 @@
 
 // phpcs:ignoreFile
 
+namespace {
+
 define( 'FACIRO_VERSION', '0.0.0' );
 define( 'FACIRO_FILE', '' );
 define( 'FACIRO_DIR', '' );
@@ -25,4 +27,17 @@ class WP_CLI {
 	}
 	/** @param mixed $callback */
 	public static function add_command( string $name, $callback ): void {}
+}
+
+}
+
+namespace WP_CLI\Utils {
+
+/**
+ * @param string                           $format
+ * @param array<int, array<string, mixed>> $items
+ * @param string[]                         $fields
+ */
+function format_items( $format, $items, $fields ): void {}
+
 }

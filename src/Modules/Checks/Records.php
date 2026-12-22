@@ -257,15 +257,23 @@ class Records {
 			$out['unread'] = (int) $row['unread'];
 			$out['last']   = gmdate( 'c', (int) strtotime( $row['last'] . ' UTC' ) );
 		}
+		$order = array();
 		foreach ( (array) $wpdb->get_results( 'SELECT f.code, f.level, COUNT(*) AS found ' . self::from( 'open' ) . ' GROUP BY f.code, f.level', ARRAY_A ) as $row ) {
 			$out['codes'][ $row['code'] ] = (int) $row['found'];
+			$order[ $row['code'] ]        = (int) array_search( $row['level'], Catalog::LEVELS, true ) . $row['code'];
 			if ( isset( $out['levels'][ $row['level'] ] ) ) {
 				$out['levels'][ $row['level'] ] += (int) $row['found'];
 			}
 		}
 		$out['ignored'] = (int) $wpdb->get_var( 'SELECT COUNT(*) ' . self::from( 'ignored' ) );
 		// phpcs:enable
-		ksort( $out['codes'] );
+		// What blocks a page comes first.
+		uksort(
+			$out['codes'],
+			function ( $one, $other ) use ( $order ) {
+				return strcmp( $order[ $one ], $order[ $other ] );
+			}
+		);
 		return $out;
 	}
 

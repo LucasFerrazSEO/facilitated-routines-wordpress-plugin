@@ -1841,6 +1841,11 @@
 	flex: 1 1 140px;
 }
 
+/* A short word of a button in a table does not break: the column grows. */
+.fr-wrap .fr-table .fr-form .button {
+	overflow-wrap: break-word;
+}
+
 .fr-table .fr-form + a.fr-small {
 	line-height: 40px;
 }

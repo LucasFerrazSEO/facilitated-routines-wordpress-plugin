@@ -161,7 +161,8 @@ class ChecksCommand {
 				$rows[] = array( 'id' => $item['id'] ) + self::row( $item['code'], $item['proof'], $item['url'], $item['level'] );
 			}
 			++$page;
-		} while ( $found['items'] && count( $rows ) < $found['total'] );
+			$kept = count( $rows );
+		} while ( $found['items'] && $kept < $found['total'] );
 		self::format( $options, $rows, array( 'id', 'level', 'code', 'label', 'url', 'proof' ) );
 	}
 
